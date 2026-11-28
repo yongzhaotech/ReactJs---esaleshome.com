@@ -26,13 +26,13 @@ export const Context = createContext<SessionContextType>(initialContext);
 export const LocalizationContext = ({ cookies, children }: SessionContextProviderProps) => {
 	const lang = (cookies.get('lang') ?? 'en') as Language;
 	const setCookie = useCallback(
-		(name: string, value: string, options = { path: '/' }) => {
+		(name: string, value: string, options = { path: '/', domain: '.app.test' }) => {
 			cookies.set(name, value, options);
 		},
 		[cookies]
 	);
 	const toggleLang = useCallback(() => {
-		setCookie('lang', lang === 'en' ? 'cn' : 'en', { path: '/' });
+		setCookie('lang', lang === 'en' ? 'cn' : 'en', { domain: '.app.test', path: '/' });
 	}, [setCookie, lang]);
 
 	const getLocalizedLabel = useCallback((label: Label) => LangMessages[label][lang], [lang]);

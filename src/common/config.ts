@@ -1,4 +1,4 @@
-export const host = 'http://localhost:88';
+export const host = 'https://auth.app.test';
 export const largeImageSrc = `${host}/image/ad/large/`;
 export const smallImageSrc = `${host}/image/ad/small/`;
 export const optionHeight = '33.5px';

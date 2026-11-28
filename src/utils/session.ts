@@ -12,13 +12,13 @@ const toggles = {
 
 type Lang = keyof typeof langs;
 
-const options = { path: '/' };
+const options = { domain: '.app.test', path: '/' };
 
 class Session {
 	#_cookies: Cookies | null = null;
 
 	get lang() {
-		return this.#_cookies? this.#_cookies?.get('lang') as Lang : langs.en;
+		return this.#_cookies ? this.#_cookies?.get('lang') as Lang : langs.en;
 	}
 
 	toggleLang() {
