@@ -8,9 +8,6 @@ import {
 	messageCenter,
 	setDropDownMenus as setDropDownMenusAction,
 	setActionBox,
-	setMenuBoxReference as setMenuBoxReferenceAction,
-	setActionBoxReference as setActionBoxReferenceAction,
-	setMessageBoxReference as setMessageBoxReferenceAction,
 	addErrors as addErrorsAction,
 	addPostErrors as addPostErrorsAction,
 	clearStateModelData,
@@ -23,6 +20,9 @@ type Callback = (() => void) | null | undefined;
 
 type ButtonStyle = 'success' | 'danger';
 
+let currentCallback: Callback = null;
+let currentCancelCallback: Callback = null;
+
 const buttonClass = (): ButtonStyle => {
 		let btnClass: ButtonStyle = 'success';
 		if (Object.keys(Engine.store().ERRORS).length) {
@@ -31,25 +31,17 @@ const buttonClass = (): ButtonStyle => {
 		return btnClass;
 	},
 	clearCallBack = (): void => {
-		let cancelFuncRef = Engine.store().messageCenter.cancelFuncRef || null;
-
-		if (cancelFuncRef) {
-			cancelFuncRef();
+		if (currentCancelCallback) {
+			currentCancelCallback();
 		}
+		currentCallback = null;
+		currentCancelCallback = null;
 	},
-	addCallBack = (callBackFuncRef: Callback, cancelFuncRef: Callback): Record<string, unknown> | null => {
-		let callInfo = null;
-
+	addCallBack = (callback: Callback, cancelCallback: Callback): Record<string, unknown> | null => {
 		clearCallBack();
-
-		if (callBackFuncRef) {
-			callInfo = { callBackFuncRef, functionFlag: true };
-		}
-		if (cancelFuncRef) {
-			callInfo = { ...(callInfo || {}), ...{ cancelFuncRef } };
-		}
-
-		return callInfo;
+		currentCallback = callback;
+		currentCancelCallback = cancelCallback;
+		return currentCallback || currentCancelCallback ? { functionFlag: true } : null;
 	},
 	setDropDownMenus = (): void => {
 		Engine.dispatch(setDropDownMenusAction());
@@ -61,7 +53,7 @@ const buttonClass = (): ButtonStyle => {
 			return;
 		}
 
-		messageBox = messageBox || Engine.store().messageBoxReference || null;
+		messageBox = messageBox || document.querySelector<HTMLElement>('.message_wrapper');
 
 		if (messageBox) {
 			messageBox.className = messageBox.className.replace(/box-in/, 'box-out');
@@ -87,7 +79,7 @@ const buttonClass = (): ButtonStyle => {
 		removeErrors();
 	},
 	closeActionBox = (): void => {
-		let actionBox = Engine.store().actionBoxReference || null;
+		let actionBox = document.querySelector<HTMLElement>('.ad_action_box_wrapper');
 
 		if (actionBox) {
 			actionBox.className = actionBox.className.replace(/box-in/, 'box-out');
@@ -204,25 +196,13 @@ const buttonClass = (): ButtonStyle => {
 		},
 
 		executeFunc: () => {
-			let callBackFuncRef = Engine.store().messageCenter.callBackFuncRef || null;
+			const callback = currentCallback;
 			setTimeout(() => {
-				if (callBackFuncRef) {
-					callBackFuncRef();
+				if (callback) {
+					callback();
 				}
 				clearMessage(null, true);
 			}, 0);
-		},
-
-		setMenuBoxReference: (reference: HTMLElement | null) => {
-			Engine.dispatch(setMenuBoxReferenceAction(reference));
-		},
-
-		setActionBoxReference: (reference: HTMLElement | null) => {
-			Engine.dispatch(setActionBoxReferenceAction(reference));
-		},
-
-		setMessageBoxReference: (reference: HTMLElement | null) => {
-			Engine.dispatch(setMessageBoxReferenceAction(reference));
 		},
 
 		addErrors: (errors: Record<string, string>, post: boolean) => {

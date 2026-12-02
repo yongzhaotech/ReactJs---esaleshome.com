@@ -17,9 +17,6 @@ export const CHANGE_AD_KEY_WORD = 'CHANGE_AD_KEY_WORD';
 export const UPDATE_STATE_MODEL_DATA = 'UPDATE_STATE_MODEL_DATA';
 export const CLEAR_STATE_MODEL_DATA = 'CLEAR_STATE_MODEL_DATA';
 export const SET_DROP_DWON_MENUS = 'SET_DROP_DWON_MENUS';
-export const SET_MENU_BOX_REFERENCE = 'SET_MENU_BOX_REFERENCE';
-export const SET_ACTION_BOX_REFERENCE = 'SET_ACTION_BOX_REFERENCE';
-export const SET_MESSAGE_BOX_REFERENCE = 'SET_MESSAGE_BOX_REFERENCE';
 export const SET_ACTION_BOX = 'SET_ACTION_BOX';
 export const ADD_ERRORS = 'ADD_ERRORS';
 export const ADD_POSTERRORS = 'ADD_POSTERRORS';
@@ -194,21 +191,6 @@ export const switchLanguage = () => ({
 
 export const setDropDownMenus = () => ({
 	type: SET_DROP_DWON_MENUS,
-});
-
-export const setMenuBoxReference = (menuBoxReference: HTMLElement | null) => ({
-	type: SET_MENU_BOX_REFERENCE,
-	menuBoxReference,
-});
-
-export const setActionBoxReference = (actionBoxReference: HTMLElement | null) => ({
-	type: SET_ACTION_BOX_REFERENCE,
-	actionBoxReference,
-});
-
-export const setMessageBoxReference = (messageBoxReference: HTMLElement | null) => ({
-	type: SET_MESSAGE_BOX_REFERENCE,
-	messageBoxReference,
 });
 
 export const setActionBox = (box: Record<string, unknown>) => ({

@@ -119,33 +119,6 @@ const dropDownMenus = (state = false, action: AppAction): boolean => {
 	}
 };
 
-const menuBoxReference = (state: HTMLElement | null = null, action: AppAction): HTMLElement | null => {
-	switch (action.type) {
-		case Action.SET_MENU_BOX_REFERENCE:
-			return action.menuBoxReference;
-		default:
-			return state;
-	}
-};
-
-const actionBoxReference = (state: HTMLElement | null = null, action: AppAction): HTMLElement | null => {
-	switch (action.type) {
-		case Action.SET_ACTION_BOX_REFERENCE:
-			return action.actionBoxReference;
-		default:
-			return state;
-	}
-};
-
-const messageBoxReference = (state: HTMLElement | null = null, action: AppAction): HTMLElement | null => {
-	switch (action.type) {
-		case Action.SET_MESSAGE_BOX_REFERENCE:
-			return action.messageBoxReference;
-		default:
-			return state;
-	}
-};
-
 const setActionBox = (state: DataRecord = {}, action: AppAction): DataRecord => {
 	switch (action.type) {
 		case Action.SET_ACTION_BOX:
@@ -225,9 +198,6 @@ const RootReducer = combineReducers({
 	language,
 	performSearch,
 	MENUS: dropDownMenus,
-	menuBoxReference,
-	actionBoxReference,
-	messageBoxReference,
 	BOXES: setActionBox,
 	POSTERRORS: setPostErrors,
 	ERRORS: setErrors,

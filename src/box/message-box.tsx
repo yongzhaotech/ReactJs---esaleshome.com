@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Helper } from '../common/js-funcs';
 import { useLocalizationContext } from '../context/localization-context';
 
@@ -15,9 +15,6 @@ interface MessageBoxProps {
 const MessageBox = ({ messageCenter }: MessageBoxProps) => {
 	const closeButtonReference = useRef<HTMLDivElement | null>(null);
 	const { getLocalizedLabel } = useLocalizationContext();
-	const createReference = useCallback((element: HTMLDivElement | null) => {
-		Helper.setMessageBoxReference(element);
-	}, []);
 
 	useEffect(() => {
 		const closeButton = closeButtonReference.current;
@@ -32,7 +29,7 @@ const MessageBox = ({ messageCenter }: MessageBoxProps) => {
 	}
 
 	return (
-		<div className='message_wrapper box-in' ref={createReference}>
+		<div className='message_wrapper box-in'>
 			<div className='closer'>
 				<div
 					className='ang_close'
