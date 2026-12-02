@@ -6,16 +6,6 @@
 	<meta name="google-site-verification" content="nYcCLtraHrjy7q-36JEwXtLaH2EdoZ07q9adK1WAZZc" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 	<meta name="theme-color" content="#000000">
-	<meta http-equiv="Content-Security-Policy" content="
-      default-src 'self'; 
-      script-src 'self' 'unsafe-inline' http://connect.facebook.net; 
-      connect-src 'self' https://auth.app.test https://maxcdn.bootstrapcdn.com; 
-      form-action 'self' https://auth.app.test; 
-      img-src 'self' data: https://auth.app.test; 
-      style-src 'self' 'unsafe-inline' https://maxcdn.bootstrapcdn.com; 
-      font-src 'self' https://maxcdn.bootstrapcdn.com data:; 
-      frame-src 'none'; 
-      object-src 'none';" />
 	<link rel="manifest" href="%PUBLIC_URL%/manifest.json">
 	<link rel="shortcut icon" href="%PUBLIC_URL%/favicon.ico">
 	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css"
@@ -26,7 +16,7 @@
 <body>
 	<div class="flex-box">
 		<div id="fb-root"></div>
-		<script>(function (d, s, id) { var js, fjs = d.getElementsByTagName(s)[0]; if (d.getElementById(id)) return; js = d.createElement(s); js.id = id; js.src = "//connect.facebook.net/en_US/sdk.js#xfbml=1&version=v2.8"; fjs.parentNode.insertBefore(js, fjs); }(document, 'script', 'facebook-jssdk'));</script>
+		<script async defer crossorigin="anonymous" src="https://facebook.net"></script>
 		<div id="esaleshome-root"></div>
 	</div>
 </body>

@@ -5,9 +5,9 @@ import { AuthProvider, type AuthProviderProps, useAuth } from 'react-oidc-contex
 const cache = new Map<string, Promise<Record<string, unknown>>>();
 
 const oidcConfig: AuthProviderProps = {
-	authority: 'http://localhost:88',
+	authority: 'https://auth.app.test',
 	client_id: 'esales_home_learning',
-	redirect_uri: 'http://localhost:3000/ads/dashboard',
+	redirect_uri: 'https://react.app.test/ads/dashboard',
 	response_type: 'code', // Enables Authorization Code + PKCE
 	scope: 'openid profile email api.read',
 
@@ -19,7 +19,7 @@ const oidcConfig: AuthProviderProps = {
 };
 
 const profilePromise = ({ accessToken }: { accessToken: string }): Promise<Record<string, unknown>> => {
-	const url = 'http://localhost:88/profile';
+	const url = 'https://auth.app.test/profile';
 	const key = `${url}:${accessToken}`;
 	let request = cache.get(key);
 	if (!request) {
