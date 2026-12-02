@@ -1,29 +1,10 @@
 import { AnyAction, combineReducers } from 'redux';
 import * as Action from '../action';
 import { Engine } from '../common/engine';
+import { advertiseDetail, advertiseList } from './advertise-slices';
 
 type DataRecord = Record<string, unknown>;
 type AppAction = AnyAction;
-
-const advertiseList = (state: DataRecord = {}, action: AppAction): DataRecord => {
-	switch (action.type) {
-		case Action.FETCH_ADVERTISES:
-			return { ...state };
-		case Action.FETCH_ADVERTISES_SUCCESS:
-			return { ...state, resultSets: action.resultSets };
-		default:
-			return state;
-	}
-};
-
-const advertiseDetail = (state: DataRecord | null = null, action: AppAction): DataRecord | null => {
-	switch (action.type) {
-		case Action.FETCH_ADVERTISE_SUCCESS:
-			return action.advertiseDetail;
-		default:
-			return state;
-	}
-};
 
 const messageCenter = (state: DataRecord = {}, action: AppAction): DataRecord => {
 	switch (action.type) {
