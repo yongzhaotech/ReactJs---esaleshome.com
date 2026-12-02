@@ -2,41 +2,17 @@ import { AnyAction, combineReducers } from 'redux';
 import * as Action from '../action';
 import { Engine } from '../common/engine';
 import { advertiseDetail, advertiseList } from './advertise-slices';
+import {
+	dropDownMenus,
+	loadingData,
+	loadingImagesMessage,
+	messageCenter,
+	performSearch,
+	searchTerms,
+} from './status-slices';
 
 type DataRecord = Record<string, unknown>;
 type AppAction = AnyAction;
-
-const messageCenter = (state: DataRecord = {}, action: AppAction): DataRecord => {
-	switch (action.type) {
-		case Action.ADD_MESSAGE:
-			const messageData = { ...state, MESSAGEFLAG: action.error ? 'error' : 'success', MESSAGE: Array.isArray(action.message) ? action.message : [action.message] };
-			return !!action.callbacks ? { ...messageData, ...action.callbacks } : messageData;
-		case Action.CLEAR_MESSAGE:
-			return { ...state, MESSAGEFLAG: '', MESSAGE: [], functionFlag: false };
-		default:
-			return state;
-	}
-};
-
-const searchTerms = (state: unknown[] = [], action: AppAction): unknown[] => {
-	switch (action.type) {
-		case Action.ADD_SEARCHTERMS:
-			return action.terms;
-		case Action.CLEAR_SEARCHTERMS:
-			return [];
-		default:
-			return state;
-	}
-};
-
-const loadingData = (state: DataRecord = {}, action: AppAction): DataRecord => {
-	switch (action.type) {
-		case Action.LOADING_DATA:
-			return { ...state, ISLOADINGDATA: action.flag || null, HIDELOADINGTITLE: action.hideTitle || null };
-		default:
-			return state;
-	}
-};
 
 const changeModelProperty = (state: DataRecord = {}, action: AppAction): DataRecord => {
 	const prefix = action.search ? '_SEARCH' : '';
@@ -78,24 +54,6 @@ const language = (state = 'en', action: AppAction): string => {
 			return state;
 		default:
 			state = Engine.getCookie('lang') || 'en';
-			return state;
-	}
-};
-
-const performSearch = (state = false, action: AppAction): boolean => {
-	switch (action.type) {
-		case Action.PERFORM_SEARCH:
-			return true;
-		default:
-			return state;
-	}
-};
-
-const dropDownMenus = (state = false, action: AppAction): boolean => {
-	switch (action.type) {
-		case Action.SET_DROP_DWON_MENUS:
-			return !state;
-		default:
 			return state;
 	}
 };
@@ -155,15 +113,6 @@ const asyncLoadedImages = (state: DataRecord = {}, action: AppAction): DataRecor
 			return action.images.reduce(
 				(acc: DataRecord, cur: string | number) => ({ ...acc, [cur]: true }), { ...state }
 			);
-		default:
-			return state;
-	}
-};
-
-const loadingImagesMessage = (state = '', action: AppAction): string => {
-	switch (action.type) {
-		case Action.LOADING_LARGE_IMAGE_COUNT:
-			return action.message;
 		default:
 			return state;
 	}
