@@ -1,10 +1,10 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import { createStore, applyMiddleware, compose } from 'redux';
+import { configureStore } from '@reduxjs/toolkit';
 import createSagaMiddleware from 'redux-saga';
 import { Provider } from 'react-redux';
 import { CookiesProvider } from 'react-cookie';
-import { persistStore, persistReducer } from "redux-persist";
+import { FLUSH, PAUSE, PERSIST, PURGE, REGISTER, REHYDRATE, persistStore, persistReducer } from "redux-persist";
 import { PersistGate } from "redux-persist/integration/react";
 import storage from "redux-persist/lib/storage"
 import RootReducer from './reducer';
@@ -13,25 +13,22 @@ import Advertise from './main/advertise';
 import { Engine } from './common/engine';
 import registerServiceWorker from './registerServiceWorker';
 
-declare global {
-	interface Window {
-		__REDUX_DEVTOOLS_EXTENSION_COMPOSE__?: typeof compose;
-	}
-}
+const config = {
+	key: "esaleshome-app",
+	storage,
+	whitelist: ["language"],
+};
+const sagaMiddleware = createSagaMiddleware();
 
-const composeEnhancers = window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || compose,
-	config = {
-		key: "esaleshome-app",
-		storage,
-		whitelist: ["language"]
-	},
-	sagaMiddleware = createSagaMiddleware(),
-	store = createStore(
-		persistReducer(config, RootReducer),
-		composeEnhancers(
-			applyMiddleware(sagaMiddleware)
-		)
-	);
+const store = configureStore({
+	reducer: persistReducer(config, RootReducer),
+	middleware: (getDefaultMiddleware) =>
+		getDefaultMiddleware({
+			serializableCheck: {
+				ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
+			},
+		}).concat(sagaMiddleware),
+});
 
 Engine.register(store);
 
