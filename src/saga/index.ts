@@ -98,8 +98,8 @@ function* selectSearchTerm(action: AnyAction): TypedSaga {
 		yield put(Action.searchTerms(Action.ADD_SEARCHTERMS, newSearchTermsData.searchTerms));
 		yield put(Action.updateStateModelData(newSearchTermsData.searchData));
 		const requestData = yield select((state: { MODELS: Record<string, any> }) => state.MODELS);
-		requestData.start = 0;
-		const dataSet = yield call(AdInfo.searchAdvertise, requestData);
+		const newRequestData = { ...requestData, start: 0 };
+		const dataSet = yield call(AdInfo.searchAdvertise, newRequestData);
 		if (dataSet.error) {
 			yield put(Action.messageCenter(Action.ADD_MESSAGE, dataSet.error, true));
 		} else {
