@@ -16,7 +16,7 @@ module.exports = {
         },
       });
 
-      webpackConfig.output.publicPath = 'auto';
+      webpackConfig.output.publicPath = 'https://react.app.test/ads/';
 
       webpackConfig.plugins.push(
         new ModuleFederationPlugin({

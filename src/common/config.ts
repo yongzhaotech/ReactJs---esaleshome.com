@@ -8,3 +8,4 @@ export const connection = {
 };
 export const title = 'esaleshome.com';
 export const reactAppBase = 'https://react.app.test';
+export const hostShell = 'https://host.app.test';
