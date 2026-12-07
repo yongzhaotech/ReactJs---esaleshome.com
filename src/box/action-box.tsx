@@ -9,6 +9,7 @@ import { Boxes } from './boxes';
 import { route } from '../utils';
 import { useFunctions } from '../hook/js-function-hook';
 import { useDebounce } from '../hook/debounce';
+import { hostShell } from '../common/config';
 
 type RootState = ReturnType<typeof RootReducer>;
 
@@ -24,8 +25,8 @@ const ActionBox = () => {
 	const onChange = (event: React.ChangeEvent<HTMLInputElement>) => {
 		setWord(event.target.value);
 	};
-	const search = useCallback(()=>{
-		if(word){
+	const search = useCallback(() => {
+		if (word) {
 			dispatch(keyWordSearch(word));
 		}
 	}, [word, dispatch]);
@@ -39,6 +40,10 @@ const ActionBox = () => {
 	const goHome = () => {
 		AdInfo.listAdvertise();
 		route.location('');
+	};
+
+	const goHostShell = () => {
+		window.location.assign(hostShell);
 	};
 
 	return (
@@ -57,6 +62,9 @@ const ActionBox = () => {
 				</div>
 				<div className='nav_btn' onClick={toggleLang}>
 					{getLocalizedLabel('c_language')}
+				</div>
+				<div className='nav_btn' onClick={goHostShell}>
+					Host Shell
 				</div>
 				<label htmlFor='keyWordSearch' className='visually-hidden'>
 					{getLocalizedLabel('c_key_search')}

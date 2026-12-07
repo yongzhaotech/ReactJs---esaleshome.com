@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 import { AdInfo } from '../common/ad-info';
-import { smallImageSrc } from '../common/config';
+import { smallImageSrc, reactAppBase } from '../common/config';
 import Glyphicon from './ad-glyphicon';
 import type { Advertise } from '../types/ad';
 import { useLocalizationContext } from '../context/localization-context';
@@ -10,6 +10,7 @@ import { useAdvertiseFunctions } from '../hook/advertise-hook';
 
 interface AdvertiseSnippetProps {
 	ad: Advertise;
+	shell?: boolean;
 }
 
 interface AdvertiseSnippetState {
@@ -19,7 +20,22 @@ interface AdvertiseSnippetState {
 	};
 }
 
-const AdvertiseSnippet = ({ ad }: AdvertiseSnippetProps) => {
+const Href = ({ ad: { id, name }, shell = false }: AdvertiseSnippetProps) => {
+	if (shell) {
+		return (
+			<a className='react-link' href={`${reactAppBase}/ads/ad-detail/${id}`}>
+				{name}
+			</a>
+		);
+	}
+	return (
+		<Link className='react-link' to={`/ads/ad-detail/${id}`}>
+			{name}
+		</Link>
+	);
+};
+
+const AdvertiseSnippet = ({ ad, shell = false }: AdvertiseSnippetProps) => {
 	const OBJECTS = useSelector((state: AdvertiseSnippetState) => state.OBJECTS),
 		[failedImageId, setFailedImageId] = useState<Advertise['picture_id'] | null>(null),
 		photo = +ad.picture_id ? 'photo' : '',
@@ -58,9 +74,7 @@ const AdvertiseSnippet = ({ ad }: AdvertiseSnippetProps) => {
 					{getLabel('r_ad_listed')}: {ad.create_date}
 				</div>
 				<div className='block_info'>
-					<Link className='react-link' to={`/ads/ad-detail/${ad.id}`}>
-						{ad.name}
-					</Link>
+					<Href ad={ad} shell={shell} />
 				</div>
 				<div className='block_info'>
 					<span>{ad.city[LANGUAGE]}</span>, <span>{ad.province[LANGUAGE]}</span>
