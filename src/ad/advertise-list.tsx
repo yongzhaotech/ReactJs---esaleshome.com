@@ -12,6 +12,10 @@ import type { Advertise } from '../types/ad';
 
 type SortKey = 'create_date,asc' | 'create_date,des' | 'price,asc' | 'price,des';
 
+type AdvertiseListProps = {
+	shell?: boolean;
+};
+
 interface Page {
 	i: number;
 	n: string | number;
@@ -63,9 +67,19 @@ interface AdvertiseResultsProps {
 	sorting: SortKey;
 	onHomePageChange?: (page: number) => void;
 	onSort: (key: SortKey) => void;
+	shell?: boolean;
 }
 
-const AdvertiseResults = ({ pages, currentPage, searchAd, ads: unsortedAds, sorting, onHomePageChange, onSort }: AdvertiseResultsProps) => {
+const AdvertiseResults = ({
+	pages,
+	currentPage,
+	searchAd,
+	ads: unsortedAds,
+	sorting,
+	onHomePageChange,
+	onSort,
+	shell = false,
+}: AdvertiseResultsProps) => {
 	const ads = useMemo(() => unsortedAds.slice().sort(applySorting(sorting)), [unsortedAds, sorting]);
 
 	return (
@@ -76,7 +90,7 @@ const AdvertiseResults = ({ pages, currentPage, searchAd, ads: unsortedAds, sort
 					<PagesList {...{ pages, searchAd, currentPage, ads, onHomePageChange }} />
 					{ads.length > 1 ? <SortAds onSort={onSort} sort={sorting} /> : null}
 				</div>
-				<AdvertiseSnippets ads={ads} />
+				<AdvertiseSnippets ads={ads} shell={shell} />
 			</React.Fragment>
 		)) || <ReactLoader />
 	);
@@ -93,14 +107,23 @@ const SearchAdvertiseList = ({ sorting, onSort }: { sorting: SortKey; onSort: (k
 			sorting={sorting}
 			onSort={onSort}
 		/>
-	) : <ReactLoader />;
+	) : (
+		<ReactLoader />
+	);
 };
 
-const HomeAdvertiseList = ({ sorting, start, onPageChange, onSort }: {
+const HomeAdvertiseList = ({
+	sorting,
+	start,
+	onPageChange,
+	onSort,
+	shell = false,
+}: {
 	sorting: SortKey;
 	start: number;
 	onPageChange: (page: number) => void;
 	onSort: (key: SortKey) => void;
+	shell?: boolean;
 }) => {
 	const result = use(AdInfo.listAdvertises(start));
 	if (result.error) {
@@ -118,6 +141,7 @@ const HomeAdvertiseList = ({ sorting, start, onPageChange, onSort }: {
 			sorting={sorting}
 			onHomePageChange={onPageChange}
 			onSort={onSort}
+			shell={shell}
 		/>
 	);
 };
@@ -126,7 +150,7 @@ const HomeAdvertiseList = ({ sorting, start, onPageChange, onSort }: {
  * Search results stay in Redux; home pages are loaded through a cached promise
  * so React can suspend while the requested page is fetched.
  */
-const AdvertiseList = () => {
+const AdvertiseList = ({ shell = false }: AdvertiseListProps) => {
 	const [sorting, setSorting] = useState<SortKey>('create_date,des');
 	const [start, setStart] = useState(0);
 	const performSearch = useSelector((state: AdvertiseListState) => state.performSearch);
@@ -144,7 +168,13 @@ const AdvertiseList = () => {
 				{performSearch ? (
 					<SearchAdvertiseList sorting={sorting} onSort={setSorting} />
 				) : (
-					<HomeAdvertiseList sorting={sorting} start={start} onPageChange={setStart} onSort={setSorting} />
+					<HomeAdvertiseList
+						shell={shell}
+						sorting={sorting}
+						start={start}
+						onPageChange={setStart}
+						onSort={setSorting}
+					/>
 				)}
 			</Suspense>
 		</ErrorBoundary>

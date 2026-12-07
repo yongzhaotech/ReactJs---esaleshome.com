@@ -1,3 +1,5 @@
+const { ModuleFederationPlugin } = require('@module-federation/enhanced/webpack');
+
 module.exports = {
   plugins: [
     {
@@ -5,7 +7,7 @@ module.exports = {
     },
   ],
   webpack: {
-    configure: webpackConfig => {
+    configure: (webpackConfig) => {
       webpackConfig.module.rules.push({
         test: /\.m?js$/,
         include: /node_modules[\\/]@babel[\\/]runtime-corejs2[\\/]helpers[\\/]esm/,
@@ -13,6 +15,29 @@ module.exports = {
           fullySpecified: false,
         },
       });
+
+      webpackConfig.output.publicPath = 'auto';
+
+      webpackConfig.plugins.push(
+        new ModuleFederationPlugin({
+          name: 'advertise_app',
+          dts: true,
+          filename: 'remoteEntry.js',
+          exposes: {
+            './AdvertiseList': './src/federation/RemoteAdvertiseList',
+          },
+          shared: {
+            react: {
+              singleton: true,
+              requiredVersion: '^19.3.1',
+            },
+            'react-dom': {
+              singleton: true,
+              requiredVersion: '^19.3.1',
+            },
+          },
+        })
+      );
 
       return webpackConfig;
     },

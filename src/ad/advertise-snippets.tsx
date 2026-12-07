@@ -4,11 +4,12 @@ import type { Advertise } from '../types/ad';
 
 interface AdvertiseSnippetsProps {
 	ads: Advertise[];
+	shell?: boolean;
 }
 
-const AdvertiseSnippets = ({ ads }: AdvertiseSnippetsProps) => (
+const AdvertiseSnippets = ({ ads, shell = false }: AdvertiseSnippetsProps) => (
 	<div className='container'>
-		{ads.map(ad => <AdvertiseSnippet key={ad.id} ad={ad} />)}
+		{ads.map(ad => <AdvertiseSnippet key={ad.id} ad={ad} shell={shell} />)}
 	</div>
 );
 
