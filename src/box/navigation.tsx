@@ -10,10 +10,11 @@ import { route } from '../utils';
 import { useFunctions } from '../hook/js-function-hook';
 import { useDebounce } from '../hook/debounce';
 import { hostShell } from '../common/config';
+import type { NavProps } from '../types';
 
 type RootState = ReturnType<typeof RootReducer>;
 
-const ActionBox = () => {
+const Navigation = ({ isAuthenticated, signIn, signOut }: NavProps) => {
 	const boxState = useSelector((state: RootState) => state.BOXES);
 	const box = typeof boxState.box === 'string' ? boxState.box : '';
 	const Box = Boxes[box];
@@ -49,14 +50,20 @@ const ActionBox = () => {
 	return (
 		<nav id='ad_title_bar'>
 			<nav className='btn_list'>
-				<div
-					id='menu_launcher'
-					className={`nav_btn ${menusOpen ? 'menu_title_active' : ''}`}
-					aria-haspopup='true'
-					onClick={openMenu}
-				>
-					{getLocalizedLabel('c_menu')}
-				</div>
+				{isAuthenticated ? (
+					<div
+						id='menu_launcher'
+						className={`nav_btn ${menusOpen ? 'menu_title_active' : ''}`}
+						aria-haspopup='true'
+						onClick={openMenu}
+					>
+						{getLocalizedLabel('c_menu')}
+					</div>
+				) : (
+					<div className='nav_btn' onClick={signIn}>
+						Single sign-on
+					</div>
+				)}
 				<div className='nav_btn' onClick={goHome}>
 					{getLocalizedLabel('c_home')}
 				</div>
@@ -69,6 +76,11 @@ const ActionBox = () => {
 				<label htmlFor='keyWordSearch' className='visually-hidden'>
 					{getLocalizedLabel('c_key_search')}
 				</label>
+				{isAuthenticated && (
+					<div className='nav_btn' onClick={signOut}>
+						Single sign-out
+					</div>
+				)}
 				<input
 					name='keyWordSearch'
 					id='keyWordSearch'
@@ -86,4 +98,4 @@ const ActionBox = () => {
 	);
 };
 
-export default ActionBox;
+export default Navigation;
