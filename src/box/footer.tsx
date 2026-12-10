@@ -9,6 +9,9 @@ import LargeImages from './large-images';
 import RootReducer from '../reducer';
 import { useUserFunctions } from '../hook/user-function-hook';
 import { session } from '../utils';
+import type { NavProps } from '../types';
+
+type FooterProps = Pick<NavProps, 'isAuthenticated' | 'userName'>;
 
 type RootState = ReturnType<typeof RootReducer>;
 
@@ -16,11 +19,15 @@ type MessageCenter = {
 	MESSAGEFLAG: string;
 	MESSAGE: string[];
 	functionFlag?: boolean;
-}
+};
 
-const Footer = () => {
+const Footer = ({ isAuthenticated, userName }: FooterProps) => {
 	const boxes = useSelector((state: RootState) => state.BOXES);
-	const { MESSAGEFLAG = '', MESSAGE = [], functionFlag = false } = useSelector((state: RootState) => state.messageCenter) as MessageCenter;
+	const {
+		MESSAGEFLAG = '',
+		MESSAGE = [],
+		functionFlag = false,
+	} = useSelector((state: RootState) => state.messageCenter) as MessageCenter;
 
 	const { getLocalizedLabel } = useLocalizationContext();
 	const { signOut } = useUserFunctions();
@@ -30,14 +37,27 @@ const Footer = () => {
 	return (
 		<footer>
 			<div className='footer'>
-				{session.userSignedIn ? (
-					<button type='button' className='custom-button-white btn btn-default btn-sm' onClick={signOut}>
-						{getLocalizedLabel('c_sign_out')}
-					</button>
-				) : (
-					<button type='button' className='custom-button-white btn btn-default btn-sm' onClick={() => Helper.launchMenu('login')}>
-						{getLocalizedLabel('c_sign_in')}
-					</button>
+				{isAuthenticated && userName && <span className='user-name'>{userName}</span>}
+				{isAuthenticated && (
+					<>
+						{session.userSignedIn ? (
+							<button
+								type='button'
+								className='custom-button-white btn btn-default btn-sm'
+								onClick={signOut}
+							>
+								{getLocalizedLabel('c_sign_out')}
+							</button>
+						) : (
+							<button
+								type='button'
+								className='custom-button-white btn btn-default btn-sm'
+								onClick={() => Helper.launchMenu('login')}
+							>
+								{getLocalizedLabel('c_sign_in')}
+							</button>
+						)}
+					</>
 				)}
 				<button
 					type='button'

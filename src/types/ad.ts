@@ -24,3 +24,10 @@ export interface Advertise {
 	category: Record<string, string>;
 	item: Record<string, string>;
 }
+
+export type NavProps = {
+  isAuthenticated: boolean;
+  userName?: string;
+  signIn: () => Promise<void>;
+  signOut: () => Promise<unknown>;
+};

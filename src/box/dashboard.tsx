@@ -6,7 +6,7 @@ const cache = new Map<string, Promise<Record<string, unknown>>>();
 
 const oidcConfig: AuthProviderProps = {
 	authority: 'https://auth.app.test',
-	client_id: 'esales_home_learning',
+	client_id: 'react-app',
 	redirect_uri: 'https://react.app.test/ads/dashboard',
 	response_type: 'code', // Enables Authorization Code + PKCE
 	scope: 'openid profile email api.read',

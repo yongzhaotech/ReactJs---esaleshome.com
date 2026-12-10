@@ -15,10 +15,11 @@ import AdminPerm from '../user/admin/admin-perm';
 import SaveCategory from '../user/admin/save-category';
 import SaveSubCategory from '../user/admin/save-sub-category';
 
-interface RouteDefinition {
+export interface RouteDefinition {
 	exact?: boolean;
 	path?: string;
 	list?: boolean;
+	isPublic?: boolean;
 	comp: React.ComponentType<any>;
 }
 
@@ -27,6 +28,7 @@ const Config: RouteDefinition[] = [
 		exact: true,
 		path: '/',
 		list: true,
+		isPublic: true,
 		comp: AdvertiseList
 	},
 	{
@@ -87,6 +89,7 @@ const Config: RouteDefinition[] = [
 	},
 	{
 		list: true,
+		isPublic: true,
 		comp: AdvertiseList
 	}
 ];
