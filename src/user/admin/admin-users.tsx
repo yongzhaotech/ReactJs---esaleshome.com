@@ -1,9 +1,9 @@
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { session } from '../../utils';
 import { fetchUserData } from '../../action';
 import UserTabs from '../user-tabs';
 import SiteUsers from './site-users';
+import { useAuthenticationContext } from '../../context/authentication-context';
 
 interface SiteUser {
 	email: string;
@@ -23,7 +23,7 @@ interface AdminUsersState {
 
 const AdminUsers = () => {
 	const dispatch = useDispatch();
-	const userSignedIn = session.userSignedIn;
+	const { isAuthenticated: userSignedIn } = useAuthenticationContext();
 	const { profile, siteUsers = [] } = useSelector((state: AdminUsersState) => state.USER);
 
 	useEffect(() => {
@@ -35,7 +35,7 @@ const AdminUsers = () => {
 	return (
 		<section>
 			<UserTabs />
-			<SiteUsers profile={profile} users={siteUsers} />
+			<SiteUsers profile={profile} users={siteUsers} USERSIGNEDIN={userSignedIn} />
 		</section>
 	);
 };

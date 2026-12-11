@@ -17,7 +17,6 @@ export const CHANGE_AD_KEY_WORD = 'CHANGE_AD_KEY_WORD';
 export const UPDATE_STATE_MODEL_DATA = 'UPDATE_STATE_MODEL_DATA';
 export const CLEAR_STATE_MODEL_DATA = 'CLEAR_STATE_MODEL_DATA';
 export const SET_DROP_DWON_MENUS = 'SET_DROP_DWON_MENUS';
-export const ADD_ERRORS = 'ADD_ERRORS';
 export const USER_SIGNED_IN = 'USER_SIGNED_IN';
 export const FETCH_USER_DATA = 'FETCH_USER_DATA';
 export const FETCH_USER_DATA_SUCCESS = 'FETCH_USER_DATA_SUCCESS';
@@ -187,11 +186,6 @@ export const switchLanguage = () => ({
 
 export const setDropDownMenus = () => ({
 	type: SET_DROP_DWON_MENUS,
-});
-
-export const addErrors = (errors: Record<string, string> = {}) => ({
-	type: ADD_ERRORS,
-	errors,
 });
 
 export const userSignedIn = () => ({

@@ -1,9 +1,9 @@
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { session } from '../../utils';
 import { fetchUserData } from '../../action';
 import UserTabs from '../user-tabs';
 import VisitorHits from './visitor-hits';
+import { useAuthenticationContext } from '../../context/authentication-context';
 
 interface VisitorHit {
 	ip: string;
@@ -33,7 +33,7 @@ interface AdminVisitorHitsState {
 
 const AdminVisitorHits = () => {
 	const dispatch = useDispatch();
-	const userSignedIn = session.userSignedIn;
+	const { isAuthenticated: userSignedIn } = useAuthenticationContext();
 	const { profile, visitorHits } = useSelector((state: AdminVisitorHitsState) => state.USER);
 
 	useEffect(() => {

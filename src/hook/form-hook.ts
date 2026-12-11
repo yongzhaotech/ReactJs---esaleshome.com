@@ -1,8 +1,8 @@
 import { useCallback } from 'react';
 import { useDispatch } from 'react-redux';
 import { processForm } from '../common/form-process';
-import { addErrors, sendFormData } from '../action';
-import { setPostErrors } from '../reducer/form-slices';
+import { sendFormData } from '../action';
+import { setErrors, setPostErrors } from '../reducer/form-slices';
 
 export const useForm = () => {
 	const dispatch = useDispatch();
@@ -17,7 +17,7 @@ export const useForm = () => {
 				dispatch(sendFormData(formName, post));
 			}
 
-			dispatch(post ? setPostErrors(formErrors) : addErrors(formErrors));
+			dispatch(post ? setPostErrors(formErrors) : setErrors(formErrors));
 		},
 		[dispatch]
 	);

@@ -1,9 +1,9 @@
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { session } from '../../utils';
 import { fetchUserData } from '../../action';
 import UserTabs from '../user-tabs';
 import Permission from './permission';
+import { useAuthenticationContext } from '../../context/authentication-context';
 
 interface PermissionFile {
 	page: string;
@@ -20,19 +20,19 @@ interface AdminPermState {
 
 const AdminPerm = () => {
 	const dispatch = useDispatch();
-	const userSignedIn = session.userSignedIn;
+	const { isAuthenticated } = useAuthenticationContext();
 	const { profile, files = [] } = useSelector((state: AdminPermState) => state.USER);
 
 	useEffect(() => {
-		if (userSignedIn) {
+		if (isAuthenticated) {
 			dispatch(fetchUserData([{ dataKey: 'profile' }, { dataKey: 'files' }]));
 		}
-	}, [dispatch, userSignedIn]);
+	}, [dispatch, isAuthenticated]);
 
 	return (
 		<section>
 			<UserTabs />
-			<Permission profile={profile} files={files} USERSIGNEDIN={userSignedIn} />
+			<Permission profile={profile} files={files} USERSIGNEDIN={isAuthenticated} />
 		</section>
 	);
 };

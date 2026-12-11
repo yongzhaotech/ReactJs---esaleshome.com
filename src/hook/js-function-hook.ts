@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
-import { clearStateModelData, setDropDownMenus, addErrors } from '../action';
+import { clearStateModelData, setDropDownMenus } from '../action';
+import { clearErrors } from '../reducer/form-slices';
 import { clearPostErrors, setActionBox } from '../reducer/form-slices';
 import { useDispatch, useSelector } from 'react-redux';
 import RootReducer from '../reducer';
@@ -42,7 +43,7 @@ export const useFunctions = () => {
 			dispatch(setDropDownMenus());
 			if (box !== boxName) {
 				dispatch(setActionBox({ box: boxName }));
-				dispatch(addErrors());
+				dispatch(clearErrors());
 			}
 		},
 		[dispatch, box]
@@ -54,7 +55,7 @@ export const useFunctions = () => {
 
 	const clearScreen = useCallback(() => {
 		dispatch(setActionBox({ box: null }));
-		dispatch(addErrors());
+		dispatch(clearErrors());
 		dispatch(clearPostErrors());
 		dispatch(clearStateModelData());
 		clearScreenData();

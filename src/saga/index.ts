@@ -8,7 +8,7 @@ import { smallImageSrc } from '../common/config';
 import { submitFormData } from '../common/form-process';
 import { ApiResponse, routes } from '../common/http-client';
 import { route, Cache } from '../utils';
-import { setActionBox } from '../reducer/form-slices';
+import { clearErrors, setActionBox } from '../reducer/form-slices';
 
 type TypedSaga = Generator<unknown, void, any>;
 interface UserDataFetchArg {
@@ -212,7 +212,7 @@ function* sendFormData(action: AnyAction): TypedSaga {
 				}
 			} else {
 				yield put(setActionBox({ box: null }));
-				yield put(Action.addErrors());
+				yield put(clearErrors());
 				if (routes[formName] && routes[formName]['page']) {
 					if (data.user) {
 						yield put(Action.fetchUserData([{ dataKey: 'profile' }]));
