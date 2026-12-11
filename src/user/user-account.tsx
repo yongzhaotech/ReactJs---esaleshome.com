@@ -3,8 +3,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import UserTabs from './user-tabs';
 import UserProfile from './user-profile';
 import { fetchUserData } from '../action';
-import { session } from '../utils';
 import RootReducer from '../reducer';
+import { useAuthenticationContext } from '../context/authentication-context';
 
 type RootState = ReturnType<typeof RootReducer>;
 
@@ -19,12 +19,13 @@ interface UserProfileState {
 const UserAccount = () => {
 	const { profile } = useSelector((state: RootState) => state.USER) as UserProfileState;
 	const dispatch = useDispatch();
+	const { isAuthenticated } = useAuthenticationContext();
 
 	useEffect(() => {
-		if (session.userSignedIn && !profile) {
+		if (isAuthenticated && !profile) {
 			dispatch(fetchUserData([{ dataKey: 'profile' }]));
 		}
-	}, [dispatch, profile]);
+	}, [dispatch, profile, isAuthenticated]);
 
 	return (
 		<>

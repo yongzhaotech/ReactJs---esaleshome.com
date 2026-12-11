@@ -3,13 +3,14 @@ import { Helper } from '../common/js-funcs';
 import { useLocalizationContext } from '../context/localization-context';
 import { InputLabel, SubmitButtons } from './form-fields';
 import { useReferenceContext } from '../context/reference-context';
-import { session } from '../utils';
+import { useAuthenticationContext } from '../context/authentication-context';
 
 const LoginBox = () => {
 	const { getLocalizedLabel } = useLocalizationContext();
 	const { createActionReference } = useReferenceContext();
+	const { isAuthenticated } = useAuthenticationContext();
 
-	if (session.userSignedIn) {
+	if (isAuthenticated) {
 		return null;
 	}
 

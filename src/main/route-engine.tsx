@@ -5,7 +5,7 @@ import Navigation from '../box/navigation';
 import Footer from '../box/footer';
 import Loading from '../box/loading';
 import { route } from '../utils';
-import { useAuth } from '../hook/auth-hook';
+import { useAuthenticationContext } from '../context/authentication-context';
 
 const filterRoute =
 	(isAuthenticated = false) =>
@@ -29,7 +29,7 @@ const RouteComponent = (props: RouteComponentProps<any>, Comp: ComponentType) =>
 };
 
 const RouteEngine = () => {
-	const { isAuthenticated, signOut, signIn, user: { name: userName } = {} } = useAuth();
+	const { isAuthenticated, signOut, signIn, user: { name: userName } = {} } = useAuthenticationContext();
 
 	return (
 		<>
@@ -46,7 +46,7 @@ const RouteEngine = () => {
 					))}
 				</Switch>
 			</Router>
-			<Footer isAuthenticated={isAuthenticated} userName={userName} />
+			<Footer isAuthenticated={isAuthenticated} userName={userName} signIn={signIn} signOut={signOut} />
 			<Loading />
 		</>
 	);

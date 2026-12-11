@@ -8,7 +8,6 @@ import { smallImageSrc } from '../common/config';
 import { submitFormData } from '../common/form-process';
 import { ApiResponse, routes } from '../common/http-client';
 import { route, Cache } from '../utils';
-import { signOut } from '../hook/user-function-hook';
 import { setActionBox } from '../reducer/form-slices';
 
 type TypedSaga = Generator<unknown, void, any>;
@@ -232,20 +231,6 @@ function* sendFormData(action: AnyAction): TypedSaga {
 	}
 }
 
-function* signUserOut(): TypedSaga {
-	try {
-		const { data }: ApiResponse = yield call(signOut);
-		if (data.ok) {
-			yield put(Action.fetchUserDataSuccess([{ profile: null }, { ads: null }]));
-		} else {
-			yield put(Action.messageCenter(Action.ADD_MESSAGE, data.error, true));
-		}
-		route.location('/ads')
-	} catch (error) {
-		yield put(Action.messageCenter(Action.ADD_MESSAGE, error, true));
-	}
-}
-
 /*
  * @description list of saga events, add whatever is needed
  */
@@ -260,6 +245,5 @@ export default function* RootSaga(): TypedSaga {
 		takeLatest(Action.KEY_WORD_SEARCH, keyWordSearch),
 		takeEvery(Action.FETCH_USER_DATA, fetchUserData),
 		takeEvery(Action.SEND_FORM_DATA, sendFormData),
-		takeEvery(Action.SIGN_OUT, signUserOut),
 	]);
 }

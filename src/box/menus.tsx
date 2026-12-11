@@ -3,9 +3,10 @@ import { useSelector } from 'react-redux';
 import { StaticVars } from '../static/static-vars';
 import { LangMessages } from '../static/langs';
 import { useLocalizationContext, Label } from '../context/localization-context';
-import { session, route } from '../utils';
+import { route } from '../utils';
 import RootReducer from '../reducer';
 import { useFunctions } from '../hook/js-function-hook';
+import { useAuthenticationContext } from '../context/authentication-context';
 
 type RootState = ReturnType<typeof RootReducer>;
 
@@ -13,6 +14,7 @@ const Menus = () => {
 	const MENUS = useSelector((state: RootState) => state.MENUS);
 	const { getLocalizedLabel } = useLocalizationContext();
 	const { launchMenu, clearScreen } = useFunctions();
+	const { isAuthenticated, signIn } = useAuthenticationContext();
 
 	const getMenuLabel = useCallback(
 		(name: string) => {
@@ -35,8 +37,8 @@ const Menus = () => {
 					<div key={menu.a} className='menu' onClick={() => launchMenu(menu.a)} role='menuitem'>
 						{getMenuLabel(menu.n)}
 					</div>
-				) : menu.n === 'c_account' && !session.userSignedIn ? (
-					<div key={menu.a} className='menu' onClick={() => launchMenu('login')} role='menuitem'>
+				) : menu.n === 'c_account' && !isAuthenticated ? (
+					<div key={menu.a} className='menu' onClick={signIn} role='menuitem'>
 						{getMenuLabel(menu.n)}
 					</div>
 				) : (

@@ -7,11 +7,9 @@ import Menus from './menus';
 import MessageBox from './message-box';
 import LargeImages from './large-images';
 import RootReducer from '../reducer';
-import { useUserFunctions } from '../hook/user-function-hook';
-import { session } from '../utils';
 import type { NavProps } from '../types';
 
-type FooterProps = Pick<NavProps, 'isAuthenticated' | 'userName'>;
+type FooterProps = NavProps;
 
 type RootState = ReturnType<typeof RootReducer>;
 
@@ -21,7 +19,7 @@ type MessageCenter = {
 	functionFlag?: boolean;
 };
 
-const Footer = ({ isAuthenticated, userName }: FooterProps) => {
+const Footer = ({ isAuthenticated, userName, signIn, signOut }: FooterProps) => {
 	const boxes = useSelector((state: RootState) => state.BOXES);
 	const {
 		MESSAGEFLAG = '',
@@ -30,7 +28,6 @@ const Footer = ({ isAuthenticated, userName }: FooterProps) => {
 	} = useSelector((state: RootState) => state.messageCenter) as MessageCenter;
 
 	const { getLocalizedLabel } = useLocalizationContext();
-	const { signOut } = useUserFunctions();
 	const off = boxes.box === 'search' ? 'off' : '';
 	const siteMsg = MESSAGEFLAG ? 'site_msg_active' : 'site_msg';
 
@@ -38,26 +35,14 @@ const Footer = ({ isAuthenticated, userName }: FooterProps) => {
 		<footer>
 			<div className='footer'>
 				{isAuthenticated && userName && <span className='user-name'>{userName}</span>}
-				{isAuthenticated && (
-					<>
-						{session.userSignedIn ? (
-							<button
-								type='button'
-								className='custom-button-white btn btn-default btn-sm'
-								onClick={signOut}
-							>
-								{getLocalizedLabel('c_sign_out')}
-							</button>
-						) : (
-							<button
-								type='button'
-								className='custom-button-white btn btn-default btn-sm'
-								onClick={() => Helper.launchMenu('login')}
-							>
-								{getLocalizedLabel('c_sign_in')}
-							</button>
-						)}
-					</>
+				{isAuthenticated ? (
+					<button type='button' className='custom-button-white btn btn-default btn-sm' onClick={signOut}>
+						Single sign-out
+					</button>
+				) : (
+					<button type='button' className='custom-button-white btn btn-default btn-sm' onClick={signIn}>
+						Single sign-on
+					</button>
 				)}
 				<button
 					type='button'
