@@ -9,6 +9,7 @@ import { submitFormData } from '../common/form-process';
 import { ApiResponse, routes } from '../common/http-client';
 import { route, Cache } from '../utils';
 import { clearErrors, setActionBox } from '../reducer/form-slices';
+import { performSearch } from '../reducer/status-slices';
 
 type TypedSaga = Generator<unknown, void, any>;
 interface UserDataFetchArg {
@@ -57,7 +58,7 @@ function* searchAdvertise(action: AnyAction): TypedSaga {
 		} else {
 			yield put(Action.fetchAdvertisesSuccess(dataSet.resultSets));
 			yield put(Action.searchTerms(Action.ADD_SEARCHTERMS, dataSet.searchTerms));
-			yield put(Action.performSearch());
+			yield put(performSearch());
 			yield fork(nonBlockingLoadImages, dataSet.resultSets.ads);
 		}
 		yield put(Action.loadingData());
@@ -82,7 +83,7 @@ function* keyWordSearch(action: AnyAction): TypedSaga {
 		} else {
 			yield put(Action.fetchAdvertisesSuccess(dataSet.resultSets));
 			yield put(Action.messageCenter(Action.CLEAR_MESSAGE));
-			yield put(Action.performSearch());
+			yield put(performSearch());
 			yield fork(nonBlockingLoadImages, dataSet.resultSets.ads);
 		}
 		yield put(Action.loadingData());
@@ -104,7 +105,7 @@ function* selectSearchTerm(action: AnyAction): TypedSaga {
 			yield put(Action.messageCenter(Action.ADD_MESSAGE, dataSet.error, true));
 		} else {
 			yield put(Action.fetchAdvertisesSuccess(dataSet.resultSets));
-			yield put(Action.performSearch());
+			yield put(performSearch());
 			yield fork(nonBlockingLoadImages, dataSet.resultSets.ads);
 		}
 		yield put(Action.loadingData());

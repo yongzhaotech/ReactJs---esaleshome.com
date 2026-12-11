@@ -70,24 +70,16 @@ const loadingDataSlice = createSlice({
 const performSearchSlice = createSlice({
 	name: 'performSearch',
 	initialState: false,
-	reducers: {},
-	extraReducers: (builder) => {
-		builder.addMatcher(
-			(action): action is { type: string } => action.type === Action.PERFORM_SEARCH,
-			() => true,
-		);
+	reducers: {
+		performSearch: () => true,
 	},
 });
 
 const dropDownMenusSlice = createSlice({
 	name: 'dropDownMenus',
 	initialState: false,
-	reducers: {},
-	extraReducers: (builder) => {
-		builder.addMatcher(
-			(action): action is { type: string } => action.type === Action.SET_DROP_DWON_MENUS,
-			(state) => !state,
-		);
+	reducers: {
+		toggleDropDownMenus: (state) => !state,
 	},
 });
 
@@ -107,6 +99,8 @@ const loadingImagesMessageSlice = createSlice({
 export const messageCenter = messageCenterSlice.reducer;
 export const searchTerms = searchTermsSlice.reducer;
 export const loadingData = loadingDataSlice.reducer;
-export const performSearch = performSearchSlice.reducer;
-export const dropDownMenus = dropDownMenusSlice.reducer;
+export const { performSearch } = performSearchSlice.actions;
+export const performSearchReducer = performSearchSlice.reducer;
+export const { toggleDropDownMenus } = dropDownMenusSlice.actions;
+export const dropDownMenusReducer = dropDownMenusSlice.reducer;
 export const loadingImagesMessage = loadingImagesMessageSlice.reducer;

@@ -4,7 +4,6 @@ export const FETCH_ADVERTISES = 'FETCH_ADVERTISES';
 export const FETCH_ADVERTISE = 'FETCH_ADVERTISE';
 export const FETCH_ADVERTISES_SUCCESS = 'FETCH_ADVERTISES_SUCCESS';
 export const SEARCH_ADVERTISE = 'SEARCH_ADVERTISE';
-export const PERFORM_SEARCH = 'PERFORM_SEARCH';
 export const FETCH_ADVERTISE_SUCCESS = 'FETCH_ADVERTISE_SUCCESS';
 export const SELECT_SEARCH_TERM = 'SELECT_SEARCH_TERM';
 export const ADD_MESSAGE = 'ADD_MESSAGE';
@@ -16,7 +15,6 @@ export const SWITCH_LANGUAGE = 'SWITCH_LANGUAGE';
 export const CHANGE_AD_KEY_WORD = 'CHANGE_AD_KEY_WORD';
 export const UPDATE_STATE_MODEL_DATA = 'UPDATE_STATE_MODEL_DATA';
 export const CLEAR_STATE_MODEL_DATA = 'CLEAR_STATE_MODEL_DATA';
-export const SET_DROP_DWON_MENUS = 'SET_DROP_DWON_MENUS';
 export const USER_SIGNED_IN = 'USER_SIGNED_IN';
 export const FETCH_USER_DATA = 'FETCH_USER_DATA';
 export const FETCH_USER_DATA_SUCCESS = 'FETCH_USER_DATA_SUCCESS';
@@ -80,10 +78,6 @@ export const fetchAdvertise = (advertiseId: Identifier) => ({
 export const selectSearchTerm = (term: Record<string, unknown>) => ({
 	type: SELECT_SEARCH_TERM,
 	term,
-});
-
-export const performSearch = () => ({
-	type: PERFORM_SEARCH,
 });
 
 export const messageCenter = (
@@ -182,10 +176,6 @@ export const clearStateModelData = () => ({
 
 export const switchLanguage = () => ({
 	type: SWITCH_LANGUAGE,
-});
-
-export const setDropDownMenus = () => ({
-	type: SET_DROP_DWON_MENUS,
 });
 
 export const userSignedIn = () => ({
