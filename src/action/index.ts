@@ -17,7 +17,6 @@ export const CHANGE_AD_KEY_WORD = 'CHANGE_AD_KEY_WORD';
 export const UPDATE_STATE_MODEL_DATA = 'UPDATE_STATE_MODEL_DATA';
 export const CLEAR_STATE_MODEL_DATA = 'CLEAR_STATE_MODEL_DATA';
 export const SET_DROP_DWON_MENUS = 'SET_DROP_DWON_MENUS';
-export const SET_ACTION_BOX = 'SET_ACTION_BOX';
 export const ADD_ERRORS = 'ADD_ERRORS';
 export const ADD_POSTERRORS = 'ADD_POSTERRORS';
 export const CLEAR_POSTERRORS = 'CLEAR_POSTERRORS';
@@ -191,11 +190,6 @@ export const switchLanguage = () => ({
 
 export const setDropDownMenus = () => ({
 	type: SET_DROP_DWON_MENUS,
-});
-
-export const setActionBox = (box: Record<string, unknown>) => ({
-	type: SET_ACTION_BOX,
-	box,
 });
 
 export const addErrors = (errors: Record<string, string> = {}) => ({

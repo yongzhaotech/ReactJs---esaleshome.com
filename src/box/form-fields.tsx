@@ -4,7 +4,8 @@ import RootReducer from '../reducer';
 import { useLocalizationContext, Label } from '../context/localization-context';
 import { useForm } from '../hook/form-hook';
 import { useReferenceContext } from '../context/reference-context';
-import { addErrors, setActionBox } from '../action';
+import { addErrors } from '../action';
+import { setActionBox } from '../reducer/form-slices';
 
 type RootState = ReturnType<typeof RootReducer>;
 

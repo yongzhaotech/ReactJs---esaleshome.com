@@ -1,4 +1,4 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import * as Action from '../action';
 
 type DataRecord = Record<string, unknown>;
@@ -7,12 +7,8 @@ type LegacyAction<Fields extends object = Record<string, never>> = { type: strin
 const actionBoxSlice = createSlice({
 	name: 'actionBox',
 	initialState: {} as DataRecord,
-	reducers: {},
-	extraReducers: (builder) => {
-		builder.addMatcher(
-			(action): action is LegacyAction<{ box: DataRecord }> => action.type === Action.SET_ACTION_BOX,
-			(_state, action) => action.box,
-		);
+	reducers: {
+		setActionBox: (_state, action: PayloadAction<DataRecord>) => action.payload,
 	},
 });
 
@@ -45,6 +41,7 @@ const errorsSlice = createSlice({
 	},
 });
 
-export const setActionBox = actionBoxSlice.reducer;
+export const { setActionBox } = actionBoxSlice.actions;
+export const actionBoxReducer = actionBoxSlice.reducer;
 export const setPostErrors = postErrorsSlice.reducer;
 export const setErrors = errorsSlice.reducer;

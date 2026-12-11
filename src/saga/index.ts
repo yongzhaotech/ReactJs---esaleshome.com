@@ -9,6 +9,7 @@ import { submitFormData } from '../common/form-process';
 import { ApiResponse, routes } from '../common/http-client';
 import { route, Cache } from '../utils';
 import { signOut } from '../hook/user-function-hook';
+import { setActionBox } from '../reducer/form-slices';
 
 type TypedSaga = Generator<unknown, void, any>;
 interface UserDataFetchArg {
@@ -211,7 +212,7 @@ function* sendFormData(action: AnyAction): TypedSaga {
 					route.location(data.page);
 				}
 			} else {
-				yield put(Action.setActionBox({ box: null }));
+				yield put(setActionBox({ box: null }));
 				yield put(Action.addErrors());
 				if (routes[formName] && routes[formName]['page']) {
 					if (data.user) {
