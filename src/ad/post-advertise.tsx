@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import RootReducer from '../reducer';
-import { session, route } from '../utils';
+import { route } from '../utils';
 import { useLocalizationContext } from '../context/localization-context';
 import { Helper } from '../common/js-funcs';
 import ImageList from './image-list';
@@ -15,10 +15,12 @@ import { clearStateModelData } from '../action';
 import { clearPostErrors } from '../reducer/form-slices';
 import { SubmitButton, ErrorLabel } from '../box/form-fields';
 import { useFunctions } from '../hook/ad-function-hook';
+import { useAuthenticationContext } from '../context/authentication-context';
 
 type RootState = ReturnType<typeof RootReducer>;
 
 const PostAdvertise = () => {
+	const { isAuthenticated: userSignedIn } = useAuthenticationContext();
 	const dispatch = useDispatch();
 	const POSTERRORS = useSelector((state: RootState) => state.POSTERRORS) as Record<string, string | undefined>;
 	const MODELS = useSelector((state: RootState) => state.MODELS) as Record<string, any>;
@@ -235,7 +237,7 @@ const PostAdvertise = () => {
 						>
 							{getLabel('p_phone')}
 						</button>
-						{session.userSignedIn ? (
+						{userSignedIn ? (
 							<button
 								data-value='contact_email'
 								className={`tab ${selectedContactMethods['contact_email'] !== undefined ? 'active' : ''}`}
@@ -262,7 +264,7 @@ const PostAdvertise = () => {
 				<div className='ad_box_field'>
 					<div className='post_hints'>
 						{getLabel('p_select_phone_hint')}.
-						{session.userSignedIn ? (
+						{userSignedIn ? (
 							<section>{getLabel('p_contact_you_hint_1')}</section>
 						) : (
 							<section>{getLabel('p_contact_you_hint_2')}</section>

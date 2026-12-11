@@ -6,12 +6,12 @@ import { formValidator } from './form-process';
 import { title } from './config';
 import {
 	messageCenter,
-	setDropDownMenus as setDropDownMenusAction,
 	clearStateModelData,
 	ADD_MESSAGE,
 	CLEAR_MESSAGE,
 } from '../action';
 import { clearErrors, clearPostErrors, setActionBox, setErrors, setPostErrors } from '../reducer/form-slices';
+import { toggleDropDownMenus } from '../reducer/status-slices';
 import { route } from '../utils';
 
 type Callback = (() => void) | null | undefined;
@@ -42,7 +42,7 @@ const buttonClass = (): ButtonStyle => {
 		return currentCallback || currentCancelCallback ? { functionFlag: true } : null;
 	},
 	setDropDownMenus = (): void => {
-		Engine.dispatch(setDropDownMenusAction());
+		Engine.dispatch(toggleDropDownMenus());
 	},
 	clearMessage = (messageBox: HTMLElement | null = null, immediate: boolean = false): void => {
 		if (immediate) {

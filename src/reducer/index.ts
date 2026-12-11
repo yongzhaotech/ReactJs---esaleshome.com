@@ -3,11 +3,11 @@ import * as Action from '../action';
 import { Engine } from '../common/engine';
 import { advertiseDetail, advertiseList } from './advertise-slices';
 import {
-	dropDownMenus,
+	dropDownMenusReducer,
 	loadingData,
 	loadingImagesMessage,
 	messageCenter,
-	performSearch,
+	performSearchReducer,
 	searchTerms,
 } from './status-slices';
 import { actionBoxReducer, errorsReducer, postErrorsReducer } from './form-slices';
@@ -38,8 +38,8 @@ const RootReducer = combineReducers({
 	loadingData,
 	MODELS: changeModelProperty,
 	language,
-	performSearch,
-	MENUS: dropDownMenus,
+	performSearch: performSearchReducer,
+	MENUS: dropDownMenusReducer,
 	BOXES: actionBoxReducer,
 	POSTERRORS: postErrorsReducer,
 	ERRORS: errorsReducer,
