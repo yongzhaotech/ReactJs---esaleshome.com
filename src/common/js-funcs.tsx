@@ -7,13 +7,13 @@ import { title } from './config';
 import {
 	messageCenter,
 	setDropDownMenus as setDropDownMenusAction,
-	setActionBox,
 	addErrors as addErrorsAction,
 	addPostErrors as addPostErrorsAction,
 	clearStateModelData,
 	ADD_MESSAGE,
 	CLEAR_MESSAGE,
 } from '../action';
+import { setActionBox } from '../reducer/form-slices';
 import { route } from '../utils';
 
 type Callback = (() => void) | null | undefined;
