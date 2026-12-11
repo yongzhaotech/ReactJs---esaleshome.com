@@ -1,10 +1,10 @@
 {
   "latestErrorEvent": {
     "code": "TYPE-001",
-    "message": "Failed to generate type declaration. Execute the below cmd to reproduce and fix the error. #TYPE-001\nargs: {\"cmd\":\"\\\"C:\\\\\\\\Program Files\\\\\\\\nodejs\\\\\\\\node.exe\\\" C:\\\\Users\\\\laoye\\\\codes\\\\apps\\\\esalehome-project\\\\ReactJs---esaleshome.com\\\\node_modules\\\\typescript\\\\bin\\\\tsc --project C:\\\\Users\\\\laoye\\\\codes\\\\apps\\\\esalehome-project\\\\ReactJs---esaleshome.com\\\\node_modules\\\\.federation\\\\tsconfig.57e785e941da9cb0f4f1232c068eb231.json\"}\nView the docs to see how to solve: https://module-federation.io/guide/troubleshooting/type#type-001",
+    "message": "Failed to generate type declaration. Execute the below cmd to reproduce and fix the error. #TYPE-001\nargs: {\"cmd\":\"\\\"C:\\\\\\\\Program Files\\\\\\\\nodejs\\\\\\\\node.exe\\\" C:\\\\Users\\\\laoye\\\\codes\\\\apps\\\\esalehome-project\\\\ReactJs---esaleshome.com\\\\node_modules\\\\typescript\\\\bin\\\\tsc --project C:\\\\Users\\\\laoye\\\\codes\\\\apps\\\\esalehome-project\\\\ReactJs---esaleshome.com\\\\node_modules\\\\.federation\\\\tsconfig.6361e1a07c99b55edcb6c92ae03a6d06.json\"}\nView the docs to see how to solve: https://module-federation.io/guide/troubleshooting/type#type-001",
     "args": {
-      "cmd": "\"C:\\\\Program Files\\\\nodejs\\\\node.exe\" C:\\Users\\laoye\\codes\\apps\\esalehome-project\\ReactJs---esaleshome.com\\node_modules\\typescript\\bin\\tsc --project C:\\Users\\laoye\\codes\\apps\\esalehome-project\\ReactJs---esaleshome.com\\node_modules\\.federation\\tsconfig.57e785e941da9cb0f4f1232c068eb231.json"
+      "cmd": "\"C:\\\\Program Files\\\\nodejs\\\\node.exe\" C:\\Users\\laoye\\codes\\apps\\esalehome-project\\ReactJs---esaleshome.com\\node_modules\\typescript\\bin\\tsc --project C:\\Users\\laoye\\codes\\apps\\esalehome-project\\ReactJs---esaleshome.com\\node_modules\\.federation\\tsconfig.6361e1a07c99b55edcb6c92ae03a6d06.json"
     },
-    "timestamp": 1797008802316
+    "timestamp": 1797014552093
   }
 }

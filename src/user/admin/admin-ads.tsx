@@ -1,9 +1,9 @@
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { session } from '../../utils';
 import UserTabs from '../user-tabs';
 import SiteAds, { SiteAd, SiteAdsPage } from './site-ads';
 import { fetchUserData } from '../../action';
+import { useAuthenticationContext } from '../../context/authentication-context';
 
 interface SiteAdsData {
 	ads?: SiteAd[];
@@ -24,7 +24,7 @@ interface AdminAdsState {
 
 const AdminAds = () => {
 	const dispatch = useDispatch();
-	const userSignedIn = session.userSignedIn;
+	const { isAuthenticated: userSignedIn } = useAuthenticationContext();
 	const { profile, siteAds } = useSelector((state: AdminAdsState) => state.USER);
 
 	useEffect(() => {

@@ -1,7 +1,6 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import { UserFunction } from "../user-function";
-import { session } from '../../utils';
 
 interface SiteUser {
 	email: string;
@@ -66,7 +65,6 @@ const SiteUsers = class extends Component<SiteUsersProps> {
 };
 
 const mapStateToProps = () => ({
-	USERSIGNEDIN: session.userSignedIn
 });
 
 export default connect(

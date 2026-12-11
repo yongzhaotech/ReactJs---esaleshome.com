@@ -8,9 +8,12 @@ import { Engine } from '../common/engine';
 import { LocalizationContext } from '../context/localization-context'; // Verify exact import name/path
 import { ReferenceContext } from '../context/reference-context'; // Verify exact import name/path
 import AdvertiseList from '../ad/advertise-list';
+import LargeImages from '../box/large-images';
+
 import { session } from '../utils';
 // import base styles so AdvertiseList looks styled in the host
 import '../style/advertise.less';
+import Loading from '../box/loading';
 
 const AdvertiseListShell = withCookies(({ cookies }: ReactCookieProps) => {
 	useEffect(() => {
@@ -31,6 +34,8 @@ const AdvertiseListShell = withCookies(({ cookies }: ReactCookieProps) => {
 					<div id='esaleshome-root'>
 						<main id='ad_content_area'>
 							<AdvertiseList shell />
+							<LargeImages />
+							<Loading />
 						</main>
 					</div>
 				</BrowserRouter>

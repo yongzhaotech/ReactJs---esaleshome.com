@@ -4,8 +4,7 @@ import RootReducer from '../reducer';
 import { useLocalizationContext, Label } from '../context/localization-context';
 import { useForm } from '../hook/form-hook';
 import { useReferenceContext } from '../context/reference-context';
-import { addErrors } from '../action';
-import { setActionBox } from '../reducer/form-slices';
+import { clearErrors, setActionBox } from '../reducer/form-slices';
 
 type RootState = ReturnType<typeof RootReducer>;
 
@@ -87,7 +86,7 @@ const CancelButton = () => {
 			clearActionBox();
 			setTimeout(() => {
 				dispatch(setActionBox({ box: null }));
-				dispatch(addErrors());
+				dispatch(clearErrors());
 			}, 1001);
 		}
 	}, [clearActionBox, actionBox, dispatch]);

@@ -7,12 +7,11 @@ import { title } from './config';
 import {
 	messageCenter,
 	setDropDownMenus as setDropDownMenusAction,
-	addErrors as addErrorsAction,
 	clearStateModelData,
 	ADD_MESSAGE,
 	CLEAR_MESSAGE,
 } from '../action';
-import { clearPostErrors, setActionBox, setPostErrors } from '../reducer/form-slices';
+import { clearErrors, clearPostErrors, setActionBox, setErrors, setPostErrors } from '../reducer/form-slices';
 import { route } from '../utils';
 
 type Callback = (() => void) | null | undefined;
@@ -64,7 +63,7 @@ const buttonClass = (): ButtonStyle => {
 		}, 1001);
 	},
 	removeErrors = (): void => {
-		Engine.dispatch(addErrorsAction());
+		Engine.dispatch(clearErrors());
 	},
 	attachActionBox = (boxName: string, adInfo: Record<string, unknown> = {}): void => {
 		if (Engine.store().BOXES.box && Engine.store().BOXES.box === boxName) {
@@ -208,7 +207,7 @@ const buttonClass = (): ButtonStyle => {
 			if (post) {
 				Engine.dispatch(setPostErrors(errors));
 			} else {
-				Engine.dispatch(addErrorsAction(errors));
+				Engine.dispatch(setErrors(errors));
 			}
 		},
 
