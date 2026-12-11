@@ -11,7 +11,8 @@ import ProvinceList from './province-list';
 import CityList from './city-list';
 import CategoryList from './category-list';
 import ItemList from './item-list';
-import { clearStateModelData, clearPostErrors } from '../action';
+import { clearStateModelData } from '../action';
+import { clearPostErrors } from '../reducer/form-slices';
 import { SubmitButton, ErrorLabel } from '../box/form-fields';
 import { useFunctions } from '../hook/ad-function-hook';
 

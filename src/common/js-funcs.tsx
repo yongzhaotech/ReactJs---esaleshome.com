@@ -8,12 +8,11 @@ import {
 	messageCenter,
 	setDropDownMenus as setDropDownMenusAction,
 	addErrors as addErrorsAction,
-	addPostErrors as addPostErrorsAction,
 	clearStateModelData,
 	ADD_MESSAGE,
 	CLEAR_MESSAGE,
 } from '../action';
-import { setActionBox } from '../reducer/form-slices';
+import { clearPostErrors, setActionBox, setPostErrors } from '../reducer/form-slices';
 import { route } from '../utils';
 
 type Callback = (() => void) | null | undefined;
@@ -207,7 +206,7 @@ const buttonClass = (): ButtonStyle => {
 
 		addErrors: (errors: Record<string, string>, post: boolean) => {
 			if (post) {
-				Engine.dispatch(addPostErrorsAction(errors));
+				Engine.dispatch(setPostErrors(errors));
 			} else {
 				Engine.dispatch(addErrorsAction(errors));
 			}
@@ -215,7 +214,7 @@ const buttonClass = (): ButtonStyle => {
 
 		clearScreen: () => {
 			detachActionBox();
-			Engine.dispatch(addPostErrorsAction());
+			Engine.dispatch(clearPostErrors());
 			Engine.dispatch(clearStateModelData());
 			// AdFuncs.clearScreen();
 		},

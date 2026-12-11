@@ -18,8 +18,6 @@ export const UPDATE_STATE_MODEL_DATA = 'UPDATE_STATE_MODEL_DATA';
 export const CLEAR_STATE_MODEL_DATA = 'CLEAR_STATE_MODEL_DATA';
 export const SET_DROP_DWON_MENUS = 'SET_DROP_DWON_MENUS';
 export const ADD_ERRORS = 'ADD_ERRORS';
-export const ADD_POSTERRORS = 'ADD_POSTERRORS';
-export const CLEAR_POSTERRORS = 'CLEAR_POSTERRORS';
 export const USER_SIGNED_IN = 'USER_SIGNED_IN';
 export const FETCH_USER_DATA = 'FETCH_USER_DATA';
 export const FETCH_USER_DATA_SUCCESS = 'FETCH_USER_DATA_SUCCESS';
@@ -195,15 +193,6 @@ export const setDropDownMenus = () => ({
 export const addErrors = (errors: Record<string, string> = {}) => ({
 	type: ADD_ERRORS,
 	errors,
-});
-
-export const addPostErrors = (errors: Record<string, string> = {}) => ({
-	type: ADD_POSTERRORS,
-	errors,
-});
-
-export const clearPostErrors = () => ({
-	type: CLEAR_POSTERRORS,
 });
 
 export const userSignedIn = () => ({

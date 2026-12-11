@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
-import { clearStateModelData, addPostErrors, setDropDownMenus, addErrors } from '../action';
-import { setActionBox } from '../reducer/form-slices';
+import { clearStateModelData, setDropDownMenus, addErrors } from '../action';
+import { clearPostErrors, setActionBox } from '../reducer/form-slices';
 import { useDispatch, useSelector } from 'react-redux';
 import RootReducer from '../reducer';
 import { route } from '../utils';
@@ -55,7 +55,7 @@ export const useFunctions = () => {
 	const clearScreen = useCallback(() => {
 		dispatch(setActionBox({ box: null }));
 		dispatch(addErrors());
-		dispatch(addPostErrors());
+		dispatch(clearPostErrors());
 		dispatch(clearStateModelData());
 		clearScreenData();
 	}, [dispatch]);

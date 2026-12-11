@@ -10,7 +10,7 @@ import {
 	performSearch,
 	searchTerms,
 } from './status-slices';
-import { actionBoxReducer, setErrors, setPostErrors } from './form-slices';
+import { actionBoxReducer, postErrorsReducer, setErrors } from './form-slices';
 import { changeModelProperty } from './model-slice';
 import { asyncLoadedImages, stateObjects, userDataSet } from './user-slices';
 
@@ -41,7 +41,7 @@ const RootReducer = combineReducers({
 	performSearch,
 	MENUS: dropDownMenus,
 	BOXES: actionBoxReducer,
-	POSTERRORS: setPostErrors,
+	POSTERRORS: postErrorsReducer,
 	ERRORS: setErrors,
 	USER: userDataSet,
 	OBJECTS: stateObjects,

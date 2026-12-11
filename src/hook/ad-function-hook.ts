@@ -151,7 +151,9 @@ export const useFunctions = () => {
 				const images = addedImages.filter((num) => +num !== imageNumber);
 				const payload: Record<string, any> = { images };
 				if (selectedImages[imageNumber]) {
-					delete selectedImages[imageNumber];
+					const nextSelectedImages = { ...selectedImages };
+					delete nextSelectedImages[imageNumber];
+					payload.selectedImages = nextSelectedImages;
 				}
 				if (+imageErrorNumber === imageNumber) {
 					payload.imageErrorNumber = '';
@@ -163,10 +165,11 @@ export const useFunctions = () => {
 				dispatch(updateStateModelData(payload));
 			}
 			if (advertiseImages[imageNumber]) {
-				delete advertiseImages[imageNumber];
+				const nextAdvertiseImages = { ...advertiseImages };
+				delete nextAdvertiseImages[imageNumber];
 				dispatch(
 					updateStateModelData({
-						adImages: advertiseImages,
+						adImages: nextAdvertiseImages,
 						adImagesToRemove: [...adImagesToRemove, imageNumber],
 					})
 				);
@@ -224,10 +227,13 @@ export const useFunctions = () => {
 					if (typeof reader.result !== 'string') {
 						return;
 					}
-					selectedImages[+imageNumber] = reader.result;
+					const nextSelectedImages = {
+						...selectedImages,
+						[+imageNumber]: reader.result,
+					};
 					dispatch(
 						updateStateModelData({
-							selectedImages,
+							selectedImages: nextSelectedImages,
 						})
 					);
 				};
@@ -243,18 +249,20 @@ export const useFunctions = () => {
 			const contactMethod = target.dataset.value as string;
 
 			if (_contactMethods[contactMethod] !== undefined) {
-				delete _contactMethods[contactMethod];
-				contactMethods[contactMethod] = '';
+				const nextContactMethods = { ...contactMethods, [contactMethod]: '' };
+				const nextPrivateContactMethods = { ..._contactMethods };
+				delete nextPrivateContactMethods[contactMethod];
 				dispatch(
 					updateStateModelData({
-						contactMethods,
+						contactMethods: nextContactMethods,
+						_contactMethods: nextPrivateContactMethods,
 					})
 				);
 			} else {
-				_contactMethods[contactMethod] = 1;
+				const nextPrivateContactMethods = { ..._contactMethods, [contactMethod]: 1 as const };
 				dispatch(
 					updateStateModelData({
-						_contactMethods,
+						_contactMethods: nextPrivateContactMethods,
 					})
 				);
 			}
