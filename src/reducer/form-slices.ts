@@ -15,17 +15,9 @@ const actionBoxSlice = createSlice({
 const postErrorsSlice = createSlice({
 	name: 'postErrors',
 	initialState: {} as DataRecord,
-	reducers: {},
-	extraReducers: (builder) => {
-		builder
-			.addMatcher(
-				(action): action is LegacyAction<{ errors: DataRecord }> => action.type === Action.ADD_POSTERRORS,
-				(_state, action) => action.errors,
-			)
-			.addMatcher(
-				(action): action is { type: string } => action.type === Action.CLEAR_POSTERRORS,
-				() => ({}),
-			);
+	reducers: {
+		setPostErrors: (_state, action: PayloadAction<DataRecord>) => action.payload,
+		clearPostErrors: () => ({}),
 	},
 });
 
@@ -42,6 +34,7 @@ const errorsSlice = createSlice({
 });
 
 export const { setActionBox } = actionBoxSlice.actions;
+export const { setPostErrors, clearPostErrors } = postErrorsSlice.actions;
 export const actionBoxReducer = actionBoxSlice.reducer;
-export const setPostErrors = postErrorsSlice.reducer;
+export const postErrorsReducer = postErrorsSlice.reducer;
 export const setErrors = errorsSlice.reducer;

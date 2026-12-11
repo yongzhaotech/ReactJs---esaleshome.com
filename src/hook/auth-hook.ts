@@ -64,6 +64,49 @@ const getOidcSettings = async (): Promise<IDPMetadata | null> => {
     }
 };
 
+const buildAuthorizationUrl = async (): Promise<string> => {
+    const oidcSettings = await getOidcSettings();
+    if (!oidcSettings?.authorization_endpoint) {
+        throw new Error("Failed to get valid OIDC settings");
+    }
+
+    const state = generateRandomBase64Url(32);
+    const nonce = generateRandomBase64Url(32);
+    const codeVerifier = generateRandomBase64Url(32);
+    const codeChallenge = await generateCodeChallenge(codeVerifier);
+
+    sessionStorage.setItem("oidc_state", state);
+    sessionStorage.setItem("oidc_nonce", nonce);
+    sessionStorage.setItem("oidc_code_verifier", codeVerifier);
+
+    const authorizationUrl = new URL(oidcSettings.authorization_endpoint);
+    authorizationUrl.search = new URLSearchParams({
+        client_id: OIDC.CLIENT_ID,
+        redirect_uri: OIDC.REDIRECT_URI,
+        response_type: OIDC.RESPONSE_TYPE,
+        scope: OIDC.SCOPE,
+        state,
+        nonce,
+        code_challenge: codeChallenge,
+        code_challenge_method: OIDC.CODE_CHALLENGE_METHOD,
+    }).toString();
+
+    return authorizationUrl.toString();
+};
+
+const retrieveLocalStates = () => {
+    const savedState = sessionStorage.getItem("oidc_state");
+    const codeVerifier = sessionStorage.getItem("oidc_code_verifier");
+    const nonce = sessionStorage.getItem("oidc_nonce");
+
+    // Clean up storage & URL immediately so code/state aren't reused
+    sessionStorage.removeItem("oidc_state");
+    sessionStorage.removeItem("oidc_nonce");
+    sessionStorage.removeItem("oidc_code_verifier");
+    window.history.replaceState({}, document.title, window.location.pathname);
+    return { savedState, codeVerifier, nonce };
+};
+
 export const useAuth = () => {
     const [isAuthenticated, setIsAuthenticated] = useState(false);
     const [user, setUser] = useState<AuthStatus["user"]>();
@@ -90,15 +133,7 @@ export const useAuth = () => {
                 hasProcessedCallback.current = true;
 
                 try {
-                    const savedState = sessionStorage.getItem("oidc_state");
-                    const codeVerifier = sessionStorage.getItem("oidc_code_verifier");
-                    const nonce = sessionStorage.getItem("oidc_nonce");
-
-                    // Clean up storage & URL immediately so code/state aren't reused
-                    sessionStorage.removeItem("oidc_state");
-                    sessionStorage.removeItem("oidc_nonce");
-                    sessionStorage.removeItem("oidc_code_verifier");
-                    window.history.replaceState({}, document.title, window.location.pathname);
+                    const { savedState, codeVerifier, nonce } = retrieveLocalStates();
 
                     if (!savedState || savedState !== returnedState) {
                         throw new Error("Invalid OIDC state (possible CSRF attack)");
@@ -159,33 +194,8 @@ export const useAuth = () => {
     }, []);
 
     const signIn = async () => {
-        const oidcSettings = await getOidcSettings();
-        if (!oidcSettings?.authorization_endpoint) {
-            throw new Error("Failed to get valid OIDC settings");
-        }
-
-        const state = generateRandomBase64Url(32);
-        const nonce = generateRandomBase64Url(32);
-        const codeVerifier = generateRandomBase64Url(32);
-        const codeChallenge = await generateCodeChallenge(codeVerifier);
-
-        sessionStorage.setItem("oidc_state", state);
-        sessionStorage.setItem("oidc_nonce", nonce);
-        sessionStorage.setItem("oidc_code_verifier", codeVerifier);
-
-        const authorizationUrl = new URL(oidcSettings.authorization_endpoint);
-        authorizationUrl.search = new URLSearchParams({
-            client_id: OIDC.CLIENT_ID,
-            redirect_uri: OIDC.REDIRECT_URI,
-            response_type: OIDC.RESPONSE_TYPE,
-            scope: OIDC.SCOPE,
-            state,
-            nonce,
-            code_challenge: codeChallenge,
-            code_challenge_method: OIDC.CODE_CHALLENGE_METHOD,
-        }).toString();
-
-        window.location.assign(authorizationUrl.toString());
+        const authorizationUrl = await buildAuthorizationUrl();
+        window.location.assign(authorizationUrl);
     };
 
     const signOut = async () => {
