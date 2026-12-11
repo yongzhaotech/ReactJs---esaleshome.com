@@ -1,7 +1,7 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
+import { useAuthenticationContext } from '../context/authentication-context';
 import RootReducer from '../reducer';
-import { session } from '../utils';
 import { useLocalizationContext } from '../context/localization-context';
 import { InputLabel, SubmitButton } from '../box/form-fields';
 
@@ -19,7 +19,8 @@ const UserProfile = () => {
 	const { profile } = useSelector((state: RootState) => state.USER) as UserProfileState;
 	const { getLocalizedLabel: getLabel } = useLocalizationContext();
 
-	if (!session.userSignedIn) {
+	const { isAuthenticated } = useAuthenticationContext();
+	if (!isAuthenticated) {
 		return null;
 	}
 

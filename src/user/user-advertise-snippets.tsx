@@ -2,11 +2,10 @@ import React, { useCallback } from 'react';
 import { AdInfo } from '../common/ad-info';
 import { useSelector, useDispatch } from 'react-redux';
 import RootReducer from '../reducer';
-import { session } from '../utils';
 import { useLocalizationContext } from '../context/localization-context';
 import { useServerFunctions, useUserFunctions } from '../hook/user-function-hook';
 import { saveStateObjects } from '../action';
-
+import { useAuthenticationContext } from '../context/authentication-context';
 import type { UserAdvertiseItem } from '../types/user';
 
 type RootState = ReturnType<typeof RootReducer>;
@@ -19,6 +18,7 @@ type UserState = {
 type ExpandState = { EXPANDEDADS: Record<string, number> };
 
 const UserAdvertiseSnippets = () => {
+	const { isAuthenticated } = useAuthenticationContext();
 	const dispatch = useDispatch();
 	const { EXPANDEDADS = {} } = useSelector((state: RootState) => state.OBJECTS) as ExpandState;
 	const { profile, ads } = useSelector((state: RootState) => state.USER) as UserState;
@@ -42,7 +42,7 @@ const UserAdvertiseSnippets = () => {
 		[EXPANDEDADS, dispatch]
 	);
 
-	if (!session.userSignedIn || !profile || !ads) {
+	if (!isAuthenticated || !profile || !ads) {
 		// let the ErrorBoundary shows the error fallback
 		throw new Error('error');
 	}

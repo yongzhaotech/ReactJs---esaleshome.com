@@ -1,15 +1,16 @@
 import React from 'react';
 import { Helper } from '../common/js-funcs';
 import AdminTabs from './admin/admin-tabs';
-import { session } from '../utils';
 import { useLocalizationContext } from '../context/localization-context';
 import { useUserFunctions } from '../hook/user-function-hook';
+import { useAuthenticationContext } from '../context/authentication-context';
 
 const UserTabs = () => {
 	const { getLocalizedLabel: getLabel } = useLocalizationContext();
-	const { signOut, userPage } = useUserFunctions();
+	const { userPage } = useUserFunctions();
 
-	if (session.userSignedIn) {
+	const { isAuthenticated, signOut } = useAuthenticationContext();
+	if (isAuthenticated) {
 		return (
 			<section>
 				<span

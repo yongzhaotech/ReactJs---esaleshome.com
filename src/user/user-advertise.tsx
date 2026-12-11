@@ -3,19 +3,20 @@ import { ErrorBoundary } from 'react-error-boundary';
 import { useDispatch } from 'react-redux';
 import UserTabs from './user-tabs';
 import { fetchUserData } from '../action';
-import { session } from '../utils';
 import ReactLoader from '../ad/react-loader';
+import { useAuthenticationContext } from '../context/authentication-context';
 
 const Snippets = lazy(() => import('./user-advertise-snippets'));
 
 const UserAdvertise = () => {
 	const dispatch = useDispatch();
+	const { isAuthenticated } = useAuthenticationContext();
 
 	useEffect(() => {
-		if (session.userSignedIn) {
+		if (isAuthenticated) {
 			dispatch(fetchUserData([{ dataKey: 'profile' }, { dataKey: 'ads' }]));
 		}
-	}, [dispatch]);
+	}, [dispatch, isAuthenticated]);
 
 	return (
 		<>

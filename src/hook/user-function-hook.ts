@@ -3,7 +3,7 @@ import { messageCenter, ADD_MESSAGE } from '../action';
 import { Http } from '../common/http-client';
 import { useSelector, useDispatch } from 'react-redux';
 import RootReducer from '../reducer';
-import { signOut as signUserOut, fetchUserDataSuccess, updateStateModelData } from '../action';
+import { fetchUserDataSuccess, updateStateModelData } from '../action';
 import type { Identifier } from '../types/common';
 import { route, Cache } from '../utils';
 
@@ -71,14 +71,6 @@ const dataFetchInfo: Record<DataKey, DataFetchInfo> = {
 
 type RootState = ReturnType<typeof RootReducer>;
 
-export const signOut = () =>
-	Http.ServerRequest('sign-out', { action: 'sign_out' }).then(response => {
-		if (response.data.ok) {
-			Cache.clear();
-		}
-		return response;
-	});
-
 export const fetchUserDataFromServer = ({ dataKey, page }: UserDataFetchArg) => {
 	const info = dataFetchInfo[dataKey],
 		requestData = { ...info.requestData, ...(page ? { start: page.i } : {}) };
@@ -95,10 +87,6 @@ export const useUserFunctions = () => {
 	const dispatch = useDispatch();
 	const user = useSelector((state: RootState) => state.USER);
 	const { ads: currentAds = [] } = user;
-
-	const signOut = useCallback(() => {
-		dispatch(signUserOut());
-	}, [dispatch]);
 
 	const remove = useCallback(
 		(ad: UserAd) => {
@@ -117,7 +105,7 @@ export const useUserFunctions = () => {
 		route.location(page);
 	};
 
-	return { signOut, remove, userPage };
+	return { remove, userPage };
 };
 
 export const useServerFunctions = () => {

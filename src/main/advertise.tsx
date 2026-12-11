@@ -7,6 +7,7 @@ import { Http } from '../common/http-client';
 import { connection } from '../common/config';
 import { LocalizationContext } from '../context/localization-context';
 import { ReferenceContext } from '../context/reference-context';
+import { AuthenticationContext } from '../context/authentication-context';
 import { session } from '../utils';
 
 interface AdvertiseProps {
@@ -48,7 +49,9 @@ const Advertise = ({ cookies }: AdvertiseProps) => {
 	return launchApplication > 0 ? (
 		<LocalizationContext cookies={cookies}>
 			<ReferenceContext>
-				<RouteEngine />
+				<AuthenticationContext>
+					<RouteEngine />
+				</AuthenticationContext>
 			</ReferenceContext>
 		</LocalizationContext>
 	) : (

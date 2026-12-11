@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import RootReducer from '../reducer';
-import { session, route } from '../utils';
+import { route } from '../utils';
 import { useLocalizationContext } from '../context/localization-context';
 import ImageList from './image-list';
 import ContactPhone from './contact-phone';
@@ -14,6 +14,7 @@ import { useFunctions } from '../hook/ad-function-hook';
 import { initCity, initItem } from '../hook/dropdown-hook';
 import UserTabs from '../user/user-tabs';
 import { fetchUserData, fetchUserAdvertise, clearStateModelData } from '../action';
+import { useAuthenticationContext } from '../context/authentication-context';
 
 type RootState = ReturnType<typeof RootReducer>;
 
@@ -33,6 +34,7 @@ type MODELSState = Record<string, any> & {
 type POSTERRORSState = Record<string, string | undefined>;
 
 const EditAdvertise = () => {
+	const { isAuthenticated } = useAuthenticationContext();
 	const dispatch = useDispatch();
 	const POSTERRORS = useSelector((state: RootState) => state.POSTERRORS) as POSTERRORSState;
 	const MODELS = useSelector((state: RootState) => state.MODELS) as MODELSState;
@@ -53,14 +55,14 @@ const EditAdvertise = () => {
 
 	useEffect(() => {
 		dispatch(fetchUserData([{ dataKey: 'profile' }]));
-		if (session.userSignedIn && advertiseId) {
+		if (isAuthenticated && advertiseId) {
 			dispatch(fetchUserAdvertise(advertiseId));
 		}
 
 		return () => {
 			dispatch(clearStateModelData());
 		};
-	}, [dispatch, advertiseId]);
+	}, [dispatch, advertiseId, isAuthenticated]);
 
 	const onClick = useCallback(() => {
 		route.goBack();
@@ -76,7 +78,7 @@ const EditAdvertise = () => {
 	return (
 		<>
 			<UserTabs />
-			{session.userSignedIn && (
+			{isAuthenticated && (
 				<form name='work_on_advertise' action='edit-ad' encType='multipart/form-data'>
 					<div className='ad_inline_block'>
 						<div className='ad_box_title'>
