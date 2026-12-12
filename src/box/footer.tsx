@@ -19,7 +19,7 @@ type MessageCenter = {
 	functionFlag?: boolean;
 };
 
-const Footer = ({ isAuthenticated, userName, signIn, signOut }: FooterProps) => {
+const Footer = ({ isAuthenticated, userName, signIn, signOut, isSigningOut }: FooterProps) => {
 	const boxes = useSelector((state: RootState) => state.BOXES);
 	const {
 		MESSAGEFLAG = '',
@@ -36,8 +36,13 @@ const Footer = ({ isAuthenticated, userName, signIn, signOut }: FooterProps) => 
 			<div className='footer'>
 				{isAuthenticated && userName && <span className='user-name'>{userName}</span>}
 				{isAuthenticated ? (
-					<button type='button' className='custom-button-white btn btn-default btn-sm' onClick={signOut}>
-						Single sign-out
+					<button
+						disabled={isSigningOut}
+						type='button'
+						className={`custom-button-white btn btn-default btn-sm ${isSigningOut ? 'disabled' : ''}`}
+						onClick={signOut}
+					>
+						{isSigningOut ? 'Signing out...' : 'Single sign-out'}
 					</button>
 				) : (
 					<button type='button' className='custom-button-white btn btn-default btn-sm' onClick={signIn}>

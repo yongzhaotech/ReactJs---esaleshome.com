@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useTransition, useEffect, useRef, useState } from "react";
 import { OIDC } from "../common/config";
 import type { IDPMetadata } from "../types";
 
@@ -108,6 +108,7 @@ const retrieveLocalStates = () => {
 export const useAuth = () => {
     const [isAuthenticated, setIsAuthenticated] = useState(false);
     const [user, setUser] = useState<AuthStatus["user"]>();
+    const [isPending, startTransition] = useTransition();
     const hasProcessedCallback = useRef(false);
 
     useEffect(() => {
@@ -213,5 +214,11 @@ export const useAuth = () => {
         }
     };
 
-    return { isAuthenticated, user, signIn, signOut };
+    const signOutWithTransition = () => {
+        startTransition(async () => {
+            await signOut();
+        });
+    };
+
+    return { isAuthenticated, user, signIn, signOut: signOutWithTransition, isSigningOut: isPending };
 };
