@@ -1,10 +1,10 @@
 {
   "latestErrorEvent": {
     "code": "TYPE-001",
-    "message": "Failed to generate type declaration. Execute the below cmd to reproduce and fix the error. #TYPE-001\nargs: {\"cmd\":\"\\\"C:\\\\\\\\Program Files\\\\\\\\nodejs\\\\\\\\node.exe\\\" C:\\\\Users\\\\laoye\\\\codes\\\\apps\\\\esalehome-project\\\\ReactJs---esaleshome.com\\\\node_modules\\\\typescript\\\\bin\\\\tsc --project C:\\\\Users\\\\laoye\\\\codes\\\\apps\\\\esalehome-project\\\\ReactJs---esaleshome.com\\\\node_modules\\\\.federation\\\\tsconfig.c202cfb641fe90b2bad342accb0f470d.json\"}\nView the docs to see how to solve: https://module-federation.io/guide/troubleshooting/type#type-001",
+    "message": "Failed to generate type declaration. Execute the below cmd to reproduce and fix the error. #TYPE-001\nargs: {\"cmd\":\"\\\"C:\\\\\\\\Program Files\\\\\\\\nodejs\\\\\\\\node.exe\\\" C:\\\\Users\\\\laoye\\\\codes\\\\apps\\\\esalehome-project\\\\ReactJs---esaleshome.com\\\\node_modules\\\\typescript\\\\bin\\\\tsc --project C:\\\\Users\\\\laoye\\\\codes\\\\apps\\\\esalehome-project\\\\ReactJs---esaleshome.com\\\\node_modules\\\\.federation\\\\tsconfig.71e28e17e9bd5f4162dd657f883d0c24.json\"}\nView the docs to see how to solve: https://module-federation.io/guide/troubleshooting/type#type-001",
     "args": {
-      "cmd": "\"C:\\\\Program Files\\\\nodejs\\\\node.exe\" C:\\Users\\laoye\\codes\\apps\\esalehome-project\\ReactJs---esaleshome.com\\node_modules\\typescript\\bin\\tsc --project C:\\Users\\laoye\\codes\\apps\\esalehome-project\\ReactJs---esaleshome.com\\node_modules\\.federation\\tsconfig.c202cfb641fe90b2bad342accb0f470d.json"
+      "cmd": "\"C:\\\\Program Files\\\\nodejs\\\\node.exe\" C:\\Users\\laoye\\codes\\apps\\esalehome-project\\ReactJs---esaleshome.com\\node_modules\\typescript\\bin\\tsc --project C:\\Users\\laoye\\codes\\apps\\esalehome-project\\ReactJs---esaleshome.com\\node_modules\\.federation\\tsconfig.71e28e17e9bd5f4162dd657f883d0c24.json"
     },
-    "timestamp": 1797015175422
+    "timestamp": 1797033505150
   }
 }

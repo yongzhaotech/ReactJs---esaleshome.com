@@ -14,7 +14,7 @@ import type { NavProps } from '../types';
 
 type RootState = ReturnType<typeof RootReducer>;
 
-const Navigation = ({ isAuthenticated, signIn, signOut }: NavProps) => {
+const Navigation = ({ isAuthenticated, signIn, signOut, isSigningOut }: NavProps) => {
 	const boxState = useSelector((state: RootState) => state.BOXES);
 	const box = typeof boxState.box === 'string' ? boxState.box : '';
 	const Box = Boxes[box];
@@ -77,8 +77,8 @@ const Navigation = ({ isAuthenticated, signIn, signOut }: NavProps) => {
 					{getLocalizedLabel('c_key_search')}
 				</label>
 				{isAuthenticated && (
-					<div className='nav_btn' onClick={signOut}>
-						Single sign-out
+					<div className={`nav_btn ${isSigningOut ? 'disabled' : ''}`} onClick={signOut}>
+						{isSigningOut ? 'Signing out...' : 'Single sign-out'}
 					</div>
 				)}
 				<input

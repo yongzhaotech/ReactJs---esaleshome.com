@@ -29,5 +29,6 @@ export type NavProps = {
   isAuthenticated: boolean;
   userName?: string;
   signIn: () => Promise<void>;
-  signOut: () => Promise<unknown>;
+  signOut: () => void;
+  isSigningOut: boolean;
 };

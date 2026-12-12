@@ -29,11 +29,23 @@ const RouteComponent = (props: RouteComponentProps<any>, Comp: ComponentType) =>
 };
 
 const RouteEngine = () => {
-	const { isAuthenticated, signOut, signIn, user: { name: userName } = {} } = useAuthenticationContext();
+	const {
+		isAuthenticated,
+		signOut,
+		signIn,
+		isSigningOut,
+		user: { name: userName } = {},
+	} = useAuthenticationContext();
 
 	return (
 		<>
-			<Navigation isAuthenticated={isAuthenticated} userName={userName} signIn={signIn} signOut={signOut} />
+			<Navigation
+				isAuthenticated={isAuthenticated}
+				userName={userName}
+				signIn={signIn}
+				signOut={signOut}
+				isSigningOut={isSigningOut}
+			/>
 			<Router>
 				<Switch>
 					{Config.filter(filterRoute(isAuthenticated)).map((route, index) => (
@@ -46,7 +58,13 @@ const RouteEngine = () => {
 					))}
 				</Switch>
 			</Router>
-			<Footer isAuthenticated={isAuthenticated} userName={userName} signIn={signIn} signOut={signOut} />
+			<Footer
+				isAuthenticated={isAuthenticated}
+				userName={userName}
+				signIn={signIn}
+				signOut={signOut}
+				isSigningOut={isSigningOut}
+			/>
 			<Loading />
 		</>
 	);
