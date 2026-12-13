@@ -7,6 +7,7 @@ import { store, persistor } from '../store';
 import { Engine } from '../common/engine';
 import { LocalizationContext } from '../context/localization-context'; // Verify exact import name/path
 import { ReferenceContext } from '../context/reference-context'; // Verify exact import name/path
+import { AuthenticationContext } from '../context/authentication-context';
 import AdvertiseList from '../ad/advertise-list';
 import LargeImages from '../box/large-images';
 
@@ -29,16 +30,18 @@ const AdvertiseListShell = withCookies(({ cookies }: ReactCookieProps) => {
 	return (
 		<LocalizationContext cookies={cookies as Cookies}>
 			<ReferenceContext>
-				<BrowserRouter>
-					{/* Match the outer wrapper from public/index.html & advertise.tsx so grid Less selectors match */}
-					<div id='esaleshome-root'>
-						<main id='ad_content_area'>
-							<AdvertiseList shell />
-							<LargeImages />
-							<Loading />
-						</main>
-					</div>
-				</BrowserRouter>
+				<AuthenticationContext>
+					<BrowserRouter>
+						{/* Match the outer wrapper from public/index.html & advertise.tsx so grid Less selectors match */}
+						<div id='esaleshome-root'>
+							<main id='ad_content_area'>
+								<AdvertiseList shell />
+								<LargeImages />
+								<Loading />
+							</main>
+						</div>
+					</BrowserRouter>
+				</AuthenticationContext>
 			</ReferenceContext>
 		</LocalizationContext>
 	);
