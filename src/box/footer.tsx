@@ -1,12 +1,14 @@
-import React from 'react';
-import { useSelector } from 'react-redux';
+import React, { useCallback, useState } from 'react';
+import { useSelector, useDispatch } from 'react-redux';
 import browser from '../image/gui/search-icon.svg';
 import { Helper } from '../common/js-funcs';
+import { useDebounce } from '../hook/debounce';
 import { useLocalizationContext } from '../context/localization-context';
 import Menus from './menus';
 import MessageBox from './message-box';
 import LargeImages from './large-images';
 import RootReducer from '../reducer';
+import { keyWordSearch } from '../action';
 import type { NavProps } from '../types';
 
 type FooterProps = NavProps;
@@ -28,6 +30,19 @@ const Footer = ({ isAuthenticated, userName, signIn, signOut, isSigningOut }: Fo
 	} = useSelector((state: RootState) => state.messageCenter) as MessageCenter;
 
 	const { getLocalizedLabel } = useLocalizationContext();
+	const dispatch = useDispatch();
+	const [word, setWord] = useState('');
+	const onChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+		setWord(event.target.value);
+	};
+	const search = useCallback(() => {
+		if (word) {
+			dispatch(keyWordSearch(word));
+		}
+	}, [word, dispatch]);
+
+	useDebounce(search);
+
 	const off = boxes.box === 'search' ? 'off' : '';
 	const siteMsg = MESSAGEFLAG ? 'site_msg_active' : 'site_msg';
 
@@ -57,14 +72,16 @@ const Footer = ({ isAuthenticated, userName, signIn, signOut, isSigningOut }: Fo
 				>
 					<img alt='' title={getLocalizedLabel('c_search')} className={`svg-icon ${off}`} src={browser} />
 				</button>
-				<div
-					className='fb-like'
-					data-href='http://esaleshome.com'
-					data-layout='button'
-					data-action='like'
-					data-show-faces='true'
-					data-share='true'
-				></div>
+				<input
+					name='keyWordSearch'
+					id='keyWordSearch'
+					className='key-word-search'
+					placeholder={getLocalizedLabel('c_key_search')}
+					onChange={onChange}
+				/>
+				<label htmlFor='keyWordSearch' className='visually-hidden'>
+					{getLocalizedLabel('c_key_search')}
+				</label>
 			</div>
 			<section className={siteMsg}>
 				<MessageBox messageCenter={{ MESSAGEFLAG, MESSAGE, functionFlag }} />

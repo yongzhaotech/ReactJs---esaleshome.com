@@ -88,7 +88,7 @@ const AdvertiseResults = ({
 				<SearchTerms />
 				<div className='page-list'>
 					<PagesList {...{ pages, searchAd, currentPage, ads, onHomePageChange }} />
-					{ads.length > 1 ? <SortAds onSort={onSort} sort={sorting} /> : null}
+					{ads.length > 1 && <SortAds onSort={onSort} sort={sorting} />}
 				</div>
 				<AdvertiseSnippets ads={ads} shell={shell} />
 			</React.Fragment>
