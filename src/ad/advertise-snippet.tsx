@@ -7,6 +7,7 @@ import Glyphicon from './ad-glyphicon';
 import type { Advertise } from '../types/ad';
 import { useLocalizationContext } from '../context/localization-context';
 import { useAdvertiseFunctions } from '../hook/advertise-hook';
+import { useAuthenticationContext } from '../context/authentication-context';
 
 interface AdvertiseSnippetProps {
 	ad: Advertise;
@@ -21,6 +22,10 @@ interface AdvertiseSnippetState {
 }
 
 const Href = ({ ad: { id, name }, shell = false }: AdvertiseSnippetProps) => {
+	const { isAuthenticated, signIn } = useAuthenticationContext();
+	if (!isAuthenticated) {
+		return <button className='react-link' onClick={signIn}>{name}</button>;
+	}
 	if (shell) {
 		return (
 			<a className='react-link' href={`${reactAppBase}/ads/ad-detail/${id}`}>
