@@ -12,7 +12,7 @@ const toggles = {
 
 type Lang = keyof typeof langs;
 
-const options = { domain: '.app.test', path: '/' };
+const options = { domain: '.laoye-frontend.ca', path: '/' };
 
 class Session {
 	#_cookies: Cookies | null = null;
