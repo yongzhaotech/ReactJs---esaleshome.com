@@ -752,46 +752,6 @@ textarea {resize:none;}
 	div.footer {width: 800px;}
 }
 
-@media only screen and (max-width: 767px) {
-	nav#ad_title_bar {
-		position: sticky;
-		top: 0px;
-	}
-
-	nav#ad_title_bar > .btn_list {
-		display: grid;
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-		align-items: stretch;
-		justify-content: stretch;
-		width: 100%;
-
-		.nav_btn {
-			width: auto;
-			min-width: 0;
-			height: auto;
-			min-height: 35px;
-			margin-right: 0;
-			padding: 4px 2px;
-			font-size: 9pt;
-			line-height: 1.1;
-			text-align: center;
-			overflow-wrap: anywhere;
-		}
-	}
-
-	input.key-word-search {
-		position: static;
-		grid-column: 1 / -1;
-		width: calc(100% - 12px);
-		height: 32px;
-		margin: 4px 6px;
-	}
-
-	main#ad_content_area {
-		padding-top: 8px;
-	}
-}
-
 @keyframes rotateForever {
 	from {transform: rotate(0deg);}
 	to {transform: rotate(360deg);}
