@@ -47,7 +47,7 @@ const Navigation = ({ isAuthenticated, signIn, signOut, isSigningOut }: NavProps
 					</div>
 				) : (
 					<div className='nav_btn' onClick={signIn}>
-						Single sign-on
+						SSO
 					</div>
 				)}
 				<div className='nav_btn' onClick={goHome}>
@@ -61,7 +61,7 @@ const Navigation = ({ isAuthenticated, signIn, signOut, isSigningOut }: NavProps
 				</div>
 				{isAuthenticated && (
 					<div className={`nav_btn ${isSigningOut ? 'disabled' : ''}`} onClick={signOut}>
-						{isSigningOut ? 'Signing out...' : 'Single sign-out'}
+						{isSigningOut ? 'Signing out...' : 'Sign out'}
 					</div>
 				)}
 				{Box && (
