@@ -51,8 +51,7 @@ function* searchAdvertise(action: AnyAction): TypedSaga {
 	try {
 		yield put(Action.loadingData(true, true));
 		const requestData = yield select((state: { MODELS: Record<string, any> }) => state.MODELS);
-		requestData.start = action.start;
-		const dataSet = yield call(AdInfo.searchAdvertise, requestData);
+		const dataSet = yield call(AdInfo.searchAdvertise, { ...requestData, start: action.start });
 		if (dataSet.error) {
 			yield put(Action.messageCenter(Action.ADD_MESSAGE, dataSet.error, true));
 		} else {
