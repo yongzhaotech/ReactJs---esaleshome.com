@@ -211,11 +211,11 @@ AdminFunction = {
 						
 					if(visitor_date) {
 						html = (
-							<table style={{width: "50%", border: "0px"}}>
+							<table style={{border: "0px"}}>
 								<tbody>
 								{
 									lists.map((list, idx) => (
-										 <tr key={`${list.create_time}${idx}`}><td style={{width: "30%", fontWeight: "normal"}}>{list.create_time}</td><td>{list.uri}</td></tr>
+										 <tr key={`${list.create_time}${idx}`}><td style={{fontWeight: "normal"}}>{list.create_time}</td><td style={{padding: "1px 10px"}}>{list.uri}</td></tr>
 									))
 								}
 								</tbody>
@@ -223,11 +223,11 @@ AdminFunction = {
 						);
 					}else {
 						html = (
-							<table style={{width: "60%", border: "0px"}}>
+							<table style={{border: "0px"}}>
 								<tbody>
 								{
 									lists.map((list, idx) => (
-										 <tr key={`${list.create_time}${idx}`} id={`ip_${list.ip}_${list.create_time}`}><td style={{width: "40%", fontWeight: "bold", cursor: "pointer"}} onClick={() => {AdminFunction.hitDetails(`${list.ip}_${list.create_time}`)}}>{list.create_time} ({list.week_day})</td><td>{list.count}</td></tr>
+										 <tr key={`${list.create_time}${idx}`} id={`ip_${list.ip}_${list.create_time}`}><td style={{fontWeight: "bold", cursor: "pointer"}} onClick={() => {AdminFunction.hitDetails(`${list.ip}_${list.create_time}`)}}>{list.create_time} ({list.week_day})</td><td style={{padding: "1px 10px"}}>{list.count}</td></tr>
 									))
 								}
 								</tbody>
