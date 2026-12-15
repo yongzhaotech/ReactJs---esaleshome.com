@@ -180,11 +180,13 @@ AdminFunction = {
         }else {
             let v_ip = visitorIp,
                 v_date = '';
-            const match = visitorIp.match(/^(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})_(\d{4}-\d{2}-\d{2})$/);
-			if(match) {
-                v_ip = match[1];
-                v_date = match[2];
-            }
+			const separator = visitorIp.lastIndexOf('_');
+			const possibleDate = visitorIp.slice(separator + 1);
+
+			if (separator !== -1 && /^\d{4}-\d{2}-\d{2}$/.test(possibleDate)) {
+				v_ip = visitorIp.slice(0, separator);
+				v_date = possibleDate;
+			}
             let new_row = tb.insertRow(this_index + 1);
             new_row.id = 'detail_' + visitorIp;
 			new_row.className = this_row.className;
