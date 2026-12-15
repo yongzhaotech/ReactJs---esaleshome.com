@@ -14,6 +14,7 @@ import AdminVisitorHits from '../user/admin/admin-visitor-hits';
 import AdminPerm from '../user/admin/admin-perm';
 import SaveCategory from '../user/admin/save-category';
 import SaveSubCategory from '../user/admin/save-sub-category';
+import AutoSignIn from '../box/auto-sign-in';
 
 export interface RouteDefinition {
 	exact?: boolean;
@@ -86,6 +87,11 @@ const Config: RouteDefinition[] = [
 	{
 		path: '/ads/visitor-ad/:behavior',
 		comp: VisitorAdvertise
+	},
+	{
+		path: '/ads/auto-sign-in',
+		isPublic: true,
+		comp: AutoSignIn
 	},
 	{
 		list: true,

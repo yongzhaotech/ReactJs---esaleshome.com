@@ -1,4 +1,4 @@
-import { useTransition, useEffect, useRef, useState } from "react";
+import { useTransition, useEffect, useRef, useState, useCallback } from "react";
 import { OIDC } from "../common/config";
 import type { IDPMetadata } from "../types";
 
@@ -107,12 +107,15 @@ const retrieveLocalStates = () => {
 
 export const useAuth = () => {
     const [isAuthenticated, setIsAuthenticated] = useState(false);
+    const [isAuthLoading, setIsAuthLoading] = useState(true);
     const [user, setUser] = useState<AuthStatus["user"]>();
     const [isPending, startTransition] = useTransition();
     const hasProcessedCallback = useRef(false);
+    const isSigningIn = useRef(false);
 
     useEffect(() => {
         const initAuth = async () => {
+          try {
             const urlParams = new URLSearchParams(window.location.search);
             const code = urlParams.get("code");
             const returnedState = urlParams.get("state");
@@ -187,15 +190,29 @@ export const useAuth = () => {
             const { isAuthenticated = false, user } = await getAuthStatus() ?? {};
             setIsAuthenticated(isAuthenticated);
             setUser(user);
+          } catch (err) {
+            console.error("Authentication initialization failed:", err);
+            setIsAuthenticated(false);
+            setUser(undefined);
+          } finally {
+            setIsAuthLoading(false);
+          }
         };
 
         initAuth();
     }, []);
 
-    const signIn = async () => {
-        const authorizationUrl = await buildAuthorizationUrl();
-        window.location.assign(authorizationUrl);
-    };
+    const signIn = useCallback(async () => {
+        if (isSigningIn.current) return;
+        isSigningIn.current = true;
+        try {
+            const authorizationUrl = await buildAuthorizationUrl();
+            window.location.assign(authorizationUrl);
+        } catch (err) {
+            isSigningIn.current = false;
+            throw err;
+        }
+    }, []);
 
     const signOut = async () => {
         try {
@@ -220,5 +237,5 @@ export const useAuth = () => {
         });
     };
 
-    return { isAuthenticated, user, signIn, signOut: signOutWithTransition, isSigningOut: isPending };
+    return { isAuthenticated, isAuthLoading, user, signIn, signOut: signOutWithTransition, isSigningOut: isPending };
 };

@@ -6,17 +6,18 @@ type AuthenticationContextType = ReturnType<typeof useAuth>;
 export const Context = createContext<AuthenticationContextType | null>(null);
 
 export const AuthenticationContext = ({ children }: { children: React.ReactNode }) => {
-	const { isAuthenticated, signOut, signIn, user, isSigningOut } = useAuth();
+	const { isAuthenticated, isAuthLoading, signOut, signIn, user, isSigningOut } = useAuth();
 
 	const value = useMemo(
 		() => ({
 			isAuthenticated,
+			isAuthLoading,
 			isSigningOut,
 			signOut,
 			signIn,
 			user,
 		}),
-		[isAuthenticated, isSigningOut, signOut, signIn, user]
+		[isAuthenticated, isAuthLoading, isSigningOut, signOut, signIn, user]
 	);
 
 	return <Context.Provider value={value}>{children}</Context.Provider>;
