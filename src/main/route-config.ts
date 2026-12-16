@@ -58,6 +58,7 @@ const Config: RouteDefinition[] = [
 	},
 	{
 		path: '/ads/set-pwd/:accCode',
+		isPublic: true,
 		comp: SetPassword
 	},
 	{

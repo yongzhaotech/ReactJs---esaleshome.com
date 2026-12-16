@@ -17,7 +17,7 @@ type MODELSState = {
 
 const SetPassword = () => {
 	const MODELS = useSelector((state: RootState) => state.MODELS) as MODELSState;
-	const ERRORS = useSelector((state: RootState) => state.MODELS) as ERRORSState;
+	const ERRORS = useSelector((state: RootState) => state.ERRORS) as ERRORSState;
 	const dispatch = useDispatch();
 	const { validateAccCode } = useServerFunctions();
 	const { getLocalizedLabel: getLabel } = useLocalizationContext();
