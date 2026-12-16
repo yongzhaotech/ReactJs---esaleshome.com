@@ -111,7 +111,6 @@ export const useAuth = () => {
     const [user, setUser] = useState<AuthStatus["user"]>();
     const [isPending, startTransition] = useTransition();
     const hasProcessedCallback = useRef(false);
-    const isSigningIn = useRef(false);
 
     useEffect(() => {
         const initAuth = async () => {
@@ -203,13 +202,10 @@ export const useAuth = () => {
     }, []);
 
     const signIn = useCallback(async () => {
-        if (isSigningIn.current) return;
-        isSigningIn.current = true;
         try {
             const authorizationUrl = await buildAuthorizationUrl();
             window.location.assign(authorizationUrl);
         } catch (err) {
-            isSigningIn.current = false;
             throw err;
         }
     }, []);
