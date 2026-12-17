@@ -7,17 +7,19 @@ const AutoSignIn = () => {
     const history = useHistory();
 
     React.useEffect(() => {
-        if (!isAuthLoading && !isAuthenticated) {
-            void signIn().catch((error: unknown) => {
-                console.error('Unable to start sign-in:', error);
-            });
-        }
-        if (!isAuthLoading && isAuthenticated) {
+        if (isAuthLoading) return;
+
+        if (isAuthenticated) {
             history.replace('/ads');
+            return;
         }
+
+        void signIn().catch((error: unknown) => {
+            console.error('Unable to start sign-in:', error);
+        });
     }, [signIn, isAuthLoading, isAuthenticated, history]);
 
-	return null;
+    return null;
 };
 
 export default AutoSignIn;
