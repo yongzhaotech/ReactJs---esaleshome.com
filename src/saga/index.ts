@@ -128,21 +128,6 @@ function* fetchUserAdvertise(action: AnyAction): TypedSaga {
 	}
 }
 
-function* fetchVisitorAdvertise(): TypedSaga {
-	try {
-		yield put(Action.loadingData(true, true));
-		const dataSet = yield call(AdInfo.fetchVisitorAdvertise);
-		if (dataSet.error) {
-			yield put(Action.messageCenter(Action.ADD_MESSAGE, dataSet.error, true));
-		} else {
-			yield put(Action.updateStateModelData(dataSet.resultSets));
-		}
-		yield put(Action.loadingData());
-	} catch (error) {
-		yield put(Action.messageCenter(Action.ADD_MESSAGE, error, true));
-	}
-}
-
 function* fetchUserData(action: AnyAction): TypedSaga {
 	try {
 		yield put(Action.loadingData(true, true));
@@ -241,7 +226,6 @@ export default function* RootSaga(): TypedSaga {
 		takeLatest(Action.SEARCH_ADVERTISE, searchAdvertise),
 		takeLatest(Action.SELECT_SEARCH_TERM, selectSearchTerm),
 		takeLatest(Action.FETCH_USER_ADVERTISE, fetchUserAdvertise),
-		takeLatest(Action.FETCH_VISITOR_ADVERTISE, fetchVisitorAdvertise),
 		takeLatest(Action.KEY_WORD_SEARCH, keyWordSearch),
 		takeEvery(Action.FETCH_USER_DATA, fetchUserData),
 		takeEvery(Action.SEND_FORM_DATA, sendFormData),

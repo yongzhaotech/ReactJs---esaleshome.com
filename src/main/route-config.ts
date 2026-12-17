@@ -4,7 +4,6 @@ import AdvertiseList from '../ad/advertise-list';
 import AdvertiseDetail from '../ad/advertise-detail';
 import PostAdvertise from '../ad/post-advertise';
 import EditAdvertise from '../ad/edit-advertise';
-import VisitorAdvertise from '../ad/visitor-advertise';
 import UserAccount from '../user/user-account';
 import UserAdvertise from '../user/user-advertise';
 import SetPassword from '../user/set-password';
@@ -84,10 +83,6 @@ const Config: RouteDefinition[] = [
 	{
 		path: '/ads/save-subcategory',
 		comp: SaveSubCategory
-	},
-	{
-		path: '/ads/visitor-ad/:behavior',
-		comp: VisitorAdvertise
 	},
 	{
 		path: '/ads/auto-sign-in',

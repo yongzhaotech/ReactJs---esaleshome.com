@@ -57,11 +57,11 @@ const Navigation = ({ isAuthenticated, signIn, signOut, isSigningOut }: NavProps
 					{getLocalizedLabel('c_language')}
 				</div>
 				<div className='nav_btn' onClick={goHostShell}>
-					Host Shell
+					{getLocalizedLabel('c_host_shell')}
 				</div>
 				{isAuthenticated && (
 					<div className={`nav_btn ${isSigningOut ? 'disabled' : ''}`} onClick={signOut}>
-						{isSigningOut ? 'Signing out...' : 'Sign out'}
+						{getLocalizedLabel(isSigningOut ? 'c_signing_out' : 'c_sign_out')}
 					</div>
 				)}
 				{Box && (

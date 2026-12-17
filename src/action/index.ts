@@ -19,7 +19,6 @@ export const USER_SIGNED_IN = 'USER_SIGNED_IN';
 export const FETCH_USER_DATA = 'FETCH_USER_DATA';
 export const FETCH_USER_DATA_SUCCESS = 'FETCH_USER_DATA_SUCCESS';
 export const FETCH_USER_ADVERTISE = 'FETCH_USER_ADVERTISE';
-export const FETCH_VISITOR_ADVERTISE = 'FETCH_VISITOR_ADVERTISE';
 export const SAVE_STATE_OBJECTS = 'SAVE_STATE_OBJECTS';
 export const ASYNC_IMAGE_LOADED = 'ASYNC_IMAGE_LOADED';
 export const LOADING_LARGE_IMAGE_COUNT = 'LOADING_LARGE_IMAGE_COUNT';
@@ -185,10 +184,6 @@ export const userSignedIn = () => ({
 export const fetchUserAdvertise = (advertiseId: Identifier) => ({
 	type: FETCH_USER_ADVERTISE,
 	advertiseId,
-});
-
-export const fetchVisitorAdvertise = () => ({
-	type: FETCH_VISITOR_ADVERTISE,
 });
 
 export const fetchUserData = (args: Record<string, unknown>[]) => ({

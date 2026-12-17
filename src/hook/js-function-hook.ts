@@ -37,10 +37,6 @@ export const useFunctions = () => {
 
 	const launchMenu = useCallback(
 		(boxName: string) => {
-			if (boxName === 'find_visitor_ad' && route.path === '/ads/visitor-ad/edit') {
-				return;
-			}
-
 			dispatch(toggleDropDownMenus());
 			if (box !== boxName) {
 				dispatch(setActionBox({ box: boxName }));

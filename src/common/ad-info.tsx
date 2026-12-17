@@ -264,24 +264,6 @@ const searchSequence = {
 			return fetchUserAdvertiseForEdit('fetch-user-ad', { action: 'fetch_user_ad', advertise_id: advertiseId });
 		},
 
-		fetchVisitorAdvertise: () => {
-			return fetchUserAdvertiseForEdit('fetch-visitor-ad', { action: 'fetch_visitor_ad' });
-		},
-
-		visitorConfirmDeletion: () => {
-			Helper.confirm(getLabel('r_sure_delete'), () => {
-				Http.ServerRequest('delete-visitor-advertise', { action: 'delete_visitor_advertise' }).then(
-					(promise) => {
-						if (promise.data.ok) {
-							Cache.clear();
-							Helper.location('home');
-						} else {
-							Helper.addMessage(promise.data.error, true);
-						}
-					}
-				);
-			});
-		},
 		// cache promise for later use of suspense boundary
 		listAdvertises: (start: Identifier): Promise<Record<string, any>> => {
 			const data = { start };

@@ -130,17 +130,6 @@ export const useServerFunctions = () => {
 		[remove, dispatch]
 	);
 
-	const deleteVisitorAdd = useCallback(() => {
-		Http.ServerRequest('delete-visitor-advertise', { action: 'delete_visitor_advertise' }).then((promise) => {
-			if (promise.data.ok) {
-				Cache.clear();
-				route.location('home');
-			} else {
-				dispatch(messageCenter(ADD_MESSAGE, promise.data.error, true));
-			}
-		});
-	}, [dispatch]);
-
 	const validateAccCode = useCallback(
 		(accCode: string) => {
 			Http.ServerRequest('request', { action: 'validate_acc_code', acc_code: accCode })
@@ -160,5 +149,5 @@ export const useServerFunctions = () => {
 		[dispatch]
 	);
 
-	return { deleteAd, deleteVisitorAdd, validateAccCode };
+	return { deleteAd, validateAccCode };
 };

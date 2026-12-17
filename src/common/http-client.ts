@@ -38,10 +38,6 @@ export const routes: Record<string, Route> = {
 	email_friend_form: {
 		script: 'request',
 	},
-	find_visitor_ad_form: {
-		script: 'request',
-		page: 'visitor-ad/edit',
-	},
 	forget_password_form: {
 		script: 'forget-password',
 	},

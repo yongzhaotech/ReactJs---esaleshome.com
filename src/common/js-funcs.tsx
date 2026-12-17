@@ -88,9 +88,6 @@ const buttonClass = (): ButtonStyle => {
 		}, 1001);
 	},
 	launchMenu = (a: string): void => {
-		if (a === 'find_visitor_ad' && route.path === '/ads/visitor-ad/edit') {
-			return;
-		}
 		setDropDownMenus();
 		attachActionBox(a);
 	},
