@@ -37,15 +37,17 @@ const RouteEngine = () => {
 		user: { name: userName } = {},
 	} = useAuthenticationContext();
 
+	const showNavigation = window.location.pathname !== '/ads/auto-sign-in' || isAuthenticated;
+
 	return (
 		<>
-			<Navigation
+			{showNavigation && <Navigation
 				isAuthenticated={isAuthenticated}
 				userName={userName}
 				signIn={signIn}
 				signOut={signOut}
 				isSigningOut={isSigningOut}
-			/>
+			/>}
 			<Router>
 				<Switch>
 					{Config.filter(filterRoute(isAuthenticated)).map((route, index) => (
@@ -58,13 +60,13 @@ const RouteEngine = () => {
 					))}
 				</Switch>
 			</Router>
-			<Footer
+			{showNavigation && <Footer
 				isAuthenticated={isAuthenticated}
 				userName={userName}
 				signIn={signIn}
 				signOut={signOut}
 				isSigningOut={isSigningOut}
-			/>
+			/>}
 			<Loading />
 		</>
 	);
