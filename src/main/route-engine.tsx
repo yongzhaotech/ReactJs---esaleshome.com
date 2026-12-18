@@ -31,6 +31,7 @@ const RouteComponent = (props: RouteComponentProps<any>, Comp: ComponentType) =>
 const RouteEngine = () => {
 	const {
 		isAuthenticated,
+		isAuthLoading,
 		signOut,
 		signIn,
 		isSigningOut,
@@ -49,16 +50,18 @@ const RouteEngine = () => {
 				isSigningOut={isSigningOut}
 			/>}
 			<Router>
-				<Switch>
-					{Config.filter(filterRoute(isAuthenticated)).map((route, index) => (
-						<Route
-							key={index}
-							exact={route.exact}
-							path={route.path}
-							render={(props) => RouteComponent(props, route.comp)}
-						/>
-					))}
-				</Switch>
+				{!isAuthLoading && (
+					<Switch>
+						{Config.filter(filterRoute(isAuthenticated)).map((route, index) => (
+							<Route
+								key={index}
+								exact={route.exact}
+								path={route.path}
+								render={(props) => RouteComponent(props, route.comp)}
+							/>
+						))}
+					</Switch>
+				)}
 			</Router>
 			{showNavigation && <Footer
 				isAuthenticated={isAuthenticated}

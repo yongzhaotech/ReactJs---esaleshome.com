@@ -10,14 +10,14 @@ import {
     persistStore,
     persistReducer,
 } from 'redux-persist';
-import storage from 'redux-persist/lib/storage';
+import localforage from 'localforage';
 import RootReducer from '../reducer';
 import RootSaga from '../saga';
 import { Engine } from '../common/engine';
 
 const persistConfig = {
     key: 'esaleshome-app',
-    storage,
+    storage: localforage, // Uses IndexedDB automatically
     whitelist: ['language'],
 };
 

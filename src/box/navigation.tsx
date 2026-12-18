@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { Engine } from '../common/engine';
-import { AdInfo } from '../common/ad-info';
 import { useLocalizationContext } from '../context/localization-context';
 import RootReducer from '../reducer';
 import { Boxes } from './boxes';
@@ -25,7 +24,6 @@ const Navigation = ({ isAuthenticated, signIn, signOut, isSigningOut }: NavProps
 	}, []);
 
 	const goHome = () => {
-		AdInfo.listAdvertise();
 		route.location('');
 	};
 
