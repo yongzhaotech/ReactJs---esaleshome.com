@@ -24,6 +24,9 @@ interface AdvertiseSnippetState {
 const Href = ({ ad: { id, name }, shell = false }: AdvertiseSnippetProps) => {
 	const { isAuthenticated, signIn } = useAuthenticationContext();
 	if (!isAuthenticated) {
+		if(shell) {
+			return <a className='react-link' href={`${reactAppBase}/ads/auto-sign-in`}>{name}</a>;
+		}
 		return <button className='react-link' onClick={signIn}>{name}</button>;
 	}
 	if (shell) {
