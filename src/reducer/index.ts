@@ -13,6 +13,7 @@ import {
 import { actionBoxReducer, errorsReducer, postErrorsReducer } from './form-slices';
 import { changeModelProperty } from './model-slice';
 import { asyncLoadedImages, stateObjects, userDataSet } from './user-slices';
+import { syncPostQueue } from './sync-post-slice';
 
 type AppAction = AnyAction;
 
@@ -46,7 +47,8 @@ const RootReducer = combineReducers({
 	USER: userDataSet,
 	OBJECTS: stateObjects,
 	IMAGES: asyncLoadedImages,
-	loadingImagesMessage
+	loadingImagesMessage,
+	syncPostQueue
 });
 
 export default RootReducer;

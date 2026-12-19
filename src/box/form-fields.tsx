@@ -59,8 +59,8 @@ export const ErrorLabel = ({ errorLabel }: ErrorLabelProps) => {
 };
 
 export const SubmitButton = ({ label, name, post = false }: ButtonsProps) => {
-	const { submitForm } = useForm();
-	const errors = useSelector((state: RootState) => post ? state.POSTERRORS : state.ERRORS);
+	const { submitForm, isSubmitting } = useForm();
+	const errors = useSelector((state: RootState) => (post ? state.POSTERRORS : state.ERRORS));
 	const buttonClass = Object.keys(errors).length > 0 ? 'danger' : 'success';
 	const { getLocalizedLabel: getLabel } = useLocalizationContext();
 	const submit = React.useCallback(() => {
@@ -68,7 +68,7 @@ export const SubmitButton = ({ label, name, post = false }: ButtonsProps) => {
 	}, [name, post, submitForm]);
 
 	return (
-		<button type='button' className={`btn btn-${buttonClass} btn-sm`} onClick={submit}>
+		<button type='button' className={`btn btn-${buttonClass} btn-sm`} onClick={submit} disabled={isSubmitting}>
 			{getLabel(label as Label)}
 		</button>
 	);

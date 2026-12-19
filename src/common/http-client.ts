@@ -157,6 +157,32 @@ const submit = (data: {
 	});
 };
 
+const submitQueuedPost = (data: FormData): Promise<ApiResponse> => {
+	trackHit('submit queued post');
+
+	return new Promise((res, rej) => {
+		const xhr = new XMLHttpRequest();
+
+		xhr.onload = () => {
+			if (xhr.status === 200 || (xhr.response && typeof xhr.response === 'object' && 'error' in xhr.response)) {
+				res({ data: xhr.response as ApiData });
+			} else {
+				rej({ error: getLabel('backend_error') } as ApiError);
+			}
+		};
+		xhr.onerror = () => {
+			rej({ error: getLabel('ui_error') } as ApiError);
+		};
+
+		xhr.open('post', `${host}/post-ad`, true);
+		xhr.withCredentials = true;
+		xhr.responseType = 'json';
+
+		xhr.send(data);
+	});
+};
+
+
 const Http = {
 	ServerRequest,
 
@@ -285,6 +311,8 @@ const Http = {
 			}
 		}
 	},
+
+	submitQueuedPost
 };
 
 export { Http };

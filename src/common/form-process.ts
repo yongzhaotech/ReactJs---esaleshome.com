@@ -2,6 +2,8 @@ import { Http } from './http-client';
 import { Helper } from './js-funcs';
 import { Engine } from './engine';
 import { loadingData } from '../action';
+import localforage, { key } from 'localforage';
+import type { OfflinePayload } from '../reducer/sync-post-slice';
 
 type FormField = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 type FormControl = FormField | RadioNodeList;
@@ -248,13 +250,9 @@ const formValidator = (fn: string, post: boolean = false): void => {
 	}
 };
 
-const processForm = (formName: string, post: boolean = false) => {
-	const inputForm = document.forms.namedItem(formName);
-	if (!inputForm) {
-		throw new Error(`Form "${formName}" was not found`);
-	}
-	const accessed: Record<string, number> = {},
-		values: Record<string, string> = {};
+const getFormValues = (inputForm: HTMLFormElement) => {
+	const accessed: Record<string, number> = {};
+	const values: Record<string, string> = {};
 
 	for (const e of Array.from(inputForm.elements).filter(isFormField)) {
 		const n = e.name,
@@ -268,6 +266,16 @@ const processForm = (formName: string, post: boolean = false) => {
 		accessed[n] = 1;
 		values[n] = getElementValue(inputForm, e);
 	}
+	return values;
+};
+
+const processForm = (formName: string, post: boolean = false) => {
+	const inputForm = document.forms.namedItem(formName);
+	if (!inputForm) {
+		throw new Error(`Form "${formName}" was not found`);
+	}
+
+	const values = getFormValues(inputForm);
 
 	const errors: Record<string, string> = validateInputFields(inputForm, values);
 
@@ -288,4 +296,78 @@ const processForm = (formName: string, post: boolean = false) => {
 	return errors;
 };
 
-export { formValidator, processForm, submitFormData };
+// const buildQueueDataFromForm = (form: HTMLFormElement) => {
+// 	const formData = new FormData(form);
+// 	const payload: OfflinePayload = {
+// 		id: crypto.randomUUID(),
+// 		fields: {},
+// 	};
+
+// 	for (const [key, value] of formData.entries()) {
+// 		if (value instanceof File) {
+// 			// Only store if the user actually selected a file
+// 			if (payload.files === undefined) {
+// 				payload.files = {};
+// 			}
+// 			if (value.size > 0) {
+// 				const storageKey = `offline-img-${crypto.randomUUID()}`;
+// 				// store real image to localForage instead of persist redux store
+// 				localforage.setItem(storageKey, value);
+// 				payload.files[key] = storageKey;
+// 			}
+// 		} else {
+// 			payload.fields[key] = value;
+// 		}
+// 	}
+
+// 	return payload;
+// };
+
+const buildQueueDataFromForm = async (form: HTMLFormElement): Promise<OfflinePayload> => {
+	const formData = new FormData(form);
+	const payload: OfflinePayload = {
+		id: crypto.randomUUID(),
+		fields: {},
+	};
+
+	for (const [key, value] of formData.entries()) {
+		if (value instanceof File) {
+			if (value.size > 0) {
+				if (payload.files === undefined) {
+					payload.files = {};
+				}
+				const storageKey = `offline-img-${crypto.randomUUID()}`;
+				// Wait for IndexedDB write to finish before returning payload
+				await localforage.setItem(storageKey, value);
+				payload.files[key] = storageKey;
+			}
+		} else {
+			payload.fields[key] = value;
+		}
+	}
+
+	return payload;
+};
+
+
+const buildFormDataFromQueue = async ({ fields, files = {} }: OfflinePayload): Promise<FormData> => {
+	const formData = new FormData();
+
+	// 1. Re-append all text fields
+	Object.entries(fields).forEach(([fieldName, value]) => {
+		formData.append(fieldName, value);
+	});
+
+	// 2. Await each binary File object from IndexedDB before returning
+	for (const [fieldName, storageKey] of Object.entries(files)) {
+		const file: File | null = await localforage.getItem(storageKey);
+		if (file) {
+			formData.append(fieldName, file, file.name);
+		}
+	}
+
+	return formData;
+};
+
+
+export { formValidator, processForm, submitFormData, buildFormDataFromQueue, buildQueueDataFromForm };

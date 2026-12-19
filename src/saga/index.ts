@@ -1,20 +1,52 @@
-import { fork, put, takeLatest, takeEvery, call, all, select } from 'redux-saga/effects';
+import { fork, put, takeLatest, takeEvery, call, all, select, take, takeLeading } from 'redux-saga/effects';
+import { EventChannel, SagaIterator, eventChannel } from 'redux-saga';
 import { AnyAction } from 'redux';
 import { AdInfo } from '../common/ad-info';
 import { getLabel } from '../common/label';
 import * as Action from '../action';
 import { UserFunction } from '../user/user-function';
 import { smallImageSrc } from '../common/config';
-import { submitFormData } from '../common/form-process';
-import { ApiResponse, routes } from '../common/http-client';
+import { submitFormData, buildFormDataFromQueue } from '../common/form-process';
+import { ApiResponse, routes, Http } from '../common/http-client';
 import { route, Cache } from '../utils';
 import { clearErrors, setActionBox } from '../reducer/form-slices';
 import { performSearch } from '../reducer/status-slices';
+import RootReducer from '../reducer';
+import localforage from 'localforage';
+import { REHYDRATE } from 'redux-persist';
+import { dequeuePostAction } from '../reducer/sync-post-slice';
+
+type RootState = ReturnType<typeof RootReducer>;
 
 type TypedSaga = Generator<unknown, void, any>;
 interface UserDataFetchArg {
 	dataKey: 'profile' | 'ads' | 'siteUsers' | 'siteAds' | 'visitorHits' | 'files' | 'categories' | 'subCategories';
 	page: { i: string | number } | undefined;
+}
+
+function createOnlineChannel(): EventChannel<boolean> {
+	return eventChannel((emit) => {
+		const handleOnline = () => emit(true);
+		window.addEventListener('online', handleOnline);
+		return () => window.removeEventListener('online', handleOnline);
+	});
+}
+
+function* watchOnlineSync(): SagaIterator {
+	// Wait for redux-persist to load saved syncQueue from IndexedDB
+	yield take(REHYDRATE);
+
+	// Sync any leftover items right away if the user launched the app online
+	if (navigator.onLine) {
+		yield put(Action.backOnline());
+	}
+
+	const onlineChannel: EventChannel<boolean> = yield call(createOnlineChannel);
+
+	while (true) {
+		yield take(onlineChannel); // Pauses here until browser goes back online
+		yield put(Action.backOnline());
+	}
 }
 
 function* fetchAdvertises(action: AnyAction): TypedSaga {
@@ -166,6 +198,41 @@ function asyncLoadImages(ads: { picture_id: string | number }[]): Promise<string
 	);
 }
 
+function* resumeSendingPosts(): TypedSaga {
+	const queue: RootState['syncPostQueue']['pendingActions'] = yield select((state: RootState) => state.syncPostQueue.pendingActions);
+	if (!queue.length) return;
+
+	try {
+		// resume sending posts that were queued while offline
+		yield put(Action.loadingData(true)); // turn on spinner
+
+			let syncedCount = 0;
+
+			for (const queuedAction of queue) {
+				const formData: FormData = yield call(buildFormDataFromQueue, queuedAction);
+				// 1. Submit one item at a time
+				yield call(Http.submitQueuedPost, formData);
+
+				// 2. Clean up its files right away
+				if (queuedAction.files) {
+					for (const storageKey of Object.values(queuedAction.files)) {
+						yield call([localforage, localforage.removeItem], storageKey);
+					}
+				}
+
+				// 3. Dequeue immediately so it won't duplicate if the next item fails
+				yield put(dequeuePostAction(queuedAction.id));
+				syncedCount++;
+			}
+
+			yield put(Action.messageCenter(Action.ADD_MESSAGE, `${syncedCount} posts resumed and added successfully`));
+	} catch (error) {
+		yield put(Action.messageCenter(Action.ADD_MESSAGE, error, true));
+	} finally {
+		yield put(Action.loadingData()); // turn off spinner
+	}
+}
+
 function* sendFormData(action: AnyAction): TypedSaga {
 	try {
 		const { formName, post } = action;
@@ -178,7 +245,10 @@ function* sendFormData(action: AnyAction): TypedSaga {
 		if (data.sessionExpire) {
 			route.location('user-account');
 		} else if (data.error) {
-			yield put(Action.messageCenter(Action.ADD_MESSAGE, data.error, true));
+			if (post) {
+				yield put(Action.loadingData()); // turn off spinner for post form submission
+			}
+			yield put(Action.messageCenter(Action.ADD_MESSAGE, data.error));
 		} else {
 			if (post) {
 				yield put(Action.loadingData()); // turn off spinner for post form submission
@@ -229,5 +299,7 @@ export default function* RootSaga(): TypedSaga {
 		takeLatest(Action.KEY_WORD_SEARCH, keyWordSearch),
 		takeEvery(Action.FETCH_USER_DATA, fetchUserData),
 		takeEvery(Action.SEND_FORM_DATA, sendFormData),
+		takeLeading(Action.BACK_ONLINE, resumeSendingPosts),
+		fork(watchOnlineSync)
 	]);
 }

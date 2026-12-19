@@ -33,6 +33,7 @@ export const CHANGE_SUBSCRIBER_PHONE = 'CHANGE_SUBSCRIBER_PHONE';
 export const KEEP_CURRENT_PHONE = 'KEEP_CURRENT_PHONE';
 export const SELECT_CITY = 'SELECT_CITY';
 export const SEND_FORM_DATA = 'SEND_FORM_DATA';
+export const BACK_ONLINE = 'BACK_ONLINE';
 
 /*
  * @description action creators
@@ -257,4 +258,8 @@ export const sendFormData = (formName: string, post: boolean = false) => ({
 	type: SEND_FORM_DATA,
 	formName,
 	post,
+});
+
+export const backOnline = () => ({
+	type: BACK_ONLINE,
 });
