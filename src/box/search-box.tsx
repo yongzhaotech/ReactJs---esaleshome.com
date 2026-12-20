@@ -1,5 +1,4 @@
 import React from 'react';
-import { Helper } from '../common/js-funcs';
 import CategoryList from '../ad/category-list';
 import ItemList from '../ad/item-list';
 import ProvinceList from '../ad/province-list';
@@ -10,10 +9,11 @@ import { useSelector, useDispatch } from 'react-redux';
 import RootReducer from '../reducer';
 import { useLocalizationContext } from '../context/localization-context';
 import { useReferenceContext } from '../context/reference-context';
+import { CancelButton } from './form-fields';
 
 type RootState = ReturnType<typeof RootReducer>;
 
-const SearchBox = () => {
+const SearchBox = ({ close }: { close: () => void }) => {
 	const MODELS = useSelector((state: RootState) => state.MODELS);
 
 	const { getLocalizedLabel } = useLocalizationContext();
@@ -56,7 +56,7 @@ const SearchBox = () => {
 						>
 							{getLocalizedLabel('c_search_btn')}
 						</button>
-						{Helper.cancelButton()}
+						<CancelButton close={close} />
 					</div>
 				</div>
 			</form>

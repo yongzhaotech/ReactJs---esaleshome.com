@@ -31,12 +31,15 @@ const formControlTypes = new Set(['hidden', 'text', 'textarea', 'file', 'passwor
 export const routes: Record<string, Route> = {
 	ask_poster_form: {
 		script: 'request',
+		action: 'ask_poster',
 	},
 	contact_us_form: {
 		script: 'request',
+		action: 'contact_us',
 	},
 	email_friend_form: {
 		script: 'request',
+		action: 'email_friend',
 	},
 	forget_password_form: {
 		script: 'forget-password',
@@ -268,7 +271,7 @@ const Http = {
 	Request: (f: HTMLFormElement): Promise<ApiResponse> => {
 		const segments = [],
 			script = (routes[f.name] && routes[f.name]['script']) || 'server_request',
-			action = (routes[f.name] && routes[f.name]['action']) || Engine.store().BOXES.box;
+			action = (routes[f.name] && routes[f.name]['action']);
 		for (const elem of Array.from(f.elements).filter(
 			(element): element is HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement =>
 				(element instanceof HTMLInputElement ||

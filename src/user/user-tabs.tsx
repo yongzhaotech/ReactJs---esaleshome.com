@@ -1,5 +1,4 @@
 import React from 'react';
-import { Helper } from '../common/js-funcs';
 import AdminTabs from './admin/admin-tabs';
 import { useLocalizationContext } from '../context/localization-context';
 import { useUserFunctions } from '../hook/user-function-hook';
@@ -9,7 +8,7 @@ const UserTabs = () => {
 	const { getLocalizedLabel: getLabel } = useLocalizationContext();
 	const { userPage } = useUserFunctions();
 
-	const { isAuthenticated, signOut } = useAuthenticationContext();
+	const { isAuthenticated, signOut, signIn } = useAuthenticationContext();
 	if (isAuthenticated) {
 		return (
 			<section>
@@ -41,14 +40,7 @@ const UserTabs = () => {
 	}
 
 	return (
-		<section className='not-signed-in'>
-			<div className='alert alert-warning'>
-				<strong>{getLabel('not_sign_in')}</strong>.{' '}
-				<button type='button' className='action-button' onClick={() => Helper.launchMenu('login')}>
-					{getLabel('c_sign_in')}
-				</button>
-			</div>
-		</section>
+		<button className='react-link' onClick={signIn}>{getLabel('c_sign_in')}</button>
 	);
 };
 

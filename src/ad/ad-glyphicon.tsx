@@ -1,8 +1,8 @@
 import React from 'react';
 import { AdInfo } from '../common/ad-info';
-import { Helper } from '../common/js-funcs';
 import type { Advertise } from '../types/ad';
 import { useAdvertiseFunctions } from '../hook/advertise-hook';
+import { useFunctions } from '../hook/js-function-hook';
 
 interface AdGlyphiconProps {
 	ad: Pick<Advertise, 'id' | 'name' | 'contact_phone' | 'contact_method'>;
@@ -12,6 +12,7 @@ interface AdGlyphiconProps {
 }
 
 const AdGlyphicon = ({ ad, OBJECTS }: AdGlyphiconProps) => {
+	const { launchMenu: openDialog } = useFunctions();
 	const { flagDetail } = useAdvertiseFunctions();
 	return (
 		<div className='glyphicon-group'>
@@ -20,7 +21,7 @@ const AdGlyphicon = ({ ad, OBJECTS }: AdGlyphiconProps) => {
 					type='button'
 					className='action-button'
 					aria-label='email the poster'
-					onClick={() => Helper.attachActionBox('ask_poster', { id: ad.id, name: ad.name })}
+					onClick={() => openDialog('ask_poster', { id: ad.id, name: ad.name })}
 				>
 					<span className='glyphicon glyphicon-envelope' aria-hidden='true' />
 				</button>
@@ -34,7 +35,7 @@ const AdGlyphicon = ({ ad, OBJECTS }: AdGlyphiconProps) => {
 				type='button'
 				className='action-button'
 				aria-label='send the ad to your friend'
-				onClick={() => Helper.attachActionBox('email_friend', { id: ad.id, name: ad.name })}
+				onClick={() => openDialog('email_friend', { id: ad.id, name: ad.name })}
 			>
 				<span className='glyphicon glyphicon-share' aria-hidden='true' />
 			</button>

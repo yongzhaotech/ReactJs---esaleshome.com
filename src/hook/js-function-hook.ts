@@ -1,49 +1,22 @@
 import { useCallback } from 'react';
 import { clearStateModelData } from '../action';
 import { clearErrors } from '../reducer/form-slices';
-import { clearPostErrors, setActionBox } from '../reducer/form-slices';
+import { clearPostErrors } from '../reducer/form-slices';
 import { toggleDropDownMenus } from '../reducer/status-slices';
-import { useDispatch, useSelector } from 'react-redux';
-import RootReducer from '../reducer';
-import { route } from '../utils';
+import { useDispatch } from 'react-redux';
+import { openBoxDialog, Box } from '../reducer/box-dialog-slice';
 import { clearScreen as clearScreenData } from '../hook/dropdown-hook';
-
-type Callback = (() => void) | null | undefined;
-
-type RootState = ReturnType<typeof RootReducer>;
-
-type BoxesState = {
-	box: string | null;
-};
-
-export const addCallBack = (callBackFuncRef: Callback, cancelFuncRef: Callback): Record<string, unknown> | null => {
-	let callInfo = null;
-
-	// clearCallBack();
-
-	if (callBackFuncRef) {
-		callInfo = { callBackFuncRef, functionFlag: true };
-	}
-	if (cancelFuncRef) {
-		callInfo = { ...(callInfo || {}), ...{ cancelFuncRef } };
-	}
-
-	return callInfo;
-};
 
 export const useFunctions = () => {
 	const dispatch = useDispatch();
-	const { box } = useSelector((state: RootState) => state.BOXES) as BoxesState;
 
 	const launchMenu = useCallback(
-		(boxName: string) => {
+		(boxName: string, data?: Record<string, unknown>) => {
 			dispatch(toggleDropDownMenus());
-			if (box !== boxName) {
-				dispatch(setActionBox({ box: boxName }));
-				dispatch(clearErrors());
-			}
+			dispatch(openBoxDialog({ box: boxName as Box, data }));
+			dispatch(clearErrors());
 		},
-		[dispatch, box]
+		[dispatch]
 	);
 
 	const openMenu = useCallback(() => {
@@ -51,7 +24,6 @@ export const useFunctions = () => {
 	}, [dispatch]);
 
 	const clearScreen = useCallback(() => {
-		dispatch(setActionBox({ box: null }));
 		dispatch(clearErrors());
 		dispatch(clearPostErrors());
 		dispatch(clearStateModelData());

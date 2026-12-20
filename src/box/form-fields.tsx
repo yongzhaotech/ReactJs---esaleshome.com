@@ -1,10 +1,8 @@
 import React from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import RootReducer from '../reducer';
 import { useLocalizationContext, Label } from '../context/localization-context';
 import { useForm } from '../hook/form-hook';
-import { useReferenceContext } from '../context/reference-context';
-import { clearErrors, setActionBox } from '../reducer/form-slices';
 
 type RootState = ReturnType<typeof RootReducer>;
 
@@ -20,6 +18,7 @@ type ErrorLabelProps = {
 type ButtonsProps = {
 	label: string;
 	name: string;
+	close: () => void;
 	post?: boolean;
 };
 
@@ -58,7 +57,7 @@ export const ErrorLabel = ({ errorLabel }: ErrorLabelProps) => {
 	return null;
 };
 
-export const SubmitButton = ({ label, name, post = false }: ButtonsProps) => {
+export const SubmitButton = ({ label, name, post = false }: Pick<ButtonsProps, 'label' | 'name' | 'post'>) => {
 	const { submitForm, isSubmitting } = useForm();
 	const errors = useSelector((state: RootState) => (post ? state.POSTERRORS : state.ERRORS));
 	const buttonClass = Object.keys(errors).length > 0 ? 'danger' : 'success';
@@ -74,33 +73,19 @@ export const SubmitButton = ({ label, name, post = false }: ButtonsProps) => {
 	);
 };
 
-const CancelButton = () => {
-	const { clearActionBox, actionBox } = useReferenceContext();
-	const dispatch = useDispatch();
-
+export const CancelButton = ({ close }: { close: () => void }) => {
 	const { getLocalizedLabel: getLabel } = useLocalizationContext();
 
-	const closeActionBox = React.useCallback(() => {
-		if (actionBox) {
-			actionBox.className = actionBox.className.replace(/box-in/, 'box-out');
-			clearActionBox();
-			setTimeout(() => {
-				dispatch(setActionBox({ box: null }));
-				dispatch(clearErrors());
-			}, 1001);
-		}
-	}, [clearActionBox, actionBox, dispatch]);
-
 	return (
-		<button type='button' className='btn btn-success btn-sm' onClick={closeActionBox}>
+		<button type='button' className='btn btn-success btn-sm' onClick={close}>
 			{getLabel('c_cancel')}
 		</button>
 	);
 };
 
-export const SubmitButtons = ({ label, name, post = false }: ButtonsProps) => (
+export const SubmitButtons = ({ label, name, post = false, close }: ButtonsProps) => (
 	<div className='btn-toolbar' role='toolbar'>
 		<SubmitButton label={label} name={name} post={post} />
-		<CancelButton />
+		<CancelButton close={close} />
 	</div>
 );

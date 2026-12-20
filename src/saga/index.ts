@@ -9,12 +9,14 @@ import { smallImageSrc } from '../common/config';
 import { submitFormData, buildFormDataFromQueue } from '../common/form-process';
 import { ApiResponse, routes, Http } from '../common/http-client';
 import { route, Cache } from '../utils';
-import { clearErrors, setActionBox } from '../reducer/form-slices';
+import { clearErrors } from '../reducer/form-slices';
 import { performSearch } from '../reducer/status-slices';
 import RootReducer from '../reducer';
 import localforage from 'localforage';
 import { REHYDRATE } from 'redux-persist';
 import { dequeuePostAction } from '../reducer/sync-post-slice';
+import { openMessageDialog, closeMessageDialog } from '../reducer/message-dialog-slice';
+import { closeBoxDialog } from '../reducer/box-dialog-slice';
 
 type RootState = ReturnType<typeof RootReducer>;
 
@@ -58,7 +60,7 @@ function* fetchAdvertises(action: AnyAction): TypedSaga {
 		yield fork(nonBlockingLoadImages, resultSets.ads);
 		yield put(Action.loadingData());
 	} catch (error) {
-		yield put(Action.messageCenter(Action.ADD_MESSAGE, error, true));
+		yield put(openMessageDialog({ message: error as string, error: true }));
 	}
 }
 
@@ -71,11 +73,11 @@ function* fetchAdvertise(action: AnyAction): TypedSaga {
 			yield put(Action.updateStateModelData(dataSet.searchData));
 			yield put(Action.fetchAdvertiseSuccess(dataSet.advertiseDetail));
 		} else {
-			yield put(Action.messageCenter(Action.ADD_MESSAGE, getLabel('unknown_error'), true));
+			yield put(openMessageDialog({ message: getLabel('unknown_error'), error: true }));
 		}
 		yield put(Action.loadingData());
 	} catch (error) {
-		yield put(Action.messageCenter(Action.ADD_MESSAGE, error, true));
+		yield put(openMessageDialog({ message: error as string, error: true }));
 	}
 }
 
@@ -85,16 +87,17 @@ function* searchAdvertise(action: AnyAction): TypedSaga {
 		const requestData = yield select((state: { MODELS: Record<string, any> }) => state.MODELS);
 		const dataSet = yield call(AdInfo.searchAdvertise, { ...requestData, start: action.start });
 		if (dataSet.error) {
-			yield put(Action.messageCenter(Action.ADD_MESSAGE, dataSet.error, true));
+			yield put(openMessageDialog({ message: dataSet.error, error: true }));
 		} else {
 			yield put(Action.fetchAdvertisesSuccess(dataSet.resultSets));
 			yield put(Action.searchTerms(Action.ADD_SEARCHTERMS, dataSet.searchTerms));
 			yield put(performSearch());
 			yield fork(nonBlockingLoadImages, dataSet.resultSets.ads);
+			yield put(closeBoxDialog()) 
 		}
 		yield put(Action.loadingData());
 	} catch (error) {
-		yield put(Action.messageCenter(Action.ADD_MESSAGE, error, true));
+		yield put(openMessageDialog({ message: error as string, error: true }));
 	}
 }
 
@@ -110,16 +113,16 @@ function* keyWordSearch(action: AnyAction): TypedSaga {
 			adKeyword: action.keyWord,
 		});
 		if (dataSet.error) {
-			yield put(Action.messageCenter(Action.ADD_MESSAGE, dataSet.error, true));
+			yield put(openMessageDialog({ message: dataSet.error, error: true }));
 		} else {
 			yield put(Action.fetchAdvertisesSuccess(dataSet.resultSets));
-			yield put(Action.messageCenter(Action.CLEAR_MESSAGE));
+			yield put(closeMessageDialog());
 			yield put(performSearch());
 			yield fork(nonBlockingLoadImages, dataSet.resultSets.ads);
 		}
 		yield put(Action.loadingData());
 	} catch (error) {
-		yield put(Action.messageCenter(Action.ADD_MESSAGE, error, true));
+		yield put(openMessageDialog({ message: error as string, error: true }));
 	}
 }
 
@@ -133,15 +136,16 @@ function* selectSearchTerm(action: AnyAction): TypedSaga {
 		const newRequestData = { ...requestData, start: 0 };
 		const dataSet = yield call(AdInfo.searchAdvertise, newRequestData);
 		if (dataSet.error) {
-			yield put(Action.messageCenter(Action.ADD_MESSAGE, dataSet.error, true));
+			yield put(openMessageDialog({ message: dataSet.error, error: true }));
 		} else {
 			yield put(Action.fetchAdvertisesSuccess(dataSet.resultSets));
+			yield put(closeMessageDialog());
 			yield put(performSearch());
 			yield fork(nonBlockingLoadImages, dataSet.resultSets.ads);
 		}
 		yield put(Action.loadingData());
 	} catch (error) {
-		yield put(Action.messageCenter(Action.ADD_MESSAGE, error, true));
+		yield put(openMessageDialog({ message: error as string, error: true }));
 	}
 }
 
@@ -150,13 +154,13 @@ function* fetchUserAdvertise(action: AnyAction): TypedSaga {
 		yield put(Action.loadingData(true, true));
 		const dataSet = yield call(AdInfo.fetchUserAdvertise, action.advertiseId);
 		if (dataSet.error) {
-			yield put(Action.messageCenter(Action.ADD_MESSAGE, dataSet.error, true));
+			yield put(openMessageDialog({ message: dataSet.error, error: true }));
 		} else {
 			yield put(Action.updateStateModelData(dataSet.resultSets));
 		}
 		yield put(Action.loadingData());
 	} catch (error) {
-		yield put(Action.messageCenter(Action.ADD_MESSAGE, error, true));
+		yield put(openMessageDialog({ message: error as string, error: true }));
 	}
 }
 
@@ -171,11 +175,11 @@ function* fetchUserData(action: AnyAction): TypedSaga {
 		if (dataSets.length) {
 			yield put(Action.fetchUserDataSuccess(dataSets));
 		} else {
-			yield put(Action.messageCenter(Action.ADD_MESSAGE, getLabel('unknown_error'), true));
+			yield put(openMessageDialog({ message: getLabel('unknown_error'), error: true }));
 		}
 		yield put(Action.loadingData());
 	} catch (error) {
-		yield put(Action.messageCenter(Action.ADD_MESSAGE, error, true));
+		yield put(openMessageDialog({ message: error as string, error: true }));
 	}
 }
 
@@ -206,28 +210,28 @@ function* resumeSendingPosts(): TypedSaga {
 		// resume sending posts that were queued while offline
 		yield put(Action.loadingData(true)); // turn on spinner
 
-			let syncedCount = 0;
+		let syncedCount = 0;
 
-			for (const queuedAction of queue) {
-				const formData: FormData = yield call(buildFormDataFromQueue, queuedAction);
-				// 1. Submit one item at a time
-				yield call(Http.submitQueuedPost, formData);
+		for (const queuedAction of queue) {
+			const formData: FormData = yield call(buildFormDataFromQueue, queuedAction);
+			// 1. Submit one item at a time
+			yield call(Http.submitQueuedPost, formData);
 
-				// 2. Clean up its files right away
-				if (queuedAction.files) {
-					for (const storageKey of Object.values(queuedAction.files)) {
-						yield call([localforage, localforage.removeItem], storageKey);
-					}
+			// 2. Clean up its files right away
+			if (queuedAction.files) {
+				for (const storageKey of Object.values(queuedAction.files)) {
+					yield call([localforage, localforage.removeItem], storageKey);
 				}
-
-				// 3. Dequeue immediately so it won't duplicate if the next item fails
-				yield put(dequeuePostAction(queuedAction.id));
-				syncedCount++;
 			}
 
-			yield put(Action.messageCenter(Action.ADD_MESSAGE, `${syncedCount} posts resumed and added successfully`));
+			// 3. Dequeue immediately so it won't duplicate if the next item fails
+			yield put(dequeuePostAction(queuedAction.id));
+			syncedCount++;
+		}
+
+		yield put(openMessageDialog({ message: `${syncedCount} posts resumed and added successfully` }));
 	} catch (error) {
-		yield put(Action.messageCenter(Action.ADD_MESSAGE, error, true));
+		yield put(openMessageDialog({ message: error as string, error: true }));
 	} finally {
 		yield put(Action.loadingData()); // turn off spinner
 	}
@@ -248,7 +252,7 @@ function* sendFormData(action: AnyAction): TypedSaga {
 			if (post) {
 				yield put(Action.loadingData()); // turn off spinner for post form submission
 			}
-			yield put(Action.messageCenter(Action.ADD_MESSAGE, data.error));
+			yield put(openMessageDialog({ message: data.error, error: true }));
 		} else {
 			if (post) {
 				yield put(Action.loadingData()); // turn off spinner for post form submission
@@ -260,13 +264,13 @@ function* sendFormData(action: AnyAction): TypedSaga {
 
 				if (data.load) {
 					Cache.clear();
-					yield put(Action.messageCenter(Action.CLEAR_MESSAGE));
+					yield put(closeMessageDialog());
 					route.location(`ad-detail/${data.load}`);
 				} else if (data.page === 'save-category' || data.page === 'save-subcategory') {
 					route.location(data.page);
 				}
 			} else {
-				yield put(setActionBox({ box: null }));
+				yield put(closeBoxDialog());
 				yield put(clearErrors());
 				if (routes[formName] && routes[formName]['page']) {
 					if (data.user) {
@@ -277,11 +281,11 @@ function* sendFormData(action: AnyAction): TypedSaga {
 			}
 
 			if (data.message) {
-				yield put(Action.messageCenter(Action.ADD_MESSAGE, data.message));
+				yield put(openMessageDialog({ message: data.message }));
 			}
 		}
 	} catch (error: any) {
-		yield put(Action.messageCenter(Action.ADD_MESSAGE, error.error, true));
+		yield put(openMessageDialog({ message: error.error, error: true }));
 		yield put(Action.loadingData());
 	}
 }

@@ -1,17 +1,12 @@
 import React from 'react';
 import { getLabel, Label } from './label';
-// import { AdFuncs } from './ad-funcs';
 import { Engine } from './engine';
 import { formValidator } from './form-process';
 import { title } from './config';
-import {
-	messageCenter,
-	clearStateModelData,
-	ADD_MESSAGE,
-	CLEAR_MESSAGE,
-} from '../action';
+import { clearStateModelData } from '../action';
 import { clearErrors, clearPostErrors, setActionBox, setErrors, setPostErrors } from '../reducer/form-slices';
 import { toggleDropDownMenus } from '../reducer/status-slices';
+import { closeMessageDialog, openMessageDialog } from '../reducer/message-dialog-slice';
 import { route } from '../utils';
 
 type Callback = (() => void) | null | undefined;
@@ -35,19 +30,13 @@ const buttonClass = (): ButtonStyle => {
 		currentCallback = null;
 		currentCancelCallback = null;
 	},
-	addCallBack = (callback: Callback, cancelCallback: Callback): Record<string, unknown> | null => {
-		clearCallBack();
-		currentCallback = callback;
-		currentCancelCallback = cancelCallback;
-		return currentCallback || currentCancelCallback ? { functionFlag: true } : null;
-	},
 	setDropDownMenus = (): void => {
 		Engine.dispatch(toggleDropDownMenus());
 	},
 	clearMessage = (messageBox: HTMLElement | null = null, immediate: boolean = false): void => {
 		if (immediate) {
 			clearCallBack();
-			Engine.dispatch(messageCenter(CLEAR_MESSAGE));
+			Engine.dispatch(closeMessageDialog());
 			return;
 		}
 
@@ -59,7 +48,7 @@ const buttonClass = (): ButtonStyle => {
 
 		setTimeout(() => {
 			clearCallBack();
-			Engine.dispatch(messageCenter(CLEAR_MESSAGE));
+			Engine.dispatch(closeMessageDialog());
 		}, 1001);
 	},
 	removeErrors = (): void => {
@@ -95,7 +84,7 @@ const buttonClass = (): ButtonStyle => {
 		formValidator(formName, post);
 	},
 	addMessage = (message: unknown, error: boolean = false): void => {
-		Engine.dispatch(messageCenter(ADD_MESSAGE, message, error));
+		Engine.dispatch(openMessageDialog({ message: message as string, error: error }));
 	},
 	submitButton = (label: string, name: string, post: boolean = false) => (
 		<button type='button' className={`btn btn-${buttonClass()} btn-sm`} onClick={() => submitForm(name, post)}>
@@ -180,14 +169,6 @@ const buttonClass = (): ButtonStyle => {
 			if (Engine.store().MENUS) {
 				setDropDownMenus();
 			}
-		},
-
-		confirm: (message: string, callBackFuncRef?: Callback, cancelFuncRef?: Callback) => {
-			setTimeout(() => {
-				Engine.dispatch(
-					messageCenter(ADD_MESSAGE, message, false, addCallBack(callBackFuncRef, cancelFuncRef))
-				);
-			}, 0);
 		},
 
 		executeFunc: () => {

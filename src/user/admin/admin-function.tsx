@@ -2,7 +2,6 @@ import React from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { Http } from '../../common/http-client';
 import { Helper } from '../../common/js-funcs';
-import { getLabel } from '../../common/label';
 import type { Identifier } from '../../types/common';
 import { Cache } from '../../utils';
 
@@ -56,20 +55,20 @@ AdminFunction = {
     },
 
 	removeAd: (ad: AdminAd, onDeleted?: () => void): void => {
-        Helper.confirm(
-        	getLabel('r_sure_delete'),
-			() => {
-				 Http.ServerRequest('admin-function', {id: ad.id, admin_action: 'delete'}).then(promise => {
-					if(promise.data.error) {
-						Helper.addMessage(promise.data.error, true);
-					}else {
-						Cache.clear();
-						onDeleted?.();
-						Helper.location('admin-ads');
-					}
-				});
-			}
-		);				
+        // Helper.confirm(
+        // 	getLabel('r_sure_delete'),
+		// 	() => {
+		// 		 Http.ServerRequest('admin-function', {id: ad.id, admin_action: 'delete'}).then(promise => {
+		// 			if(promise.data.error) {
+		// 				Helper.addMessage(promise.data.error, true);
+		// 			}else {
+		// 				Cache.clear();
+		// 				onDeleted?.();
+		// 				Helper.location('admin-ads');
+		// 			}
+		// 		});
+		// 	}
+		// );				
     },
 
     applyPermissionSetting: (s_p: string, c: number): void => {

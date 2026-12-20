@@ -1,12 +1,9 @@
 import { Http } from '../common/http-client';
 import { Helper } from '../common/js-funcs';
-import { getLabel } from '../common/label';
 import { Engine } from '../common/engine';
 import {
 	updateStateModelData,
-	fetchUserDataSuccess
 } from '../action';
-import { Cache } from '../utils';
 import type { Identifier } from '../types/common';
 
 type DataKey = 'profile' | 'ads' | 'siteUsers' | 'siteAds' | 'visitorHits' | 'files' | 'categories' | 'subCategories';
@@ -22,16 +19,8 @@ interface UserDataFetchArg {
 	page: { i: Identifier } | undefined;
 }
 
-interface UserAd {
-	id: Identifier;
-}
-
 interface ServerResponse {
 	data: Record<string, any>;
-}
-
-interface RequestError {
-	data: unknown;
 }
 
 const dataFetchInfo: Record<DataKey, DataFetchInfo> = {
@@ -75,37 +64,7 @@ const dataFetchInfo: Record<DataKey, DataFetchInfo> = {
 	}	
 };
 
-const remove = (ad: UserAd): void => {
-	const currentAds = Engine.store().USER['ads'] as UserAd[] | undefined,
-		ads = [...currentAds || []],
-		index = ads.indexOf(ad);
-	if(index >= 0) {
-        ads.splice(index, 1);
-        Engine.dispatch(fetchUserDataSuccess([{ads: ads}]));
-	}
-};
-
 const UserFunction = {
-    /**
-	 * if sign out is successful, the server would delete the session_id cookie
-     */
-	signOut: () => {
-        Helper.confirm(
-        	getLabel('confirm_signout'),
-			() => {
-				Http.ServerRequest('sign-out', {action: 'sign_out'}).then((promise: ServerResponse) => {
-					if(promise.data.ok) {
-						Cache.clear();
-					}else {
-						Helper.addMessage(promise.data, true);
-					}
-				}, (promise: RequestError) => {
-					Helper.addMessage(promise.data, true);
-				});
-			}
-		);
-	},
-
 	userPage: (page: string) => {
         Helper.location(page);
 	},
@@ -120,23 +79,6 @@ const UserFunction = {
         }).catch(() => 'Error processing your request');
 	},
 	
-	deleteAd: (ad: UserAd) => {
-        Helper.confirm(
-        	getLabel('r_sure_delete'),
-			() => {
-				Http.ServerRequest('delete-user-advertise', {advertise_id: ad.id, action: 'delete_user_advertise'}).then((promise: ServerResponse) => {
-                    if(promise.data.error) {
-                        Helper.addMessage(promise.data.error, true);
-                    }else {
-						Cache.clear();
-                        remove(ad);
-                        Helper.location('user-advertise');
-                    }
-                });
-			}
-		);
-	},
-
     genStaticContent: () => {
 		Http.ServerRequest('generate-static-content', {action: 'gen_static_content'}).then((promise: ServerResponse) => {
             if(promise.data.ok) {

@@ -3,18 +3,15 @@ import { useSelector } from 'react-redux';
 import { Engine } from '../common/engine';
 import { useLocalizationContext } from '../context/localization-context';
 import RootReducer from '../reducer';
-import { Boxes } from './boxes';
 import { route } from '../utils';
 import { useFunctions } from '../hook/js-function-hook';
 import { hostShell } from '../common/config';
 import type { NavProps } from '../types';
+import { AdInfo } from '../common/ad-info';
 
 type RootState = ReturnType<typeof RootReducer>;
 
 const Navigation = ({ isAuthenticated, signIn, signOut, isSigningOut }: NavProps) => {
-	const boxState = useSelector((state: RootState) => state.BOXES);
-	const box = typeof boxState.box === 'string' ? boxState.box : '';
-	const Box = Boxes[box];
 	const menusOpen = useSelector((state: RootState) => state.MENUS);
 	const { toggleLang, getLocalizedLabel } = useLocalizationContext();
 	const { openMenu } = useFunctions();
@@ -24,6 +21,7 @@ const Navigation = ({ isAuthenticated, signIn, signOut, isSigningOut }: NavProps
 	}, []);
 
 	const goHome = () => {
+		AdInfo.listAdvertise();
 		route.location('');
 	};
 
@@ -60,11 +58,6 @@ const Navigation = ({ isAuthenticated, signIn, signOut, isSigningOut }: NavProps
 				{isAuthenticated && (
 					<div className={`nav_btn ${isSigningOut ? 'disabled' : ''}`} onClick={signOut}>
 						{getLocalizedLabel(isSigningOut ? 'c_signing_out' : 'c_sign_out')}
-					</div>
-				)}
-				{Box && (
-					<div className='ad_action_box_wrapper'>
-						<Box />
 					</div>
 				)}
 			</nav>

@@ -1,9 +1,10 @@
 import { useCallback, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { processForm, buildQueueDataFromForm } from '../common/form-process';
-import { sendFormData, messageCenter, ADD_MESSAGE, clearStateModelData } from '../action';
+import { sendFormData, clearStateModelData } from '../action';
 import { setErrors, setPostErrors } from '../reducer/form-slices';
 import { enqueuePostAction } from '../reducer/sync-post-slice';
+import { openMessageDialog } from '../reducer/message-dialog-slice';
 
 export const useForm = () => {
 	const dispatch = useDispatch();
@@ -23,7 +24,7 @@ export const useForm = () => {
 					try {
 						const queuePayload = await buildQueueDataFromForm(inputForm);
 						dispatch(enqueuePostAction(queuePayload));
-						dispatch(messageCenter(ADD_MESSAGE, 'You are offline. No worries, your ad will be posted once you are back online.'));
+						dispatch(openMessageDialog({ message: 'You are offline. No worries, your ad will be posted once you are back online.' }));
 						dispatch(clearStateModelData());
 					} finally {
 						setIsSubmitting(false);

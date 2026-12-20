@@ -1,21 +1,18 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
-import RootReducer from '../reducer';
 import { InputLabel, SubmitButtons } from './form-fields';
-import { useReferenceContext } from '../context/reference-context';
 import { useLocalizationContext } from '../context/localization-context';
+import { DialogBoxState } from '../reducer/box-dialog-slice';
 
-type RootState = ReturnType<typeof RootReducer>;
-
-const EmailFriendBox = () => {
-	const boxes = useSelector((state: RootState) => state.BOXES);
+const EmailFriendBox = ({ close }: { close: () => void }) => {
+	const dialog = useSelector((state: { boxDialog: DialogBoxState }) => state.boxDialog);
 	const { getLocalizedLabel } = useLocalizationContext();
-	const { createActionReference } = useReferenceContext();
 
-	const advertiseId = typeof boxes.id === 'string' || typeof boxes.id === 'number' ? boxes.id : undefined;
+	const advertiseId =
+		typeof dialog.data?.id === 'string' || typeof dialog.data?.id === 'number' ? dialog.data?.id : undefined;
 
 	return (
-		<div id='email_friend_box' className='ad_action_box box-in' ref={createActionReference}>
+		<div id='email_friend_box' className='ad_action_box box-in'>
 			<form name='email_friend_form'>
 				<div>
 					<div className='account_box_title'>{getLocalizedLabel('c_email_friend_link')}</div>
@@ -31,7 +28,7 @@ const EmailFriendBox = () => {
 					</div>
 				</div>
 				<div className='account_box_label'>
-					<SubmitButtons label='c_submit' name='email_friend_form' />
+					<SubmitButtons label='c_submit' name='email_friend_form' close={close} />
 					<input type='hidden' name='advertise_id' value={advertiseId} />
 				</div>
 			</form>

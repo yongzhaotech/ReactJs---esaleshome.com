@@ -1,34 +1,22 @@
 import React, { useCallback, useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import browser from '../image/gui/search-icon.svg';
-import { Helper } from '../common/js-funcs';
 import { useDebounce } from '../hook/debounce';
 import { useLocalizationContext } from '../context/localization-context';
 import Menus from './menus';
-import MessageBox from './message-box';
 import LargeImages from './large-images';
 import RootReducer from '../reducer';
 import { keyWordSearch } from '../action';
 import type { NavProps } from '../types';
+import { useFunctions } from '../hook/js-function-hook';
 
 type FooterProps = NavProps;
 
 type RootState = ReturnType<typeof RootReducer>;
 
-type MessageCenter = {
-	MESSAGEFLAG: string;
-	MESSAGE: string[];
-	functionFlag?: boolean;
-};
-
 const Footer = ({ isAuthenticated, userName, signIn, signOut, isSigningOut }: FooterProps) => {
-	const boxes = useSelector((state: RootState) => state.BOXES);
-	const {
-		MESSAGEFLAG = '',
-		MESSAGE = [],
-		functionFlag = false,
-	} = useSelector((state: RootState) => state.messageCenter) as MessageCenter;
-
+	const { launchMenu } = useFunctions();
+	const box = useSelector((state: RootState) => state.boxDialog.box);
 	const { getLocalizedLabel } = useLocalizationContext();
 	const dispatch = useDispatch();
 	const [word, setWord] = useState('');
@@ -43,8 +31,7 @@ const Footer = ({ isAuthenticated, userName, signIn, signOut, isSigningOut }: Fo
 
 	useDebounce(search);
 
-	const off = boxes.box === 'search' ? 'off' : '';
-	const siteMsg = MESSAGEFLAG ? 'site_msg_active' : 'site_msg';
+	const off = box === 'search' ? 'off' : '';
 
 	return (
 		<footer>
@@ -68,7 +55,7 @@ const Footer = ({ isAuthenticated, userName, signIn, signOut, isSigningOut }: Fo
 					type='button'
 					className='action-button'
 					aria-label={getLocalizedLabel('c_search')}
-					onClick={() => Helper.launchMenu('search')}
+					onClick={() => launchMenu('search')}
 				>
 					<img alt='' title={getLocalizedLabel('c_search')} className={`svg-icon ${off}`} src={browser} />
 				</button>
@@ -83,9 +70,6 @@ const Footer = ({ isAuthenticated, userName, signIn, signOut, isSigningOut }: Fo
 					{getLocalizedLabel('c_key_search')}
 				</label>
 			</div>
-			<section className={siteMsg}>
-				<MessageBox messageCenter={{ MESSAGEFLAG, MESSAGE, functionFlag }} />
-			</section>
 			<Menus />
 			<LargeImages />
 		</footer>

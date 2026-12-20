@@ -4,12 +4,12 @@ import { fetchAdvertise } from '../action';
 import SearchTerms from './search-terms';
 import ReactLoader from './react-loader';
 import { AdInfo } from '../common/ad-info';
-import { Helper } from '../common/js-funcs';
 import { smallImageSrc } from '../common/config';
 import type { Identifier } from '../types/common';
 import { route } from '../utils';
 import { useLocalizationContext } from '../context/localization-context';
 import { useAdvertiseFunctions } from '../hook/advertise-hook';
+import { useFunctions } from '../hook/js-function-hook';
 
 interface AdvertiseDetailData {
 	id: Identifier;
@@ -34,6 +34,7 @@ interface AdvertiseDetailState {
 
 const AdvertiseDetail = () => {
 	const dispatch = useDispatch();
+	const { launchMenu: openDialog } = useFunctions();
 	const advertise = useSelector((state: AdvertiseDetailState) => state.advertiseDetail);
 	const { lang, getLocalizedLabel: getLabel } = useLocalizationContext();
 	const { viewImages } = useAdvertiseFunctions();
@@ -76,9 +77,7 @@ const AdvertiseDetail = () => {
 							<button
 								type='button'
 								className='btn btn-primary btn-sm'
-								onClick={() =>
-									Helper.attachActionBox('ask_poster', { id: advertise.id, name: advertise.name })
-								}
+								onClick={() => openDialog('ask_poster', { id: advertise.id, name: advertise.name })}
 							>
 								{getLabel('c_contact_poster_link')}
 							</button>
@@ -89,9 +88,7 @@ const AdvertiseDetail = () => {
 						<button
 							type='button'
 							className='btn btn-primary btn-sm'
-							onClick={() =>
-								Helper.attachActionBox('email_friend', { id: advertise.id, name: advertise.name })
-							}
+							onClick={() => openDialog('email_friend', { id: advertise.id, name: advertise.name })}
 						>
 							{getLabel('c_email_friend_link')}
 						</button>

@@ -1,11 +1,11 @@
 import { useCallback } from 'react';
-import { messageCenter, ADD_MESSAGE } from '../action';
 import { Http } from '../common/http-client';
 import { useSelector, useDispatch } from 'react-redux';
 import RootReducer from '../reducer';
 import { fetchUserDataSuccess, updateStateModelData } from '../action';
 import type { Identifier } from '../types/common';
 import { route, Cache } from '../utils';
+import { openMessageDialog } from '../reducer/message-dialog-slice';
 
 type DataKey = 'profile' | 'ads' | 'siteUsers' | 'siteAds' | 'visitorHits' | 'files' | 'categories' | 'subCategories';
 
@@ -119,7 +119,7 @@ export const useServerFunctions = () => {
 				action: 'delete_user_advertise',
 			}).then((promise: ServerResponse) => {
 				if (promise.data.error) {
-					dispatch(messageCenter(ADD_MESSAGE, promise.data.error, true));
+					dispatch(openMessageDialog({ message: promise.data.error, error: true }));
 				} else {
 					Cache.clear();
 					remove(ad);
@@ -143,7 +143,7 @@ export const useServerFunctions = () => {
 					}
 				})
 				.catch(() => {
-					dispatch(messageCenter(ADD_MESSAGE, 'Error processing your request', true));
+					dispatch(openMessageDialog({ message: 'Error processing your request', error: true }));
 				});
 		},
 		[dispatch]

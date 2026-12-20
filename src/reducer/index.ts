@@ -14,6 +14,9 @@ import { actionBoxReducer, errorsReducer, postErrorsReducer } from './form-slice
 import { changeModelProperty } from './model-slice';
 import { asyncLoadedImages, stateObjects, userDataSet } from './user-slices';
 import { syncPostQueue } from './sync-post-slice';
+import { messageDialog } from './message-dialog-slice';
+import { boxDialog } from './box-dialog-slice';
+
 
 type AppAction = AnyAction;
 
@@ -48,7 +51,9 @@ const RootReducer = combineReducers({
 	OBJECTS: stateObjects,
 	IMAGES: asyncLoadedImages,
 	loadingImagesMessage,
-	syncPostQueue
+	syncPostQueue,
+	messageDialog,
+	boxDialog
 });
 
 export default RootReducer;

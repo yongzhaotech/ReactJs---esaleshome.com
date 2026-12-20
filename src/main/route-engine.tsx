@@ -6,6 +6,8 @@ import Footer from '../box/footer';
 import Loading from '../box/loading';
 import { route } from '../utils';
 import { useAuthenticationContext } from '../context/authentication-context';
+import { MessageDialog } from '../box/message-dialog';
+import { BoxDialog } from '../box/box-dialog';
 
 const filterRoute =
 	(isAuthenticated = false) =>
@@ -71,6 +73,8 @@ const RouteEngine = () => {
 				isSigningOut={isSigningOut}
 			/>}
 			<Loading />
+			<MessageDialog />
+			<BoxDialog />
 		</>
 	);
 };

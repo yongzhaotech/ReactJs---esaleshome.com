@@ -2,7 +2,7 @@ import { Http } from './http-client';
 import { Helper } from './js-funcs';
 import { Engine } from './engine';
 import { loadingData } from '../action';
-import localforage, { key } from 'localforage';
+import localforage from 'localforage';
 import type { OfflinePayload } from '../reducer/sync-post-slice';
 
 type FormField = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;

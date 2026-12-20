@@ -3,7 +3,7 @@ import { InputLabel, SubmitButtons } from './form-fields';
 import { useReferenceContext } from '../context/reference-context';
 import { useLocalizationContext } from '../context/localization-context';
 
-const ContactUs = () => {
+const ContactUs = ({ close }: { close: () => void }) => {
 	const { getLocalizedLabel } = useLocalizationContext();
 	const { createActionReference } = useReferenceContext();
 
@@ -32,7 +32,7 @@ const ContactUs = () => {
 					</div>
 				</div>
 				<div className='account_box_label'>
-					<SubmitButtons label='c_submit' name='contact_us_form' />
+					<SubmitButtons label='c_submit' name='contact_us_form' close={close} />
 				</div>
 			</form>
 		</div>
