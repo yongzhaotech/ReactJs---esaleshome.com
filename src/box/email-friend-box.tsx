@@ -15,7 +15,7 @@ const EmailFriendBox = ({ close }: { close: () => void }) => {
 		<div id='email_friend_box' className='ad_action_box box-in'>
 			<form name='email_friend_form'>
 				<div>
-					<div className='account_box_title'>{getLocalizedLabel('c_email_friend_link')}</div>
+					<h4 className='account_box_title'>{getLocalizedLabel('c_email_friend_link')}</h4>
 					<InputLabel fieldLabel='c_return_eml' fieldName='email' />
 					<div className='account_box_field'>
 						<input type='text' name='email' autoFocus />

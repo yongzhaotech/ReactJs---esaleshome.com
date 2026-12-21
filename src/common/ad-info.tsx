@@ -1,6 +1,5 @@
 import React from 'react';
 import { Http } from './http-client';
-import { Helper } from './js-funcs';
 import { getLabel } from './label';
 import { Engine } from './engine';
 import { fetchAdvertises as fetchAdvertisesAction, searchAdvertise as searchAdvertiseAction } from '../action';
@@ -8,6 +7,7 @@ import type { Identifier } from '../types/common';
 import { route, Cache } from '../utils';
 import { PageVars } from '../static/static-vars';
 import { initCity, initItem } from '../hook/dropdown-hook';
+import { closeBoxDialog } from '../reducer/box-dialog-slice';
 
 interface ImageItem {
 	i: Identifier;
@@ -50,7 +50,7 @@ const searchSequence = {
 		return Http.Fetch('search-advertise', data)
 			.then((promise) => {
 				if (promise.data.angular_ads) {
-					Helper.detachActionBox();
+					Engine.dispatch(closeBoxDialog());
 					route.location('');
 					return {
 						resultSets: {

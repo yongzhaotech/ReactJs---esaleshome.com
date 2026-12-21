@@ -8,7 +8,6 @@ import type { SearchMode } from '../types/ad';
 import { useSelector, useDispatch } from 'react-redux';
 import RootReducer from '../reducer';
 import { useLocalizationContext } from '../context/localization-context';
-import { useReferenceContext } from '../context/reference-context';
 import { CancelButton } from './form-fields';
 
 type RootState = ReturnType<typeof RootReducer>;
@@ -17,15 +16,14 @@ const SearchBox = ({ close }: { close: () => void }) => {
 	const MODELS = useSelector((state: RootState) => state.MODELS);
 
 	const { getLocalizedLabel } = useLocalizationContext();
-	const { createActionReference } = useReferenceContext();
 	const dispatch = useDispatch();
 
 	const SEARCH: SearchMode = 'Search';
 
 	return (
-		<div id='search_box' className='ad_action_box box-in' ref={createActionReference}>
+		<div id='search_box' className='ad_action_box box-in'>
 			<form name='search_advertise'>
-				<div className='account_box_title'>{getLocalizedLabel('c_search_title')}</div>
+				<h4 className='account_box_title'>{getLocalizedLabel('c_search_title')}</h4>
 				<div className='account_box_field'>
 					<CategoryList SEARCH={SEARCH} />
 				</div>

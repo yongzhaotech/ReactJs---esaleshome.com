@@ -53,7 +53,7 @@ const SetPassword = () => {
 		<div id='reset_password_box'>
 			<form name='reset_password'>
 				<div className='ad_inline_block'>
-					<div className='account_box_title'>{getLabel('c_set_pwd_title')}</div>
+					<h4 className='account_box_title'>{getLabel('c_set_pwd_title')}</h4>
 				</div>
 				<div className='ad_inline_block_top'></div>
 				<div className='ad_inline_block'>

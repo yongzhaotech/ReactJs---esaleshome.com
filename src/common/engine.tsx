@@ -152,13 +152,6 @@ const keys = {
 					const target = e.target as Node;
 					const insideDropdown = findAncestor(target, '.dp_wrapper');
 
-					// let the user click the 'x' icon to close the message
-					// if (
-					// 	state.messageCenter.MESSAGEFLAG &&
-					// 	!document.querySelector('.message_wrapper')?.contains(target)
-					// ) {
-					// 	Helper.clearMessage();
-					// }
 					if (
 						state.MENUS &&
 						!document.querySelector('#menu_launcher')?.contains(target)

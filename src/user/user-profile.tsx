@@ -28,7 +28,7 @@ const UserProfile = () => {
 		<div id='user_account_box'>
 			<form name='change_user_profile'>
 				<div className='ad_inline_block'>
-					<div className='account_box_title'>{getLabel('c_basic_info')}</div>
+					<h4 className='account_box_title'>{getLabel('c_basic_info')}</h4>
 				</div>
 				<div className='ad_inline_block_top'></div>
 				<div className='ad_inline_block'>

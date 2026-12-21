@@ -61,7 +61,7 @@ class SubCategories extends Component<SubCategoriesProps> {
 				<section>
 					{error}
 					<form name="add_subcategory" action="/adb/save_subcategory.pl">
-						<div className="account_box_title">New Sub Category</div>
+						<h4 className="account_box_title">New Sub Category</h4>
 						<div>
 							<div className="account_box_label">Choose a category</div>
 							<div className="account_box_field">
@@ -87,7 +87,7 @@ class SubCategories extends Component<SubCategoriesProps> {
 					<div className="devider"></div>
 					<form name="edit_subcategory" action="/adb/save_subcategory.pl">
 						<div>
-							<div className="account_box_title">Change sub category text</div>
+							<h4 className="account_box_title">Change sub category text</h4>
 							<div className="account_box_label">Select a category</div>
 							<div className="account_box_field">
 								<select name="category" onChange={() => {
