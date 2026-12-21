@@ -1407,15 +1407,19 @@ dialog.image {
 	max-width: calc(100vw - 32px);
 	border: none;
 	padding: 0;
+	background: transparent;
+	overflow: hidden;
 	.image-toggle {
 		display: flex;
 		justify-content: space-between;
+		background: @white-color;
 		border: none;
 		color: @link-color;
 		.toggler {
 			border: none;
 			background: transparent;
 			cursor: pointer;
+			margin: 5px;
 			.invisible {
 				visibility: hidden;
 			}
