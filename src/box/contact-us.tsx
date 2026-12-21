@@ -1,16 +1,14 @@
 import React from 'react';
 import { InputLabel, SubmitButtons } from './form-fields';
-import { useReferenceContext } from '../context/reference-context';
 import { useLocalizationContext } from '../context/localization-context';
 
 const ContactUs = ({ close }: { close: () => void }) => {
 	const { getLocalizedLabel } = useLocalizationContext();
-	const { createActionReference } = useReferenceContext();
 
 	return (
-		<div id='contact_us_box' className='ad_action_box box-in' ref={createActionReference}>
+		<div id='contact_us_box' className='ad_action_box box-in'>
 			<form name='contact_us_form'>
-				<div className='account_box_title'>{getLocalizedLabel('c_contact_us')}</div>
+				<h4 className='account_box_title'>{getLocalizedLabel('c_contact_us')}</h4>
 				<div className='register_name_field'>
 					<div>
 						<InputLabel fieldLabel='c_return_eml' fieldName='email' />

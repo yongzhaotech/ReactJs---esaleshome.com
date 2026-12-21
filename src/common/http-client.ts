@@ -4,6 +4,7 @@ import { Cache, route } from '../utils';
 import { Engine } from './engine';
 import { host } from './config';
 import { fetchUserData, loadingData } from '../action';
+import { closeBoxDialog } from '../reducer/box-dialog-slice';
 
 type RequestData = Record<string, string | number | boolean | undefined | null>;
 type ApiData = Record<string, any>;
@@ -225,7 +226,7 @@ const Http = {
 					if (promise.data.load) {
 						Cache.clear();
 						setTimeout(() => {
-							Helper.clearMessage(null, true);
+							Helper.clearMessage();
 							Helper.location(`ad-detail/${promise.data.load}`);
 						}, 5000);
 					}
@@ -282,7 +283,7 @@ const Http = {
 			segments.push(`${elem.name}=${elem.value}`);
 		}
 		segments.push(`action=${action}`);
-		trackHit(`${script}?${Engine.store().BOXES.box}`);
+		trackHit(`${script}?${Engine.store().boxDialog.box}`);
 
 		return sendRequest(segments, script);
 	},
@@ -302,7 +303,7 @@ const Http = {
 		} else if (promise.data.error) {
 			Helper.addMessage(promise.data.error, true);
 		} else {
-			Helper.detachActionBox();
+			Engine.dispatch(closeBoxDialog());
 			if (routes[frm.name] && routes[frm.name]['page']) {
 				if (promise.data.user) {
 					Engine.dispatch(fetchUserData([{ dataKey: 'profile' }]));
@@ -310,7 +311,7 @@ const Http = {
 				Helper.location(routes[frm.name]['page']);
 			} else if (promise.data.message) {
 				Helper.addMessage(promise.data.message);
-				Helper.detachActionBox();
+				Engine.dispatch(closeBoxDialog());
 			}
 		}
 	},

@@ -6,7 +6,6 @@ import RouteEngine from './route-engine';
 import { Http } from '../common/http-client';
 import { connection } from '../common/config';
 import { LocalizationContext } from '../context/localization-context';
-import { ReferenceContext } from '../context/reference-context';
 import { AuthenticationContext } from '../context/authentication-context';
 import { session } from '../utils';
 
@@ -48,11 +47,9 @@ const Advertise = ({ cookies }: AdvertiseProps) => {
 
 	return launchApplication > 0 ? (
 		<LocalizationContext cookies={cookies}>
-			<ReferenceContext>
-				<AuthenticationContext>
-					<RouteEngine />
-				</AuthenticationContext>
-			</ReferenceContext>
+			<AuthenticationContext>
+				<RouteEngine />
+			</AuthenticationContext>
 		</LocalizationContext>
 	) : (
 		<section className='not-signed-in'>

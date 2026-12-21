@@ -15,7 +15,6 @@ export const SWITCH_LANGUAGE = 'SWITCH_LANGUAGE';
 export const CHANGE_AD_KEY_WORD = 'CHANGE_AD_KEY_WORD';
 export const UPDATE_STATE_MODEL_DATA = 'UPDATE_STATE_MODEL_DATA';
 export const CLEAR_STATE_MODEL_DATA = 'CLEAR_STATE_MODEL_DATA';
-export const USER_SIGNED_IN = 'USER_SIGNED_IN';
 export const FETCH_USER_DATA = 'FETCH_USER_DATA';
 export const FETCH_USER_DATA_SUCCESS = 'FETCH_USER_DATA_SUCCESS';
 export const FETCH_USER_ADVERTISE = 'FETCH_USER_ADVERTISE';
@@ -23,14 +22,6 @@ export const SAVE_STATE_OBJECTS = 'SAVE_STATE_OBJECTS';
 export const ASYNC_IMAGE_LOADED = 'ASYNC_IMAGE_LOADED';
 export const LOADING_LARGE_IMAGE_COUNT = 'LOADING_LARGE_IMAGE_COUNT';
 export const KEY_WORD_SEARCH = 'KEY_WORD_SEARCH';
-export const SELECT_PAYMENT_OPTION = 'SELECT_PAYMENT_OPTION';
-export const DECREASE_SUBSCRIBER = 'DECREASE_SUBSCRIBER';
-export const INCREASE_SUBSCRIBER = 'INCREASE_SUBSCRIBER';
-export const SET_CURRENT_SUBSCRIBER = 'SET_CURRENT_SUBSCRIBER';
-export const UNSET_CURRENT_SUBSCRIBER = 'UNSET_CURRENT_SUBSCRIBER';
-export const CHANGE_SUBSCRIBER_NAME = 'CHANGE_SUBSCRIBER_NAME';
-export const CHANGE_SUBSCRIBER_PHONE = 'CHANGE_SUBSCRIBER_PHONE';
-export const KEEP_CURRENT_PHONE = 'KEEP_CURRENT_PHONE';
 export const SELECT_CITY = 'SELECT_CITY';
 export const SEND_FORM_DATA = 'SEND_FORM_DATA';
 export const BACK_ONLINE = 'BACK_ONLINE';
@@ -178,10 +169,6 @@ export const switchLanguage = () => ({
 	type: SWITCH_LANGUAGE,
 });
 
-export const userSignedIn = () => ({
-	type: USER_SIGNED_IN,
-});
-
 export const fetchUserAdvertise = (advertiseId: Identifier) => ({
 	type: FETCH_USER_ADVERTISE,
 	advertiseId,
@@ -205,53 +192,6 @@ export const saveStateObjects = (objects: Record<string, unknown>) => ({
 export const keyWordSearch = (keyWord: string) => ({
 	type: KEY_WORD_SEARCH,
 	keyWord,
-});
-
-export const selectPaymentOption = (option: string, selected: boolean = false) => ({
-	type: SELECT_PAYMENT_OPTION,
-	option,
-	selected,
-});
-
-export const decreaseSubscriber = () => ({
-	type: DECREASE_SUBSCRIBER,
-});
-
-export const increaseSubscriber = () => ({
-	type: INCREASE_SUBSCRIBER,
-});
-
-export const setCurrentSubscriber = (currentSubscriberNumber: number = 1) => ({
-	type: SET_CURRENT_SUBSCRIBER,
-	currentSubscriberNumber,
-});
-
-export const unSetCurrentSubscriber = () => ({
-	type: UNSET_CURRENT_SUBSCRIBER,
-});
-
-export const changeSubscriberName = (number: number, name: string) => ({
-	type: CHANGE_SUBSCRIBER_NAME,
-	number,
-	name,
-});
-
-export const changeSubscriberPhone = (number: number, phone: string) => ({
-	type: CHANGE_SUBSCRIBER_PHONE,
-	number,
-	phone,
-});
-
-export const keepCurrentPhone = (number: number, keep: boolean) => ({
-	type: KEEP_CURRENT_PHONE,
-	number,
-	keep,
-});
-
-export const selectSubscriberCity = (number: number, cityId: Identifier) => ({
-	type: SELECT_CITY,
-	number,
-	cityId,
 });
 
 export const sendFormData = (formName: string, post: boolean = false) => ({

@@ -42,7 +42,7 @@ class Categories extends Component<CategoriesProps> {
 				<section>
 					{error}
 					<form name="add_category" action="/adb/save_category.pl">
-						<div className="account_box_title">Create a New Category</div>
+						<h4 className="account_box_title">Create a New Category</h4>
 						<div>
 							<div className="account_box_label">Category</div>
 							<div className="account_box_field"><input type="text" name="new_category" maxLength={60} /></div>
@@ -56,7 +56,7 @@ class Categories extends Component<CategoriesProps> {
 					<div className="devider"></div>
 					<form name="edit_category" action="/adb/save_category.pl">
 						<div>
-							<div className="account_box_title">Change the category text</div>
+							<h4 className="account_box_title">Change the category text</h4>
 							<div className="account_box_label">Select a category to change</div>
 							<div className="account_box_field">
 								<select name="category" onChange={() => {

@@ -3,18 +3,12 @@ import { getLabel, Label } from './label';
 import { Engine } from './engine';
 import { formValidator } from './form-process';
 import { title } from './config';
-import { clearStateModelData } from '../action';
-import { clearErrors, clearPostErrors, setActionBox, setErrors, setPostErrors } from '../reducer/form-slices';
+import { setErrors, setPostErrors } from '../reducer/form-slices';
 import { toggleDropDownMenus } from '../reducer/status-slices';
 import { closeMessageDialog, openMessageDialog } from '../reducer/message-dialog-slice';
 import { route } from '../utils';
 
-type Callback = (() => void) | null | undefined;
-
 type ButtonStyle = 'success' | 'danger';
-
-let currentCallback: Callback = null;
-let currentCancelCallback: Callback = null;
 
 const buttonClass = (): ButtonStyle => {
 		let btnClass: ButtonStyle = 'success';
@@ -23,62 +17,11 @@ const buttonClass = (): ButtonStyle => {
 		}
 		return btnClass;
 	},
-	clearCallBack = (): void => {
-		if (currentCancelCallback) {
-			currentCancelCallback();
-		}
-		currentCallback = null;
-		currentCancelCallback = null;
-	},
 	setDropDownMenus = (): void => {
 		Engine.dispatch(toggleDropDownMenus());
 	},
-	clearMessage = (messageBox: HTMLElement | null = null, immediate: boolean = false): void => {
-		if (immediate) {
-			clearCallBack();
-			Engine.dispatch(closeMessageDialog());
-			return;
-		}
-
-		messageBox = messageBox || document.querySelector<HTMLElement>('.message_wrapper');
-
-		if (messageBox) {
-			messageBox.className = messageBox.className.replace(/box-in/, 'box-out');
-		}
-
-		setTimeout(() => {
-			clearCallBack();
-			Engine.dispatch(closeMessageDialog());
-		}, 1001);
-	},
-	removeErrors = (): void => {
-		Engine.dispatch(clearErrors());
-	},
-	attachActionBox = (boxName: string, adInfo: Record<string, unknown> = {}): void => {
-		if (Engine.store().BOXES.box && Engine.store().BOXES.box === boxName) {
-			return;
-		}
-		Engine.dispatch(setActionBox({ ...{ box: boxName }, ...adInfo }));
-		removeErrors();
-	},
-	detachActionBox = (): void => {
-		Engine.dispatch(setActionBox({ box: null }));
-		removeErrors();
-	},
-	closeActionBox = (): void => {
-		let actionBox = document.querySelector<HTMLElement>('.ad_action_box_wrapper');
-
-		if (actionBox) {
-			actionBox.className = actionBox.className.replace(/box-in/, 'box-out');
-		}
-
-		setTimeout(() => {
-			detachActionBox();
-		}, 1001);
-	},
-	launchMenu = (a: string): void => {
-		setDropDownMenus();
-		attachActionBox(a);
+	clearMessage = (): void => {
+		Engine.dispatch(closeMessageDialog());
 	},
 	submitForm = (formName: string, post: boolean = false): void => {
 		formValidator(formName, post);
@@ -89,11 +32,6 @@ const buttonClass = (): ButtonStyle => {
 	submitButton = (label: string, name: string, post: boolean = false) => (
 		<button type='button' className={`btn btn-${buttonClass()} btn-sm`} onClick={() => submitForm(name, post)}>
 			{getLabel(label as Label)}
-		</button>
-	),
-	cancelButton = () => (
-		<button type='button' className='btn btn-success btn-sm' onClick={closeActionBox}>
-			{getLabel('c_cancel')}
 		</button>
 	),
 	Helper = {
@@ -131,31 +69,9 @@ const buttonClass = (): ButtonStyle => {
 
 		submitForm: submitForm,
 
-		launchMenu: launchMenu,
-
-		attachActionBox: attachActionBox,
-
-		detachActionBox: detachActionBox,
-
 		addMessage: addMessage,
 
 		submitButton: submitButton,
-
-		cancelButton: cancelButton,
-
-		/**
-		 * @param {string} lable key of the display label
-		 * @param {string} name name of the html form element
-		 * @return {jsx}
-		 */
-		submitButtons: (label: string, name: string, post: boolean = false) => {
-			return (
-				<div className='btn-toolbar' role='toolbar'>
-					{submitButton(label, name, post)}
-					{cancelButton()}
-				</div>
-			);
-		},
 
 		location: (path?: string) => {
 			route.location(path);
@@ -171,29 +87,12 @@ const buttonClass = (): ButtonStyle => {
 			}
 		},
 
-		executeFunc: () => {
-			const callback = currentCallback;
-			setTimeout(() => {
-				if (callback) {
-					callback();
-				}
-				clearMessage(null, true);
-			}, 0);
-		},
-
 		addErrors: (errors: Record<string, string>, post: boolean) => {
 			if (post) {
 				Engine.dispatch(setPostErrors(errors));
 			} else {
 				Engine.dispatch(setErrors(errors));
 			}
-		},
-
-		clearScreen: () => {
-			detachActionBox();
-			Engine.dispatch(clearPostErrors());
-			Engine.dispatch(clearStateModelData());
-			// AdFuncs.clearScreen();
 		},
 
 		title: (name: string | null = null) => {
