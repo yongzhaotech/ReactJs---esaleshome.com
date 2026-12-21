@@ -800,9 +800,9 @@ div.image_wrapper {
 div.ad_action_box {
 	margin: auto;
 	text-align: left;
-	border: 1px @grey-color solid;
-	padding: 5px 5px 10px 5px;
-	background-color: lighten(@grey-color, 10%);
+	// border: 1px @grey-color solid;
+	// padding: 5px 5px 10px 5px;
+	// background-color: lighten(@grey-color, 10%);
 	width: 100%;
 	border-radius: @radius;
 	overflow-y: auto;
@@ -1098,7 +1098,7 @@ textarea {
 	}
 	div.ad_action_box {
 		width: 440px;
-		padding: 10px 15px;
+		// padding: 10px 15px;
 	}
 	div.ad_wrapper {
 		width: 20%;
@@ -1403,4 +1403,31 @@ dialog.box {
 	box-shadow:
 		0 20px 25px -5px rgb(0 0 0 / 0.1),
 		0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+
+dialog.image {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: auto;
+	margin-inline: auto;
+	margin-block: 0;
+	max-width: calc(100vw - 32px);
+	border: none;
+	padding: 0;
+	.image-toggle {
+		display: flex;
+		justify-content: space-between;
+		border: none;
+		color: @link-color;
+		.toggler {
+			border: none;
+			background: transparent;
+			cursor: pointer;
+			.invisible {
+				visibility: hidden;
+			}
+		}
+	}
 }

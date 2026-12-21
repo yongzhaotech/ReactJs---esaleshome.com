@@ -16,6 +16,7 @@ import { asyncLoadedImages, stateObjects, userDataSet } from './user-slices';
 import { syncPostQueue } from './sync-post-slice';
 import { messageDialog } from './message-dialog-slice';
 import { boxDialog } from './box-dialog-slice';
+import { imageDialog } from './image-dialog-slice';
 
 
 type AppAction = AnyAction;
@@ -53,7 +54,8 @@ const RootReducer = combineReducers({
 	loadingImagesMessage,
 	syncPostQueue,
 	messageDialog,
-	boxDialog
+	boxDialog,
+	imageDialog
 });
 
 export default RootReducer;

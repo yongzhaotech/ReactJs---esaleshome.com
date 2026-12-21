@@ -4,7 +4,8 @@ import type { Identifier } from '../types/common';
 import type { Advertise } from '../types/ad';
 import RootReducer from '../reducer';
 import { largeImageSrc } from '../common/config';
-import { updateStateModelData, loadingData, loadingLargeImageCount, saveStateObjects } from '../action';
+import { loadingData, loadingLargeImageCount, saveStateObjects } from '../action';
+import { openImageDialog, closeImageDialog, viewImage } from '../reducer/image-dialog-slice';
 
 interface ImageItem {
 	i: Identifier;
@@ -76,13 +77,10 @@ export const useAdvertiseFunctions = () => {
 						}
 						dispatch(loadingData());
 						dispatch(loadingLargeImageCount());
-						dispatch(
-							updateStateModelData({
-								currentImage: p?.i ?? main_picture_id ?? picture_id,
-								largeImageFlag: true,
-								listImages: images,
-							})
-						);
+						dispatch(openImageDialog({
+							currentImage: p?.i ?? main_picture_id ?? picture_id,
+							listImages: images,
+						}));
 					})
 					.catch((e) => {
 						dispatch(loadingLargeImageCount());
@@ -97,13 +95,7 @@ export const useAdvertiseFunctions = () => {
 			if (imageBox) {
 				imageBox.className = 'fade-out';
 			}
-			setTimeout(() => {
-				dispatch(
-					updateStateModelData({
-						currentImage: listImages[imageIndex(listImages, currentImage) + 1]['i'],
-					})
-				);
-			}, 1201);
+			dispatch(viewImage(listImages[imageIndex(listImages, currentImage) + 1]['i']));
 		},
 		[dispatch]
 	);
@@ -113,31 +105,18 @@ export const useAdvertiseFunctions = () => {
 			if (imageBox) {
 				imageBox.className = 'fade-out';
 			}
-			setTimeout(() => {
-				dispatch(
-					updateStateModelData({
-						currentImage: listImages[imageIndex(listImages, currentImage) - 1]['i'],
-					})
-				);
-			}, 1201);
+			dispatch(viewImage(listImages[imageIndex(listImages, currentImage) - 1]['i']));
 		},
 		[dispatch]
 	);
 
 	const clearLargeImage = useCallback(
-		(imageBox: HTMLElement) => {
+		async (imageBox: HTMLElement) => {
 			if (imageBox) {
 				imageBox.className = 'fade-out';
 			}
-			setTimeout(() => {
-				dispatch(
-					updateStateModelData({
-						currentImage: null,
-						largeImageFlag: null,
-						listImages: null,
-					})
-				);
-			}, 1201);
+			await new Promise((resolve) => setTimeout(resolve, 500));
+			dispatch(closeImageDialog());
 		},
 		[dispatch]
 	);

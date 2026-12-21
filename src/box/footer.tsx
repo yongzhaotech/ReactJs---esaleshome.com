@@ -4,7 +4,6 @@ import browser from '../image/gui/search-icon.svg';
 import { useDebounce } from '../hook/debounce';
 import { useLocalizationContext } from '../context/localization-context';
 import Menus from './menus';
-import LargeImages from './large-images';
 import RootReducer from '../reducer';
 import { keyWordSearch } from '../action';
 import type { NavProps } from '../types';
@@ -71,7 +70,6 @@ const Footer = ({ isAuthenticated, userName, signIn, signOut, isSigningOut }: Fo
 				</label>
 			</div>
 			<Menus />
-			<LargeImages />
 		</footer>
 	);
 };

@@ -8,6 +8,8 @@ import { route } from '../utils';
 import { useAuthenticationContext } from '../context/authentication-context';
 import { MessageDialog } from '../box/message-dialog';
 import { BoxDialog } from '../box/box-dialog';
+import { ImageDialog } from '../box/image-dialog';
+import { Shareds } from '../box/shareds';
 
 const filterRoute =
 	(isAuthenticated = false) =>
@@ -72,9 +74,7 @@ const RouteEngine = () => {
 				signOut={signOut}
 				isSigningOut={isSigningOut}
 			/>}
-			<Loading />
-			<MessageDialog />
-			<BoxDialog />
+			<Shareds />
 		</>
 	);
 };

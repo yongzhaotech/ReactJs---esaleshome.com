@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { ImageDialog } from '../box/image-dialog';
 import { Provider } from 'react-redux';
 import { CookiesProvider, withCookies, ReactCookieProps, Cookies } from 'react-cookie';
 import { PersistGate } from 'redux-persist/integration/react';
@@ -9,12 +10,9 @@ import { LocalizationContext } from '../context/localization-context'; // Verify
 import { ReferenceContext } from '../context/reference-context'; // Verify exact import name/path
 import { AuthenticationContext } from '../context/authentication-context';
 import AdvertiseList from '../ad/advertise-list';
-import LargeImages from '../box/large-images';
-
 import { session } from '../utils';
-// import base styles so AdvertiseList looks styled in the host
 import '../style/advertise.less';
-import Loading from '../box/loading';
+import { Shareds } from '../box/shareds';
 
 const AdvertiseListShell = withCookies(({ cookies }: ReactCookieProps) => {
 	useEffect(() => {
@@ -36,8 +34,7 @@ const AdvertiseListShell = withCookies(({ cookies }: ReactCookieProps) => {
 						<div id='esaleshome-root'>
 							<main id='ad_content_area'>
 								<AdvertiseList shell />
-								<LargeImages />
-								<Loading />
+								<Shareds />
 							</main>
 						</div>
 					</BrowserRouter>
