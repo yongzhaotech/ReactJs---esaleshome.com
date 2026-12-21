@@ -1,9 +1,9 @@
 import { Http } from './http-client';
 import { Helper } from './js-funcs';
 import { Engine } from './engine';
-import { loadingData } from '../action';
 import localforage from 'localforage';
 import type { OfflinePayload } from '../reducer/sync-post-slice';
+import { loadingData } from '../reducer/loading-dialog-slice';
 
 type FormField = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 type FormControl = FormField | RadioNodeList;
@@ -244,7 +244,7 @@ const formValidator = (fn: string, post: boolean = false): void => {
 
 	if (!ef) {
 		if (post) {
-			Engine.dispatch(loadingData(true));
+			Engine.dispatch(loadingData());
 		}
 		sendData(f, post);
 	}
@@ -295,33 +295,6 @@ const processForm = (formName: string, post: boolean = false) => {
 
 	return errors;
 };
-
-// const buildQueueDataFromForm = (form: HTMLFormElement) => {
-// 	const formData = new FormData(form);
-// 	const payload: OfflinePayload = {
-// 		id: crypto.randomUUID(),
-// 		fields: {},
-// 	};
-
-// 	for (const [key, value] of formData.entries()) {
-// 		if (value instanceof File) {
-// 			// Only store if the user actually selected a file
-// 			if (payload.files === undefined) {
-// 				payload.files = {};
-// 			}
-// 			if (value.size > 0) {
-// 				const storageKey = `offline-img-${crypto.randomUUID()}`;
-// 				// store real image to localForage instead of persist redux store
-// 				localforage.setItem(storageKey, value);
-// 				payload.files[key] = storageKey;
-// 			}
-// 		} else {
-// 			payload.fields[key] = value;
-// 		}
-// 	}
-
-// 	return payload;
-// };
 
 const buildQueueDataFromForm = async (form: HTMLFormElement): Promise<OfflinePayload> => {
 	const formData = new FormData(form);

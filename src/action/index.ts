@@ -6,11 +6,8 @@ export const FETCH_ADVERTISES_SUCCESS = 'FETCH_ADVERTISES_SUCCESS';
 export const SEARCH_ADVERTISE = 'SEARCH_ADVERTISE';
 export const FETCH_ADVERTISE_SUCCESS = 'FETCH_ADVERTISE_SUCCESS';
 export const SELECT_SEARCH_TERM = 'SELECT_SEARCH_TERM';
-export const ADD_MESSAGE = 'ADD_MESSAGE';
-export const CLEAR_MESSAGE = 'CLEAR_MESSAGE';
 export const ADD_SEARCHTERMS = 'ADD_SEARCHTERMS';
 export const CLEAR_SEARCHTERMS = 'CLEAR_SEARCHTERMS';
-export const LOADING_DATA = 'LOADING_DATA';
 export const SWITCH_LANGUAGE = 'SWITCH_LANGUAGE';
 export const CHANGE_AD_KEY_WORD = 'CHANGE_AD_KEY_WORD';
 export const UPDATE_STATE_MODEL_DATA = 'UPDATE_STATE_MODEL_DATA';
@@ -20,7 +17,6 @@ export const FETCH_USER_DATA_SUCCESS = 'FETCH_USER_DATA_SUCCESS';
 export const FETCH_USER_ADVERTISE = 'FETCH_USER_ADVERTISE';
 export const SAVE_STATE_OBJECTS = 'SAVE_STATE_OBJECTS';
 export const ASYNC_IMAGE_LOADED = 'ASYNC_IMAGE_LOADED';
-export const LOADING_LARGE_IMAGE_COUNT = 'LOADING_LARGE_IMAGE_COUNT';
 export const KEY_WORD_SEARCH = 'KEY_WORD_SEARCH';
 export const SELECT_CITY = 'SELECT_CITY';
 export const SEND_FORM_DATA = 'SEND_FORM_DATA';
@@ -30,11 +26,6 @@ export const BACK_ONLINE = 'BACK_ONLINE';
  * @description action creators
  */
 type SearchSuffix = '' | 'Search';
-
-export const loadingLargeImageCount = (message: string = '') => ({
-	type: LOADING_LARGE_IMAGE_COUNT,
-	message,
-});
 
 export const asyncImageLoaded = (images: Identifier[]) => ({
 	type: ASYNC_IMAGE_LOADED,
@@ -71,32 +62,9 @@ export const selectSearchTerm = (term: Record<string, unknown>) => ({
 	term,
 });
 
-export const messageCenter = (
-	type: string,
-	message: unknown = '',
-	error: boolean = false,
-	callbacks: unknown = null
-) => ({
-	type,
-	message,
-	error,
-	callbacks,
-});
-
 export const searchTerms = (type: string, terms: unknown[] = []) => ({
 	type,
 	terms,
-});
-
-export const loadingData = (
-	flag: boolean = false,
-	hideTitle: boolean = false,
-	loadingLargeImages: boolean = false
-) => ({
-	type: LOADING_DATA,
-	flag,
-	hideTitle,
-	loadingLargeImages,
 });
 
 export const selectCity = (cityId: Identifier, cityObj: unknown, search: SearchSuffix = '') => ({

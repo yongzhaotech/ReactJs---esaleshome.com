@@ -4,9 +4,6 @@ import { Engine } from '../common/engine';
 import { advertiseDetail, advertiseList } from './advertise-slices';
 import {
 	dropDownMenusReducer,
-	loadingData,
-	loadingImagesMessage,
-	messageCenter,
 	performSearchReducer,
 	searchTerms,
 } from './status-slices';
@@ -17,6 +14,7 @@ import { syncPostQueue } from './sync-post-slice';
 import { messageDialog } from './message-dialog-slice';
 import { boxDialog } from './box-dialog-slice';
 import { imageDialog } from './image-dialog-slice';
+import { loadingDialog } from './loading-dialog-slice';
 
 
 type AppAction = AnyAction;
@@ -38,9 +36,7 @@ const language = (state = 'en', action: AppAction): string => {
 const RootReducer = combineReducers({
 	advertiseList,
 	advertiseDetail,
-	messageCenter,
 	searchTerms,
-	loadingData,
 	MODELS: changeModelProperty,
 	language,
 	performSearch: performSearchReducer,
@@ -50,11 +46,11 @@ const RootReducer = combineReducers({
 	USER: userDataSet,
 	OBJECTS: stateObjects,
 	IMAGES: asyncLoadedImages,
-	loadingImagesMessage,
 	syncPostQueue,
 	messageDialog,
 	boxDialog,
-	imageDialog
+	imageDialog,
+	loadingDialog,
 });
 
 export default RootReducer;

@@ -4,8 +4,9 @@ import type { Identifier } from '../types/common';
 import type { Advertise } from '../types/ad';
 import RootReducer from '../reducer';
 import { largeImageSrc } from '../common/config';
-import { loadingData, loadingLargeImageCount, saveStateObjects } from '../action';
+import { saveStateObjects } from '../action';
 import { openImageDialog, closeImageDialog, viewImage } from '../reducer/image-dialog-slice';
+import { finishLoading, loadingImages } from '../reducer/loading-dialog-slice';
 
 interface ImageItem {
 	i: Identifier;
@@ -48,7 +49,7 @@ export const useAdvertiseFunctions = () => {
 						image.src = `${largeImageSrc}${imageObject.i}.jpg`;
 					}, 250 * ++init);
 					image.onload = () => {
-						dispatch(loadingLargeImageCount(`${++count} / ${imageCount}`));
+						dispatch(loadingImages(`${++count} / ${imageCount}`));
 						res(true);
 					};
 					image.onerror = () => {
@@ -67,23 +68,21 @@ export const useAdvertiseFunctions = () => {
 			const imageCount = images.length;
 			let count = 0;
 			if (imageCount) {
-				dispatch(loadingData(true, false, true));
-				dispatch(loadingLargeImageCount(`${++count} / ${imageCount}`));
+				dispatch(loadingImages(`${++count} / ${imageCount}`));
 				Promise.all(loadImages(images as any, imageCount, count))
 					.then(() => {
 						if (timeOutId) {
 							clearTimeout(timeOutId);
 							timeOutId = null;
 						}
-						dispatch(loadingData());
-						dispatch(loadingLargeImageCount());
+						dispatch(finishLoading());
 						dispatch(openImageDialog({
 							currentImage: p?.i ?? main_picture_id ?? picture_id,
 							listImages: images,
 						}));
 					})
 					.catch((e) => {
-						dispatch(loadingLargeImageCount());
+						dispatch(finishLoading());
 					});
 			}
 		},

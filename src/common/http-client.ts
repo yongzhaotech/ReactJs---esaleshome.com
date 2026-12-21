@@ -3,8 +3,10 @@ import { getLabel } from './label';
 import { Cache, route } from '../utils';
 import { Engine } from './engine';
 import { host } from './config';
-import { fetchUserData, loadingData } from '../action';
+import { fetchUserData } from '../action';
 import { closeBoxDialog } from '../reducer/box-dialog-slice';
+import { finishLoading } from '../reducer/loading-dialog-slice';
+
 
 type RequestData = Record<string, string | number | boolean | undefined | null>;
 type ApiData = Record<string, any>;
@@ -216,7 +218,7 @@ const Http = {
 
 		submit(data)
 			.then((promise) => {
-				Engine.dispatch(loadingData());
+				Engine.dispatch(finishLoading());
 				if (promise.data.sessionExpire) {
 					Helper.location('user-account');
 				} else if (promise.data.error) {
@@ -237,7 +239,7 @@ const Http = {
 				}
 			})
 			.catch((reason: ApiError) => {
-				Engine.dispatch(loadingData());
+				Engine.dispatch(finishLoading());
 				return reason.error;
 			});
 	},

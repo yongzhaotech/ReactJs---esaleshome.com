@@ -17,6 +17,7 @@ import { REHYDRATE } from 'redux-persist';
 import { dequeuePostAction } from '../reducer/sync-post-slice';
 import { openMessageDialog, closeMessageDialog } from '../reducer/message-dialog-slice';
 import { closeBoxDialog } from '../reducer/box-dialog-slice';
+import { finishLoading, loadingData } from '../reducer/loading-dialog-slice';
 
 type RootState = ReturnType<typeof RootReducer>;
 
@@ -53,12 +54,12 @@ function* watchOnlineSync(): SagaIterator {
 
 function* fetchAdvertises(action: AnyAction): TypedSaga {
 	try {
-		yield put(Action.loadingData(true, true));
+		yield put(loadingData(true));
 		const resultSets = yield call(AdInfo.fetchAdvertises, action.start);
 		yield put(Action.fetchAdvertisesSuccess(resultSets));
 		yield put(Action.searchTerms(Action.CLEAR_SEARCHTERMS));
 		yield fork(nonBlockingLoadImages, resultSets.ads);
-		yield put(Action.loadingData());
+		yield put(finishLoading());
 	} catch (error) {
 		yield put(openMessageDialog({ message: error as string, error: true }));
 	}
@@ -66,7 +67,7 @@ function* fetchAdvertises(action: AnyAction): TypedSaga {
 
 function* fetchAdvertise(action: AnyAction): TypedSaga {
 	try {
-		yield put(Action.loadingData(true, true));
+		yield put(loadingData(true));
 		const dataSet = yield call(AdInfo.fetchAdvertise, action.advertiseId);
 		if (!!dataSet) {
 			yield put(Action.searchTerms(Action.ADD_SEARCHTERMS, dataSet.searchTerms));
@@ -75,7 +76,7 @@ function* fetchAdvertise(action: AnyAction): TypedSaga {
 		} else {
 			yield put(openMessageDialog({ message: getLabel('unknown_error'), error: true }));
 		}
-		yield put(Action.loadingData());
+		yield put(finishLoading());
 	} catch (error) {
 		yield put(openMessageDialog({ message: error as string, error: true }));
 	}
@@ -83,7 +84,7 @@ function* fetchAdvertise(action: AnyAction): TypedSaga {
 
 function* searchAdvertise(action: AnyAction): TypedSaga {
 	try {
-		yield put(Action.loadingData(true, true));
+		yield put(loadingData(true));
 		const requestData = yield select((state: { MODELS: Record<string, any> }) => state.MODELS);
 		const dataSet = yield call(AdInfo.searchAdvertise, { ...requestData, start: action.start });
 		if (dataSet.error) {
@@ -95,7 +96,7 @@ function* searchAdvertise(action: AnyAction): TypedSaga {
 			yield fork(nonBlockingLoadImages, dataSet.resultSets.ads);
 			yield put(closeBoxDialog()) 
 		}
-		yield put(Action.loadingData());
+		yield put(finishLoading());
 	} catch (error) {
 		yield put(openMessageDialog({ message: error as string, error: true }));
 	}
@@ -107,7 +108,7 @@ function* keyWordSearch(action: AnyAction): TypedSaga {
 	}
 	action.keyWord = action.keyWord.replace(/ {2,}/g, ' ');
 	try {
-		yield put(Action.loadingData(true, true));
+		yield put(loadingData(true));
 		const dataSet = yield call(AdInfo.searchAdvertise, {
 			searchByKeyword: 1,
 			adKeyword: action.keyWord,
@@ -120,7 +121,7 @@ function* keyWordSearch(action: AnyAction): TypedSaga {
 			yield put(performSearch());
 			yield fork(nonBlockingLoadImages, dataSet.resultSets.ads);
 		}
-		yield put(Action.loadingData());
+		yield put(finishLoading());
 	} catch (error) {
 		yield put(openMessageDialog({ message: error as string, error: true }));
 	}
@@ -128,7 +129,7 @@ function* keyWordSearch(action: AnyAction): TypedSaga {
 
 function* selectSearchTerm(action: AnyAction): TypedSaga {
 	try {
-		yield put(Action.loadingData(true, true));
+		yield put(loadingData(true));
 		const newSearchTermsData = yield call(AdInfo.searchTerm, action.term);
 		yield put(Action.searchTerms(Action.ADD_SEARCHTERMS, newSearchTermsData.searchTerms));
 		yield put(Action.updateStateModelData(newSearchTermsData.searchData));
@@ -143,7 +144,7 @@ function* selectSearchTerm(action: AnyAction): TypedSaga {
 			yield put(performSearch());
 			yield fork(nonBlockingLoadImages, dataSet.resultSets.ads);
 		}
-		yield put(Action.loadingData());
+		yield put(finishLoading());
 	} catch (error) {
 		yield put(openMessageDialog({ message: error as string, error: true }));
 	}
@@ -151,14 +152,14 @@ function* selectSearchTerm(action: AnyAction): TypedSaga {
 
 function* fetchUserAdvertise(action: AnyAction): TypedSaga {
 	try {
-		yield put(Action.loadingData(true, true));
+		yield put(loadingData(true));
 		const dataSet = yield call(AdInfo.fetchUserAdvertise, action.advertiseId);
 		if (dataSet.error) {
 			yield put(openMessageDialog({ message: dataSet.error, error: true }));
 		} else {
 			yield put(Action.updateStateModelData(dataSet.resultSets));
 		}
-		yield put(Action.loadingData());
+		yield put(finishLoading());
 	} catch (error) {
 		yield put(openMessageDialog({ message: error as string, error: true }));
 	}
@@ -166,7 +167,7 @@ function* fetchUserAdvertise(action: AnyAction): TypedSaga {
 
 function* fetchUserData(action: AnyAction): TypedSaga {
 	try {
-		yield put(Action.loadingData(true, true));
+		yield put(loadingData(true));
 		const [...dataSets] = yield all(
 			action.args.map((arg: Omit<UserDataFetchArg, 'page'> & { page?: UserDataFetchArg['page'] }) =>
 				call(UserFunction.fetchUserDataFromServer, { ...arg, page: arg.page })
@@ -177,7 +178,7 @@ function* fetchUserData(action: AnyAction): TypedSaga {
 		} else {
 			yield put(openMessageDialog({ message: getLabel('unknown_error'), error: true }));
 		}
-		yield put(Action.loadingData());
+		yield put(finishLoading());
 	} catch (error) {
 		yield put(openMessageDialog({ message: error as string, error: true }));
 	}
@@ -208,7 +209,7 @@ function* resumeSendingPosts(): TypedSaga {
 
 	try {
 		// resume sending posts that were queued while offline
-		yield put(Action.loadingData(true)); // turn on spinner
+		yield put(loadingData()); // turn on spinner
 
 		let syncedCount = 0;
 
@@ -233,7 +234,7 @@ function* resumeSendingPosts(): TypedSaga {
 	} catch (error) {
 		yield put(openMessageDialog({ message: error as string, error: true }));
 	} finally {
-		yield put(Action.loadingData()); // turn off spinner
+		yield put(finishLoading()); // turn off spinner
 	}
 }
 
@@ -241,7 +242,7 @@ function* sendFormData(action: AnyAction): TypedSaga {
 	try {
 		const { formName, post } = action;
 		if (post) {
-			yield put(Action.loadingData(true)); // turn on spinner for post form submission
+			yield put(loadingData()); // turn on spinner for post form submission
 		}
 
 		const { data }: ApiResponse = yield call(submitFormData, formName, post);
@@ -250,12 +251,12 @@ function* sendFormData(action: AnyAction): TypedSaga {
 			route.location('user-account');
 		} else if (data.error) {
 			if (post) {
-				yield put(Action.loadingData()); // turn off spinner for post form submission
+				yield put(finishLoading()); // turn off spinner for post form submission
 			}
 			yield put(openMessageDialog({ message: data.error, error: true }));
 		} else {
 			if (post) {
-				yield put(Action.loadingData()); // turn off spinner for post form submission
+				yield put(finishLoading()); // turn off spinner for post form submission
 				if (data.refresh === 'categories') {
 					yield put(Action.fetchUserData([{ dataKey: 'profile' }, { dataKey: 'categories' }]));
 				} else if (data.refresh === 'subCategories') {
@@ -286,7 +287,7 @@ function* sendFormData(action: AnyAction): TypedSaga {
 		}
 	} catch (error: any) {
 		yield put(openMessageDialog({ message: error.error, error: true }));
-		yield put(Action.loadingData());
+		yield put(finishLoading());
 	}
 }
 

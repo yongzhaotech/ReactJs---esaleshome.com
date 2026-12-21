@@ -3,12 +3,8 @@ import { BrowserRouter as Router, Route, Switch, RouteComponentProps } from 'rea
 import { Config, RouteDefinition } from './route-config';
 import Navigation from '../box/navigation';
 import Footer from '../box/footer';
-import Loading from '../box/loading';
 import { route } from '../utils';
 import { useAuthenticationContext } from '../context/authentication-context';
-import { MessageDialog } from '../box/message-dialog';
-import { BoxDialog } from '../box/box-dialog';
-import { ImageDialog } from '../box/image-dialog';
 import { Shareds } from '../box/shareds';
 
 const filterRoute =
