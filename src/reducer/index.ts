@@ -15,7 +15,7 @@ import { messageDialog } from './message-dialog-slice';
 import { boxDialog } from './box-dialog-slice';
 import { imageDialog } from './image-dialog-slice';
 import { loadingDialog } from './loading-dialog-slice';
-
+import { serverHealth } from './server-health-slice';
 
 type AppAction = AnyAction;
 
@@ -51,6 +51,7 @@ const RootReducer = combineReducers({
 	boxDialog,
 	imageDialog,
 	loadingDialog,
+	serverHealth
 });
 
 export default RootReducer;

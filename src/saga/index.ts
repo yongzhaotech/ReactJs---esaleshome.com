@@ -1,4 +1,4 @@
-import { fork, put, takeLatest, takeEvery, call, all, select, take, takeLeading } from 'redux-saga/effects';
+import { fork, put, takeLatest, takeEvery, call, all, select, take, takeLeading, delay } from 'redux-saga/effects';
 import { EventChannel, SagaIterator, eventChannel } from 'redux-saga';
 import { AnyAction } from 'redux';
 import { AdInfo } from '../common/ad-info';
@@ -10,6 +10,7 @@ import { submitFormData, buildFormDataFromQueue } from '../common/form-process';
 import { ApiResponse, routes, Http } from '../common/http-client';
 import { route, Cache } from '../utils';
 import { clearErrors } from '../reducer/form-slices';
+import { serverIsHealthy } from '../reducer/server-health-slice';
 import { performSearch } from '../reducer/status-slices';
 import RootReducer from '../reducer';
 import localforage from 'localforage';
@@ -18,6 +19,7 @@ import { dequeuePostAction } from '../reducer/sync-post-slice';
 import { openMessageDialog, closeMessageDialog } from '../reducer/message-dialog-slice';
 import { closeBoxDialog } from '../reducer/box-dialog-slice';
 import { finishLoading, loadingData } from '../reducer/loading-dialog-slice';
+import { checkHealth } from '../utils/auth';
 
 type RootState = ReturnType<typeof RootReducer>;
 
@@ -39,16 +41,41 @@ function* watchOnlineSync(): SagaIterator {
 	// Wait for redux-persist to load saved syncQueue from IndexedDB
 	yield take(REHYDRATE);
 
-	// Sync any leftover items right away if the user launched the app online
-	if (navigator.onLine) {
-		yield put(Action.backOnline());
+	const serverIsHealthy: boolean = yield select((state: RootState) => state.serverHealth.healthy);
+
+	// user becomes online from offline and server is healthy, ready to dequeue any pending posts
+	if (navigator.onLine && serverIsHealthy) {
+		yield put(Action.readyToDequeue());
 	}
 
 	const onlineChannel: EventChannel<boolean> = yield call(createOnlineChannel);
 
 	while (true) {
 		yield take(onlineChannel); // Pauses here until browser goes back online
-		yield put(Action.backOnline());
+		if (serverIsHealthy) {
+			yield put(Action.readyToDequeue());
+		}
+	}
+}
+
+function* watchServerSync(): SagaIterator {
+	// Wait for redux-persist to load saved syncQueue from IndexedDB
+	yield take(REHYDRATE);
+	// serverHealth is persisted
+	let serverIsDown: boolean = yield select((state: RootState) => !state.serverHealth.healthy);
+
+	while (serverIsDown) {
+		// keep checking server health status until it becomes healthy
+		const isHealthy: boolean = yield call(checkHealth);
+		if (isHealthy) {
+			yield put(serverIsHealthy());
+			// server is now healthy, terminate the loop
+			serverIsDown = false;
+			if(navigator.onLine) {
+				yield put(Action.readyToDequeue());
+			}
+		}
+		yield delay(5000);
 	}
 }
 
@@ -230,7 +257,7 @@ function* resumeSendingPosts(): TypedSaga {
 			syncedCount++;
 		}
 
-		yield put(openMessageDialog({ message: `${syncedCount} posts resumed and added successfully` }));
+		yield put(openMessageDialog({ message: `${syncedCount} post(s) resumed and added successfully` }));
 	} catch (error) {
 		yield put(openMessageDialog({ message: error as string, error: true }));
 	} finally {
@@ -304,7 +331,8 @@ export default function* RootSaga(): TypedSaga {
 		takeLatest(Action.KEY_WORD_SEARCH, keyWordSearch),
 		takeEvery(Action.FETCH_USER_DATA, fetchUserData),
 		takeEvery(Action.SEND_FORM_DATA, sendFormData),
-		takeLeading(Action.BACK_ONLINE, resumeSendingPosts),
-		fork(watchOnlineSync)
+		takeLeading(Action.BACK_ONLINE_AND_SERVER_HEALTHY, resumeSendingPosts),
+		fork(watchOnlineSync),
+		fork(watchServerSync)
 	]);
 }

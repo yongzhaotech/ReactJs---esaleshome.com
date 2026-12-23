@@ -18,7 +18,7 @@ import { Engine } from '../common/engine';
 const persistConfig = {
     key: 'esaleshome-app',
     storage: localforage, // Uses IndexedDB automatically
-    whitelist: ['syncPostQueue'], // Only persist slices needed offline
+    whitelist: ['syncPostQueue', 'serverHealth'], // Only persist slices needed offline
 };
 
 const sagaMiddleware = createSagaMiddleware();

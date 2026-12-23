@@ -5,6 +5,8 @@ import { sendFormData, clearStateModelData } from '../action';
 import { setErrors, setPostErrors } from '../reducer/form-slices';
 import { enqueuePostAction } from '../reducer/sync-post-slice';
 import { openMessageDialog } from '../reducer/message-dialog-slice';
+import { checkHealth } from '../utils/auth';
+import { serverIsHealthy, serverIsNotHealthy } from '../reducer/server-health-slice';
 
 export const useForm = () => {
 	const dispatch = useDispatch();
@@ -19,12 +21,27 @@ export const useForm = () => {
 			const hasFormErrors = Object.keys(formErrors).length > 0;
 
 			if (!hasFormErrors) {
-				if (!navigator.onLine && inputForm?.action.endsWith('post-ad')) {
+				let unhealthyMessages: string|undefined = undefined;
+				// persist form data if server is not healthy or offline for posting ads
+				if (inputForm?.action.endsWith('post-ad')) {
+					if (!navigator.onLine) {
+						unhealthyMessages = 'You are offline';
+					} else {
+						const isServerHealthy = await checkHealth();
+						if (!isServerHealthy) {
+							dispatch(serverIsNotHealthy());
+							unhealthyMessages = 'Server is currently unavailable';
+						} else {
+							dispatch(serverIsHealthy());
+						}
+					}
+				}
+				if (unhealthyMessages) {
 					setIsSubmitting(true);
 					try {
-						const queuePayload = await buildQueueDataFromForm(inputForm);
+						const queuePayload = await buildQueueDataFromForm(inputForm as HTMLFormElement);
 						dispatch(enqueuePostAction(queuePayload));
-						dispatch(openMessageDialog({ message: 'You are offline. No worries, your ad will be posted once you are back online.' }));
+						dispatch(openMessageDialog({ message: `${unhealthyMessages}. No worries, your ad will be posted automatically once the issue is resolved.` }));
 						dispatch(clearStateModelData());
 					} finally {
 						setIsSubmitting(false);

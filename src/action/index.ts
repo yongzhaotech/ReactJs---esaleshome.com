@@ -20,7 +20,7 @@ export const ASYNC_IMAGE_LOADED = 'ASYNC_IMAGE_LOADED';
 export const KEY_WORD_SEARCH = 'KEY_WORD_SEARCH';
 export const SELECT_CITY = 'SELECT_CITY';
 export const SEND_FORM_DATA = 'SEND_FORM_DATA';
-export const BACK_ONLINE = 'BACK_ONLINE';
+export const BACK_ONLINE_AND_SERVER_HEALTHY = 'BACK_ONLINE_AND_SERVER_HEALTHY';
 
 /*
  * @description action creators
@@ -168,6 +168,6 @@ export const sendFormData = (formName: string, post: boolean = false) => ({
 	post,
 });
 
-export const backOnline = () => ({
-	type: BACK_ONLINE,
+export const readyToDequeue = () => ({
+	type: BACK_ONLINE_AND_SERVER_HEALTHY,
 });
