@@ -53,7 +53,8 @@ const AdvertiseSnippet = ({ ad, shell = false }: AdvertiseSnippetProps) => {
 	const { viewImages, flagDetail } = useAdvertiseFunctions();
 
 	return (
-		<div className='col-xs-6 col-sm-4 col-md-3'>
+		// <div className='col-xs-6 col-sm-4 col-md-3'>
+		<div>
 			<div className={`ad_block ${OBJECTS.DETAILFLAG === ad.id ? 'dtl_bk' : ''}`}>
 				<div className={`block_icon ${photo}`}>
 					<button
@@ -64,7 +65,7 @@ const AdvertiseSnippet = ({ ad, shell = false }: AdvertiseSnippetProps) => {
 					>
 						<img
 							src={`${smallImageSrc}${image}.jpg`}
-							className='img-thumbnail ad_image'
+							className='ad_image'
 							alt={ad.name}
 							onError={() => {
 								if (image !== '0') {

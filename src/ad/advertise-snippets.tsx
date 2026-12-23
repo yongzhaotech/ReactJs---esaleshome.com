@@ -8,7 +8,7 @@ interface AdvertiseSnippetsProps {
 }
 
 const AdvertiseSnippets = ({ ads, shell = false }: AdvertiseSnippetsProps) => (
-	<div className='container'>
+	<div className='grid-container'>
 		{ads.map(ad => <AdvertiseSnippet key={ad.id} ad={ad} shell={shell} />)}
 	</div>
 );

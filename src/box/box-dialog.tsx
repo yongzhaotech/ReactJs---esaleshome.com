@@ -8,6 +8,7 @@ export const BoxDialog = () => {
 	const dialog = useSelector((state: { boxDialog: DialogBoxState }) => state.boxDialog);
 	const { box } = dialog;
 	const dialogRef = React.useRef<HTMLDialogElement>(null);
+	const closingFromState = React.useRef(false);
 	const BoxComponent = box ? Boxes[box] : null;
 
 	const close = React.useCallback(() => {
@@ -21,12 +22,21 @@ export const BoxDialog = () => {
 		if (box && !dialogElement.open) {
 			dialogElement.showModal();
 		} else if (!box && dialogElement.open) {
+			closingFromState.current = true;
 			dialogElement.close();
 		}
 	}, [box]);
 
+	const handleClose = React.useCallback(() => {
+		if (closingFromState.current) {
+			closingFromState.current = false;
+			return;
+		}
+		close();
+	}, [close]);
+
 	return (
-		<dialog ref={dialogRef} onClose={close} className='box'>
+		<dialog ref={dialogRef} onClose={handleClose} className='box'>
 			{BoxComponent && <BoxComponent close={close} />}
 		</dialog>
 	);
