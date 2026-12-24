@@ -27,7 +27,7 @@ const ItemList = ({ SEARCH: search = '' }: ItemListProps) => {
 	if (!item.length) {
 		return (
 			<>
-				{!!search && (
+				{!search && (
 					<fieldset style={{ position: 'relative', height: optionHeight }}>
 						<div className='dp_wrapper' style={{ zIndex: '99' }}>
 							<div className='dp_list' aria-label={`${search ? 'item-for-search' : 'item-not-search'}`}>

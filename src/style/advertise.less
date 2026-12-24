@@ -10,7 +10,6 @@ body {
 	margin: 0;
 	padding: 0;
 	height: 100%;
-	background-color: @grey-color;
 	overflow-y: scroll;
 }
 
@@ -45,7 +44,7 @@ span.button,
 		background-color: transparent;
 	}
 	&.custom-button-white {
-		color: darken(@white-color, 25%);
+		color: @white-color;
 		&:hover {
 			color: @white-color;
 		}
@@ -80,7 +79,7 @@ nav#ad_title_bar {
 		border-left: @menu-border;
 		border-right: @menu-border;
 		height: 35px;
-		color: darken(@white-color, 25%);
+		color: @white-color;
 		cursor: pointer;
 		background-color: transparent;
 		border-top: 3px solid transparent;
@@ -588,19 +587,15 @@ div.footer {
 nav#ad_title_bar .wide_button,
 div.footer .wide_button,
 div.footer .wide_text {
-	color: darken(@white-color, 25%);
+	color: @white-color;
 	margin: 2px 5px;
-	&:hover {
-		color: @white-color;
-	}
 }
 
 main#ad_content_area {
 	width: 100%;
 	min-height: 100vh;
 	padding: 40px 5px 30px 5px;
-	border-left: 1px solid darken(@grey-color, 15%);
-	border-right: 1px solid darken(@grey-color, 15%);
+	border: 1px solid @grey-color;
 	background-color: @white-color;
 }
 
