@@ -536,6 +536,9 @@ div.img_wrapper {
 img.img_selected {
 	max-width: 100px;
 	max-height: 100px;
+	&.cursor-pointer {
+		cursor: pointer;
+	}
 }
 div.image_line {
 	padding: 2px;
@@ -1425,6 +1428,31 @@ dialog.loading {
 	border-radius: 10px;
 	padding: 0;
 	overflow: hidden;
+}
+
+dialog.preview-image {
+	display: flex;
+	flex-direction: column;
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: auto;
+	margin-inline: auto;
+	margin-block: 0;
+	border: none;
+	padding: 0;
+	background: transparent;
+	div {
+		background: @white-color;
+		button {
+			border: 1px solid @grey-color;
+			border-radius: 5px;
+			cursor: pointer;
+			margin: 5px;
+			width: 60px;
+		}
+	}
 }
 
 .grid-container {

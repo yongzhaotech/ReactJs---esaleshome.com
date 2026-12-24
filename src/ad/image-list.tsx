@@ -6,18 +6,39 @@ import { ErrorLabel } from '../box/form-fields';
 
 type ImagePros = {
 	imageSource: string;
+	previewImage: (imageSrc: string) => void;
 };
 
-const AdvertiseImage = ({ imageSource }: ImagePros) => (
+const AdvertiseImage = ({ imageSource }: Pick<ImagePros, 'imageSource'>) => (
 	<img className='img_selected' src={imageSource} style={{ verticalAlign: 'top' }} alt='' />
 );
 
-const SelectedImage = ({ imageSource }: ImagePros) => (
-	<img className='img_selected box-in' src={imageSource} style={{ verticalAlign: 'top' }} alt='' />
+const SelectedImage = ({ imageSource, previewImage }: ImagePros) => (
+	<img
+		className='img_selected box-in cursor-pointer'
+		src={imageSource}
+		style={{ verticalAlign: 'top' }}
+		alt=''
+		onClick={() => previewImage(imageSource)}
+	/>
 );
 
 const Previews = () => {
 	const { addedImages, selectedImages, advertiseImages } = useFunctions();
+	const [previewSrc, setPreviewSrc] = React.useState<string | null>(null);
+	const dialogRef = React.useRef<HTMLDialogElement>(null);
+	const previewImage = React.useCallback((imageSrc: string) => {
+		if (dialogRef.current) {
+			dialogRef.current.showModal();
+			setPreviewSrc(imageSrc);
+		}
+	}, []);
+	const closePreview = React.useCallback(() => {
+		if (dialogRef.current) {
+			dialogRef.current.close();
+			setPreviewSrc(null);
+		}
+	}, []);
 
 	return (
 		<>
@@ -29,13 +50,23 @@ const Previews = () => {
 					return (
 						<div key={count} className='img_wrapper'>
 							{imageFound && <AdvertiseImage imageSource={`${smallImageSrc}${count}.jpg`} />}
-							{imageSelected && <SelectedImage imageSource={selectedImages[count]} />}
+							{imageSelected && (
+								<SelectedImage imageSource={selectedImages[count]} previewImage={previewImage} />
+							)}
 						</div>
 					);
 				}
 
 				return null;
 			})}
+			<dialog className='preview-image' ref={dialogRef} onClose={closePreview}>
+				<div>
+					<button type='button' onClick={closePreview}>
+						Close
+					</button>
+				</div>
+				{previewSrc && <img src={previewSrc} style={{ verticalAlign: 'top' }} alt='' />}
+			</dialog>
 		</>
 	);
 };
