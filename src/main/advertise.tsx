@@ -1,20 +1,21 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useTransition } from 'react';
 import { Cookies, withCookies } from 'react-cookie';
 import '../style/advertise.less';
 import { Engine } from '../common/engine';
 import RouteEngine from './route-engine';
-import { Http } from '../common/http-client';
-import { connection } from '../common/config';
 import { LocalizationContext } from '../context/localization-context';
 import { AuthenticationContext } from '../context/authentication-context';
-import { session } from '../utils';
+import { session, checkHealth } from '../utils';
+import ReactLoader from '../ad/react-loader';
 
 interface AdvertiseProps {
 	cookies: Cookies;
 }
 
 const Advertise = ({ cookies }: AdvertiseProps) => {
-	const [launchApplication, setLaunchApplication] = useState<-1 | 0 | 1>(-1);
+	const [isPending, startTransition] = useTransition();
+	const [serverHealthy, setServerHealthy] = useState<boolean>();
+	const isCheckingHealth = isPending || serverHealthy === undefined;
 
 	useEffect(() => {
 		if (cookies) {
@@ -27,34 +28,31 @@ const Advertise = ({ cookies }: AdvertiseProps) => {
 	}, []);
 
 	useEffect(() => {
-		let isMounted = true;
-		Http.ServerRequest('request', { action: 'connection' })
-			.then((promise) => {
-				if (isMounted) {
-					setLaunchApplication(promise.data.connectionSuccess ? 1 : 0);
-				}
-			})
-			.catch(() => {
-				if (isMounted) {
-					setLaunchApplication(0);
-				}
+		startTransition(async () => {
+			let healthy: boolean | undefined = undefined;
+			try {
+				healthy = await checkHealth();
+			} catch {
+				healthy = false;
+			}
+			startTransition(() => {
+				setServerHealthy(healthy);
 			});
-
-		return () => {
-			isMounted = false;
-		};
+		});
 	}, []);
 
-	return launchApplication > 0 ? (
+	if (isCheckingHealth) {
+		return <ReactLoader />;
+	}
+
+	return serverHealthy ? (
 		<LocalizationContext cookies={cookies}>
 			<AuthenticationContext>
 				<RouteEngine />
 			</AuthenticationContext>
 		</LocalizationContext>
 	) : (
-		<section className='not-signed-in'>
-			<span>{connection[launchApplication === -1 ? '-1' : '0']}</span>
-		</section>
+		<section className='server-is-down'>Server is down, please try again later.</section>
 	);
 };
 
