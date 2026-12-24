@@ -2,6 +2,7 @@ import React from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { closeBoxDialog, DialogBoxState } from '../reducer/box-dialog-slice';
 import { Boxes } from './boxes';
+import { trackHit } from '../common/http-client';
 
 export const BoxDialog = () => {
 	const dispatch = useDispatch();
@@ -24,6 +25,10 @@ export const BoxDialog = () => {
 		} else if (!box && dialogElement.open) {
 			closingFromState.current = true;
 			dialogElement.close();
+		}
+
+		if (box) {
+			trackHit(`load ${box}`);
 		}
 	}, [box]);
 

@@ -7,6 +7,7 @@ import { largeImageSrc } from '../common/config';
 import { saveStateObjects } from '../action';
 import { openImageDialog, closeImageDialog, viewImage } from '../reducer/image-dialog-slice';
 import { finishLoading, loadingImages } from '../reducer/loading-dialog-slice';
+import { trackHit } from '../common/http-client';
 
 interface ImageItem {
 	i: Identifier;
@@ -62,12 +63,13 @@ export const useAdvertiseFunctions = () => {
 	);
 
 	const viewImages = useCallback(
-		({ picture_ids, picture_id, main_picture_id }: Advertise, p?: { i: Identifier }) => {
+		({ picture_ids, picture_id, main_picture_id, name }: Advertise, p?: { i: Identifier }) => {
 			// callers have different immages array shape
 			const images = p ? picture_ids : picture_ids.map((id) => ({ i: id }));
 			const imageCount = images.length;
 			let count = 0;
 			if (imageCount) {
+				trackHit(`view images for ${name}`);
 				dispatch(loadingImages(`${++count} / ${imageCount}`));
 				Promise.all(loadImages(images as any, imageCount, count))
 					.then(() => {

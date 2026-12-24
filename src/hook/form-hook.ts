@@ -7,6 +7,7 @@ import { enqueuePostAction } from '../reducer/sync-post-slice';
 import { openMessageDialog } from '../reducer/message-dialog-slice';
 import { checkHealth } from '../utils/auth';
 import { serverIsHealthy, serverIsNotHealthy } from '../reducer/server-health-slice';
+import { trackHit } from '../common/http-client';
 
 export const useForm = () => {
 	const dispatch = useDispatch();
@@ -19,6 +20,9 @@ export const useForm = () => {
 			const formErrors = processForm(formName, post);
 			const inputForm = document.forms.namedItem(formName);
 			const hasFormErrors = Object.keys(formErrors).length > 0;
+			if (hasFormErrors) {
+				trackHit(`${formName} - ${Object.values(formErrors).join(',')}`);
+			}
 
 			if (!hasFormErrors) {
 				let unhealthyMessages: string|undefined = undefined;

@@ -321,4 +321,4 @@ const Http = {
 	submitQueuedPost
 };
 
-export { Http };
+export { Http, trackHit };
