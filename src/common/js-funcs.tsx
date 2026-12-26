@@ -1,7 +1,7 @@
 import React from 'react';
 import { getLabel, Label } from './label';
 import { Engine } from './engine';
-import { formValidator } from './form-process';
+// import { formValidator } from './form-process';
 import { title } from './config';
 import { setErrors, setPostErrors } from '../reducer/form-slices';
 import { toggleDropDownMenus } from '../reducer/status-slices';
@@ -23,17 +23,17 @@ const buttonClass = (): ButtonStyle => {
 	clearMessage = (): void => {
 		Engine.dispatch(closeMessageDialog());
 	},
-	submitForm = (formName: string, post: boolean = false): void => {
-		formValidator(formName, post);
-	},
+	// submitForm = (formName: string, post: boolean = false): void => {
+	// 	formValidator(formName, post);
+	// },
 	addMessage = (message: unknown, error: boolean = false): void => {
 		Engine.dispatch(openMessageDialog({ message: message as string, error: error }));
 	},
-	submitButton = (label: string, name: string, post: boolean = false) => (
-		<button type='button' className={`btn btn-${buttonClass()} btn-sm`} onClick={() => submitForm(name, post)}>
-			{getLabel(label as Label)}
-		</button>
-	),
+	// submitButton = (label: string, name: string, post: boolean = false) => (
+	// 	<button type='button' className={`btn btn-${buttonClass()} btn-sm`} onClick={() => console.log(`Submit form: ${name}, post: ${post}`)}>
+	// 		{getLabel(label as Label)}
+	// 	</button>
+	// ),
 	Helper = {
 		/**
 		 * @param {string} lable default key of the display label
@@ -67,11 +67,11 @@ const buttonClass = (): ButtonStyle => {
 
 		clearMessage: clearMessage,
 
-		submitForm: submitForm,
+		// submitForm: submitForm,
 
 		addMessage: addMessage,
 
-		submitButton: submitButton,
+		// submitButton: submitButton,
 
 		location: (path?: string) => {
 			route.location(path);

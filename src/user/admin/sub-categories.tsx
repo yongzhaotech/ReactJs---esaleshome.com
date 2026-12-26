@@ -1,8 +1,9 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import { AdminFunction } from './admin-function';
-import { Helper } from '../../common/js-funcs';
+// import { Helper } from '../../common/js-funcs';
 import { session } from '../../utils';
+import { SubmitButton } from '../../box/form-fields';
 
 export interface SubCategoryOption {
 	id: string | number;
@@ -80,7 +81,7 @@ class SubCategories extends Component<SubCategoriesProps> {
 							<div className="account_box_field"><input type="text" name="sub_category_cn" maxLength={60} /></div>
 						</div>
 						<div className="account_box_label">
-							{Helper.submitButton('c_submit', 'add_subcategory', true)}
+							<SubmitButton label='c_submit' name='add_subcategory' post={true} />
 							<input type="hidden" name="frm_action" value="new_subcategory" />
 						</div>
 					</form>
@@ -130,7 +131,7 @@ class SubCategories extends Component<SubCategoriesProps> {
 								<div className="account_box_field"><input type="text" name="new_subcategory_cn" maxLength={60} /></div>
 							</div>
 							<div className="account_box_label">
-								{Helper.submitButton('c_submit', 'edit_subcategory', true)}
+								<SubmitButton label='c_submit' name='edit_subcategory' post={true} />
 								<input type="hidden" name="frm_action" value="edit_subcategory" />
 							</div>
 						</div>

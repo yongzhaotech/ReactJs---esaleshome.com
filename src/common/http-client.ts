@@ -5,7 +5,7 @@ import { Engine } from './engine';
 import { host } from './config';
 import { fetchUserData } from '../action';
 import { closeBoxDialog } from '../reducer/box-dialog-slice';
-import { finishLoading } from '../reducer/loading-dialog-slice';
+// import { finishLoading } from '../reducer/loading-dialog-slice';
 
 
 type RequestData = Record<string, string | number | boolean | undefined | null>;
@@ -192,57 +192,57 @@ const submitQueuedPost = (data: FormData): Promise<ApiResponse> => {
 const Http = {
 	ServerRequest,
 
-	Post: (f: HTMLFormElement): void => {
-		let [formData, contentType] =
-			f.enctype && f.enctype === 'multipart/form-data'
-				? [true, f.enctype]
-				: [false, 'application/x-www-form-urlencoded; charset=UTF-8'];
-		const data = {
-			requestData: [] as string[],
-			formData: formData,
-			contentType: contentType,
-			script: endPoint(f.action),
-			form: f,
-		};
-		for (const elem of Array.from(f.elements).filter(
-			(element): element is HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement =>
-				(element instanceof HTMLInputElement ||
-					element instanceof HTMLSelectElement ||
-					element instanceof HTMLTextAreaElement) &&
-				formControlTypes.has(element.type.toLowerCase())
-		)) {
-			if (!formData) {
-				data.requestData.push(`${encodeURIComponent(elem.name)}=${encodeURIComponent(elem.value)}`);
-			}
-		}
+	// Post: (f: HTMLFormElement): void => {
+	// 	let [formData, contentType] =
+	// 		f.enctype && f.enctype === 'multipart/form-data'
+	// 			? [true, f.enctype]
+	// 			: [false, 'application/x-www-form-urlencoded; charset=UTF-8'];
+	// 	const data = {
+	// 		requestData: [] as string[],
+	// 		formData: formData,
+	// 		contentType: contentType,
+	// 		script: endPoint(f.action),
+	// 		form: f,
+	// 	};
+	// 	for (const elem of Array.from(f.elements).filter(
+	// 		(element): element is HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement =>
+	// 			(element instanceof HTMLInputElement ||
+	// 				element instanceof HTMLSelectElement ||
+	// 				element instanceof HTMLTextAreaElement) &&
+	// 			formControlTypes.has(element.type.toLowerCase())
+	// 	)) {
+	// 		if (!formData) {
+	// 			data.requestData.push(`${encodeURIComponent(elem.name)}=${encodeURIComponent(elem.value)}`);
+	// 		}
+	// 	}
 
-		submit(data)
-			.then((promise) => {
-				Engine.dispatch(finishLoading());
-				if (promise.data.sessionExpire) {
-					Helper.location('user-account');
-				} else if (promise.data.error) {
-					Helper.addMessage(promise.data.error, true);
-				} else {
-					let messages = promise.data.message || [];
-					if (promise.data.load) {
-						Cache.clear();
-						setTimeout(() => {
-							Helper.clearMessage();
-							Helper.location(`ad-detail/${promise.data.load}`);
-						}, 5000);
-					}
+	// 	submit(data)
+	// 		.then((promise) => {
+	// 			Engine.dispatch(finishLoading());
+	// 			if (promise.data.sessionExpire) {
+	// 				Helper.location('user-account');
+	// 			} else if (promise.data.error) {
+	// 				Helper.addMessage(promise.data.error, true);
+	// 			} else {
+	// 				let messages = promise.data.message || [];
+	// 				if (promise.data.load) {
+	// 					Cache.clear();
+	// 					setTimeout(() => {
+	// 						Helper.clearMessage();
+	// 						Helper.location(`ad-detail/${promise.data.load}`);
+	// 					}, 5000);
+	// 				}
 
-					if (messages.length) {
-						Helper.addMessage(messages);
-					}
-				}
-			})
-			.catch((reason: ApiError) => {
-				Engine.dispatch(finishLoading());
-				return reason.error;
-			});
-	},
+	// 				if (messages.length) {
+	// 					Helper.addMessage(messages);
+	// 				}
+	// 			}
+	// 		})
+	// 		.catch((reason: ApiError) => {
+	// 			Engine.dispatch(finishLoading());
+	// 			return reason.error;
+	// 		});
+	// },
 
 	PostForm: (f: HTMLFormElement): Promise<ApiResponse> => {
 		const [formData, contentType] =

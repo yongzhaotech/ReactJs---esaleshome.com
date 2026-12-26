@@ -32,7 +32,7 @@ const generateCodeChallenge = async (codeVerifier: string): Promise<string> => {
     return base64UrlEncode(new Uint8Array(hashBuffer));
 };
 
-const getAuthStatus = async (): Promise<AuthStatus | undefined> => {
+export const getAuthStatus = async (): Promise<AuthStatus | undefined> => {
     // add client_id to the request body for server-side validation
     try {
         const response = await fetch(`${OIDC.AUTHORITY}/auth/status`, {

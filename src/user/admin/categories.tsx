@@ -1,8 +1,9 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import { AdminFunction } from './admin-function';
-import { Helper } from '../../common/js-funcs';
+// import { Helper } from '../../common/js-funcs';
 import { session } from '../../utils';
+import { SubmitButton } from '../../box/form-fields';
 
 interface Category {
 	id: string | number;
@@ -49,7 +50,7 @@ class Categories extends Component<CategoriesProps> {
 							<div className="account_box_field"><input type="text" name="new_category_cn" maxLength={60} /></div>
 						</div>
 						<div className="account_box_label">
-							{Helper.submitButton('c_submit', 'add_category', true)}
+							<SubmitButton label='c_submit' name='add_category' post={true} />
 							<input type="hidden" name="frm_action" value="new_category" />
 						</div>
 					</form>
@@ -82,7 +83,7 @@ class Categories extends Component<CategoriesProps> {
 								<div className="account_box_field"><input type="text" name="new_category_cn" maxLength={60} /></div>
 							</div>
 							<div className="account_box_label">
-								{Helper.submitButton('c_submit', 'edit_category', true)}
+								<SubmitButton label='c_submit' name='edit_category' post={true} />
 								<input type="hidden" name="frm_action" value="edit_category" />
 							</div>
 						</div>

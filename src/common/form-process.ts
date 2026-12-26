@@ -1,9 +1,9 @@
 import { Http } from './http-client';
-import { Helper } from './js-funcs';
-import { Engine } from './engine';
+// import { Helper } from './js-funcs';
+// import { Engine } from './engine';
 import localforage from 'localforage';
 import type { OfflinePayload } from '../reducer/sync-post-slice';
-import { loadingData } from '../reducer/loading-dialog-slice';
+// import { loadingData } from '../reducer/loading-dialog-slice';
 
 type FormField = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 type FormControl = FormField | RadioNodeList;
@@ -173,19 +173,19 @@ const validateInputFields = (f: HTMLFormElement, data: Record<string, string>): 
 	return error;
 };
 
-const sendData = (form: HTMLFormElement, post: boolean): void => {
-	if (post) {
-		Http.Post(form);
-	} else {
-		Http.Request(form)
-			.then((promise) => {
-				Http.AfterRequest(form, promise);
-			})
-			.catch((reason) => {
-				Helper.addMessage(reason.error, true);
-			});
-	}
-};
+// const sendData = (form: HTMLFormElement, post: boolean): void => {
+// 	if (post) {
+// 		Http.Post(form);
+// 	} else {
+// 		Http.Request(form)
+// 			.then((promise) => {
+// 				Http.AfterRequest(form, promise);
+// 			})
+// 			.catch((reason) => {
+// 				Helper.addMessage(reason.error, true);
+// 			});
+// 	}
+// };
 
 const submitFormData = (formName: string, post: boolean) => {
 	const form = document.forms.namedItem(formName);
@@ -199,56 +199,56 @@ const submitFormData = (formName: string, post: boolean) => {
 	}
 };
 
-const formValidator = (fn: string, post: boolean = false): void => {
-	const f = document.forms.namedItem(fn);
-	if (!f) {
-		throw new Error(`Form "${fn}" was not found`);
-	}
-	const accessed: Record<string, number> = {},
-		values: Record<string, string> = {};
-	let error: Record<string, string> = {},
-		ef = false;
+// const formValidator = (fn: string, post: boolean = false): void => {
+// 	const f = document.forms.namedItem(fn);
+// 	if (!f) {
+// 		throw new Error(`Form "${fn}" was not found`);
+// 	}
+// 	const accessed: Record<string, number> = {},
+// 		values: Record<string, string> = {};
+// 	let error: Record<string, string> = {},
+// 		ef = false;
 
-	for (const e of Array.from(f.elements).filter(isFormField)) {
-		const n = e.name,
-			t = e.type;
-		if (e.disabled) {
-			continue;
-		}
-		if (n in accessed || t.match(/^button$/i)) {
-			continue;
-		}
-		accessed[n] = 1;
-		values[n] = getElementValue(f, e);
-	}
+// 	for (const e of Array.from(f.elements).filter(isFormField)) {
+// 		const n = e.name,
+// 			t = e.type;
+// 		if (e.disabled) {
+// 			continue;
+// 		}
+// 		if (n in accessed || t.match(/^button$/i)) {
+// 			continue;
+// 		}
+// 		accessed[n] = 1;
+// 		values[n] = getElementValue(f, e);
+// 	}
 
-	error = validateInputFields(f, values);
-	ef = Object.keys(error).length > 0;
+// 	error = validateInputFields(f, values);
+// 	ef = Object.keys(error).length > 0;
 
-	if (!ef && f.name === 'reset_password') {
-		const newPassword = getNamedControl(f, 'new_password'),
-			confirmNewPassword = getNamedControl(f, 'confirm_new_password'),
-			newPasswordValue =
-				newPassword && !(newPassword instanceof RadioNodeList) ? newPassword.value : newPassword?.value,
-			confirmNewPasswordValue =
-				confirmNewPassword && !(confirmNewPassword instanceof RadioNodeList)
-					? confirmNewPassword.value
-					: confirmNewPassword?.value;
-		if (newPasswordValue !== confirmNewPasswordValue) {
-			error['new_password'] = 'w_pwd_no_match';
-			ef = true;
-		}
-	}
+// 	if (!ef && f.name === 'reset_password') {
+// 		const newPassword = getNamedControl(f, 'new_password'),
+// 			confirmNewPassword = getNamedControl(f, 'confirm_new_password'),
+// 			newPasswordValue =
+// 				newPassword && !(newPassword instanceof RadioNodeList) ? newPassword.value : newPassword?.value,
+// 			confirmNewPasswordValue =
+// 				confirmNewPassword && !(confirmNewPassword instanceof RadioNodeList)
+// 					? confirmNewPassword.value
+// 					: confirmNewPassword?.value;
+// 		if (newPasswordValue !== confirmNewPasswordValue) {
+// 			error['new_password'] = 'w_pwd_no_match';
+// 			ef = true;
+// 		}
+// 	}
 
-	Helper.addErrors(error, post);
+// 	Helper.addErrors(error, post);
 
-	if (!ef) {
-		if (post) {
-			Engine.dispatch(loadingData());
-		}
-		sendData(f, post);
-	}
-};
+// 	if (!ef) {
+// 		if (post) {
+// 			Engine.dispatch(loadingData());
+// 		}
+// 		sendData(f, post);
+// 	}
+// };
 
 const getFormValues = (inputForm: HTMLFormElement) => {
 	const accessed: Record<string, number> = {};
@@ -343,4 +343,4 @@ const buildFormDataFromQueue = async ({ fields, files = {} }: OfflinePayload): P
 };
 
 
-export { formValidator, processForm, submitFormData, buildFormDataFromQueue, buildQueueDataFromForm };
+export { processForm, submitFormData, buildFormDataFromQueue, buildQueueDataFromForm };

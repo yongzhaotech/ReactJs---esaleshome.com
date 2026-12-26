@@ -1,4 +1,5 @@
 import { Cookies } from 'react-cookie';
+import { getAuthStatus } from '../hook/auth-hook';
 
 const langs = {
 	en: 'en',
@@ -16,6 +17,17 @@ const options = { domain: '.laoye-frontend.ca', path: '/' };
 
 class Session {
 	#_cookies: Cookies | null = null;
+	#_userSignedIn: boolean = false;
+
+	constructor() {
+		(async () => {
+			try {
+				this.#_userSignedIn = (await getAuthStatus())?.isAuthenticated ?? false;
+			} catch (error) {
+				this.#_userSignedIn = false;
+			}
+		})();
+	}
 
 	get lang() {
 		return this.#_cookies ? this.#_cookies?.get('lang') as Lang : langs.en;
@@ -26,7 +38,7 @@ class Session {
 	}
 
 	get userSignedIn() {
-		return String(this.#_cookies?.get('user_is_signed_in') ?? '') === '1';
+		return this.#_userSignedIn;
 	}
 
 	signOut() {
